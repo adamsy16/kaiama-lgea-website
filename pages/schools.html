@@ -25,14 +25,14 @@
   <main id="main">
     <section class="schools-hero"><div class="container">
       <span class="section-label">KAIAMA EDUCATION NETWORK</span>
-      <h1>School Registry</h1>
-      <p>A central register for verified education institutions across Kaiama Local Government Area. Public listings contain approved school information only.</p>
+      <h1>Public Primary Schools Directory</h1>
+      <p>Find verified public primary schools across Kaiama Local Government Area by school name or ward.</p>
     </div></section>
 
     <section class="directory-section">
       <div class="container">
-        <div class="directory-heading"><div><span class="section-label">PUBLIC DIRECTORY</span><h2>Find a school</h2><p>Search published and active school records.</p></div><span class="directory-count" id="publicCount">Loading directory…</span></div>
-        <div class="search-row"><label class="search-box"><span aria-hidden="true">⌕</span><input id="publicSearch" type="search" placeholder="Search by school name, community or code" autocomplete="off"></label><select id="publicType" aria-label="Filter by school type"><option value="">All school types</option><option value="primary">Primary</option><option value="junior_secondary">Junior secondary</option><option value="senior_secondary">Senior secondary</option><option value="combined_secondary">Combined secondary</option><option value="other">Other</option></select></div>
+        <div class="directory-heading"><div><span class="section-label">PUBLIC DIRECTORY</span><h2>Find a school</h2><p>Search verified and published public primary schools by name or ward.</p></div><span class="directory-count" id="publicCount">Loading directory…</span></div>
+        <div class="search-row"><label class="search-box"><span aria-hidden="true">⌕</span><input id="publicSearch" type="search" placeholder="Search by school name or ward" autocomplete="off"></label></div>
         <div id="publicSchools" class="school-grid" aria-live="polite"><div class="empty-state">Loading published school records…</div></div>
         <p class="directory-note">Only school records approved for publication are shown here. Private staff, pupil and contact records are not displayed in the public directory.</p>
       </div>
@@ -54,6 +54,11 @@
               <label>Ward<input id="ward" maxlength="120" placeholder="Ward"></label>
               <label>Community<input id="community" maxlength="120" placeholder="Town or community"></label>
               <label class="wide">School address<input id="address" maxlength="300" placeholder="Street or identifiable location"></label>
+              <label class="wide">School facilities<textarea id="facilities" rows="3" maxlength="1500" placeholder="Enter facilities separated by commas, e.g. classrooms, toilets, water, library"></textarea></label>
+              <label>Head teacher's name<input id="headTeacherName" maxlength="160" placeholder="Official name"></label>
+              <label>Official phone<input id="headTeacherPhone" type="tel" maxlength="40" placeholder="Official school contact"></label>
+              <label>Official email<input id="headTeacherEmail" type="email" maxlength="254" placeholder="Official school email"></label>
+              <label class="wide"><span><input id="headTeacherContactPublic" type="checkbox"> Authorise these head teacher contact details for public display</span></label>
               <label>Operational status<select id="operationalStatus"><option value="active">Active</option><option value="temporarily_closed">Temporarily closed</option><option value="closed">Closed</option></select></label>
               <label>Publication status<select id="publicationStatus"><option value="draft">Draft</option><option value="submitted">Submitted for verification</option><option value="verified">Verified</option><option value="published">Published</option><option value="suspended">Suspended</option><option value="archived">Archived</option></select></label>
               <label class="wide">Internal notes<textarea id="notes" rows="3" maxlength="2000" placeholder="Optional administrative notes. Do not enter sensitive pupil information."></textarea></label>
@@ -81,15 +86,18 @@
     const writable=["super_admin","lgea_administrator"];
     const typeNames={primary:"Primary",junior_secondary:"Junior secondary",senior_secondary:"Senior secondary",combined_secondary:"Combined secondary",other:"Other"};
     const statusNames={draft:"Draft",submitted:"Submitted",verified:"Verified",published:"Published",suspended:"Suspended",archived:"Archived"};
-    let records=[],canWrite=false;
+    let records=[],canWrite=false,contactMap=new Map();
     function esc(value){return String(value??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
     function message(text,error=false){$("adminMessage").textContent=text;$("adminMessage").className="admin-message "+(error?"error":"success");$("adminMessage").hidden=false;}
-    function normalise(s){return [s.school_name,s.school_code,s.community,s.ward].filter(Boolean).join(" ").toLowerCase();}
+    function normalise(s){return [s.school_name,s.ward].filter(Boolean).join(" ").toLowerCase();}
     function renderPublic(){
-      const q=$("publicSearch").value.trim().toLowerCase(),type=$("publicType").value;
-      const list=records.filter(s=>s.publication_status==="published"&&s.operational_status==="active"&&(!type||s.school_type===type)&&(!q||normalise(s).includes(q)));
-      $("publicCount").textContent=list.length+" published school"+(list.length===1?"":"s");
-      $("publicSchools").innerHTML=list.length?list.map(s=>'<article class="school-card"><div class="school-card-top"><span class="school-type">'+esc(typeNames[s.school_type]||s.school_type)+'</span><span class="school-code">'+esc(s.school_code)+'</span></div><h3>'+esc(s.school_name)+'</h3><p>'+esc([s.community,s.ward].filter(Boolean).join(" · ")||"Kaiama LGA")+'</p>'+(s.address?'<small>'+esc(s.address)+'</small>':"")+'</article>').join(""):'<div class="empty-state"><strong>No published schools found</strong><p>There are no matching verified and published school records yet.</p></div>';
+      const q=$("publicSearch").value.trim().toLowerCase();
+      const list=records.filter(s=>s.ownership==="public"&&s.school_type==="primary"&&s.publication_status==="published"&&s.operational_status==="active"&&(!q||normalise(s).includes(q)));
+      $("publicCount").textContent=list.length+" verified public primary school"+(list.length===1?"":"s");
+      $("publicSchools").innerHTML=list.length?list.map(s=>{
+        const contact=contactMap.get(s.id), facilities=Array.isArray(s.facilities)?s.facilities.filter(Boolean):[];
+        return '<article class="school-card"><div class="school-card-top"><span class="school-type">Public primary school</span><span class="school-code">'+esc(s.school_code)+'</span></div><h3>'+esc(s.school_name)+'</h3><p><strong>Ward:</strong> '+esc(s.ward||"Not recorded")+'</p><p><strong>Location:</strong> '+esc([s.community,s.address].filter(Boolean).join(", ")||"Not recorded")+'</p>'+(facilities.length?'<p><strong>Facilities:</strong> '+facilities.map(esc).join(", ")+'</p>':'<p><strong>Facilities:</strong> Not yet recorded</p>')+(contact&&contact.is_public?'<div class="school-contact"><strong>Head teacher official contact</strong>'+(contact.head_teacher_name?'<p>'+esc(contact.head_teacher_name)+'</p>':'')+(contact.official_phone?'<p>Phone: '+esc(contact.official_phone)+'</p>':'')+(contact.official_email?'<p>Email: '+esc(contact.official_email)+'</p>':'')+'</div>':'')+'</article>';
+      }).join(""):'<div class="empty-state"><strong>No verified public primary schools found</strong><p>No matching school records have been approved and published yet.</p></div>';
     }
     function renderAdmin(){
       const q=$("adminSearch").value.trim().toLowerCase();
@@ -101,33 +109,42 @@
     }
     async function loadRecords(){
       $("publicSchools").innerHTML='<div class="empty-state">Loading school directory…</div>';
-      const fields=canWrite?"id,school_code,school_name,school_type,ownership,ward,community,address,operational_status,publication_status,notes":"id,school_code,school_name,school_type,ownership,ward,community,address,operational_status,publication_status";
-      const {data,error}=await client.from("schools").select(fields).order("school_name");
+      const fields=canWrite?"id,school_code,school_name,school_type,ownership,ward,community,address,facilities,operational_status,publication_status,notes":"id,school_code,school_name,school_type,ownership,ward,community,address,facilities,operational_status,publication_status";
+      let schoolQuery=client.from("schools").select(fields).order("school_name");
+      if(!canWrite) schoolQuery=schoolQuery.eq("ownership","public").eq("school_type","primary").eq("publication_status","published").eq("operational_status","active");
+      const {data,error}=await schoolQuery;
       if(error){
         $("publicSchools").innerHTML='<div class="empty-state"><strong>School directory is temporarily unavailable</strong><p>Please refresh the page or contact the system administrator if the problem continues.</p></div>';
         $("publicCount").textContent="Directory unavailable";
         if(!$("registryAdmin").hidden) message("Could not load the school registry: "+error.message,true);
         return;
       }
-      records=data||[];renderPublic();if(!$("registryAdmin").hidden)renderAdmin();
+      records=data||[];
+      const {data:contacts}=await client.from("school_directory_contacts").select("school_id,head_teacher_name,official_phone,official_email,is_public");
+      contactMap=new Map((contacts||[]).map(x=>[x.school_id,x]));
+      renderPublic();if(!$("registryAdmin").hidden)renderAdmin();
     }
     function resetForm(){
       $("schoolForm").reset();$("schoolId").value="";$("formTitle").textContent="Register a school";$("saveSchool").textContent="Save school record";$("cancelEdit").hidden=true;
     }
     function editRecord(id){
       const s=records.find(x=>x.id===id);if(!s)return;
-      $("schoolId").value=s.id;$("schoolCode").value=s.school_code;$("schoolName").value=s.school_name;$("schoolType").value=s.school_type;$("ownership").value=s.ownership;$("ward").value=s.ward||"";$("community").value=s.community||"";$("address").value=s.address||"";$("operationalStatus").value=s.operational_status;$("publicationStatus").value=s.publication_status;$("notes").value=s.notes||"";
+      $("schoolId").value=s.id;$("schoolCode").value=s.school_code;$("schoolName").value=s.school_name;$("schoolType").value=s.school_type;$("ownership").value=s.ownership;$("ward").value=s.ward||"";$("community").value=s.community||"";$("address").value=s.address||"";$("facilities").value=(s.facilities||[]).join(", ");const contact=contactMap.get(s.id)||{};$("headTeacherName").value=contact.head_teacher_name||"";$("headTeacherPhone").value=contact.official_phone||"";$("headTeacherEmail").value=contact.official_email||"";$("headTeacherContactPublic").checked=!!contact.is_public;$("operationalStatus").value=s.operational_status;$("publicationStatus").value=s.publication_status;$("notes").value=s.notes||"";
       $("formTitle").textContent="Edit school record";$("saveSchool").textContent="Update school record";$("cancelEdit").hidden=false;
       $("schoolForm").scrollIntoView({behavior:"smooth",block:"start"});
     }
     $("schoolForm").addEventListener("submit",async e=>{
       e.preventDefault();if(!canWrite)return;
       const id=$("schoolId").value;
-      const payload={school_code:$("schoolCode").value.trim(),school_name:$("schoolName").value.trim(),school_type:$("schoolType").value,ownership:$("ownership").value,ward:$("ward").value.trim()||null,community:$("community").value.trim()||null,address:$("address").value.trim()||null,operational_status:$("operationalStatus").value,publication_status:$("publicationStatus").value,notes:$("notes").value.trim()||null};
+      const payload={school_code:$("schoolCode").value.trim(),school_name:$("schoolName").value.trim(),school_type:$("schoolType").value,ownership:$("ownership").value,ward:$("ward").value.trim()||null,community:$("community").value.trim()||null,address:$("address").value.trim()||null,facilities:$("facilities").value.split(",").map(x=>x.trim()).filter(Boolean),operational_status:$("operationalStatus").value,publication_status:$("publicationStatus").value,notes:$("notes").value.trim()||null};
       $("saveSchool").disabled=true;$("saveSchool").textContent="Saving…";
       const result=id?await client.from("schools").update(payload).eq("id",id).select("id").single():await client.from("schools").insert(payload).select("id").single();
       $("saveSchool").disabled=false;$("saveSchool").textContent=id?"Update school record":"Save school record";
       if(result.error){message("Could not save the school record: "+result.error.message,true);return;}
+      const schoolId=result.data.id;
+      const contactPayload={school_id:schoolId,head_teacher_name:$("headTeacherName").value.trim()||null,official_phone:$("headTeacherPhone").value.trim()||null,official_email:$("headTeacherEmail").value.trim()||null,is_public:$("headTeacherContactPublic").checked,updated_at:new Date().toISOString()};
+      const contactResult=await client.from("school_directory_contacts").upsert(contactPayload,{onConflict:"school_id"});
+      if(contactResult.error){message("School saved, but head teacher contact details could not be saved: "+contactResult.error.message,true);return;}
       message(id?"School record updated successfully.":"School registered successfully.");
       resetForm();await loadRecords();
     });
@@ -135,7 +152,7 @@
     $("adminRows").addEventListener("click",e=>{const b=e.target.closest("[data-edit]");if(b)editRecord(b.dataset.edit);});
     $("adminSearch").addEventListener("input",renderAdmin);
     $("publicSearch").addEventListener("input",renderPublic);
-    $("publicType").addEventListener("change",renderPublic);
+    
     async function init(){
       const {data:{session}}=await client.auth.getSession();
       if(session){
