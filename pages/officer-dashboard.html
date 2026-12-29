@@ -113,7 +113,6 @@ async function start(){
  const {data:p,error:pe}=await db.from("user_profiles").select("role,is_active").eq("user_id",session.user.id).maybeSingle();
  if(pe||!p||!p.is_active||!roles[p.role]){deny("Your active officer role could not be verified. Contact the system administrator.");return}
  $("email").textContent=session.user.email||"Signed-in account";$("role").textContent=roles[p.role];
- if(p.role==="super_admin")$("userAdmin").hidden=false;
  $("year").textContent=new Date().getFullYear();$("loading").hidden=true;$("app").hidden=false;
  await loadDashboard();
 }
