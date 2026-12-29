@@ -13,7 +13,7 @@
     $(target).innerHTML=items.length?items.map(x=>'<div class="analytics-bar-row"><div><span>'+esc(x.label)+'</span><strong>'+number(x.value)+'</strong></div><div class="analytics-bar-track"><i style="width:'+Math.max(0,Math.min(100,x.value/max*100))+'%"></i></div></div>').join(""):'<p class="analytics-empty">No verified records available.</p>';
   }
   function statRows(target,items){
-    $(target).innerHTML=items.map(x=>'<div class="analytics-stat-row"><span>'+esc(x.label)+'</span><strong>'+number(x.value)+'</strong></div>').join("");
+    $(target).innerHTML=items.map(x=>'<div class="analytics-stat-row"><span>'+esc(x.label)+'</span><strong>'+(typeof x.value==="number"?number(x.value):esc(x.value))+'</strong></div>').join("");
   }
   function selectedPeriod(){
     const key=$("periodFilter").value;
