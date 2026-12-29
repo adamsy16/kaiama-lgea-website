@@ -7,7 +7,7 @@
 <main>
 <section class="hero"><h1>Personnel Document Centre</h1><p>Upload and manage staff certificates and official employment documents. Files are stored privately and are available only to the linked staff member and authorised officers.</p></section>
 <div id="status" class="msg" hidden role="status"></div>
-<section class="panel" id="uploadPanel" hidden><h2>Upload your document</h2><p class="hint" id="staffInfo">Your personnel record will be matched to your sign-in email.</p>
+<section class="panel" id="uploadPanel" hidden><h2>Upload your document</h2><p class="hint" id="staffInfo">Your personnel record will be matched to your sign-in email. Accepted files: PDF, JPG or PNG, maximum 10 MB. If your phone saves a photo as WebP, convert or save it as JPG before uploading.</p>
 <form id="uploadForm"><div class="grid"><label>Document type<select id="documentType" required>
 <option value="passport">Passport photograph</option><option value="olevel_certificate">O’Level certificate</option><option value="nce_certificate">NCE certificate</option><option value="degree_certificate">Degree certificate</option><option value="nin_document">NIN document</option><option value="state_of_origin">State of Origin certificate</option><option value="local_government_certificate">Local Government certificate</option><option value="appointment_letter">Appointment letter</option><option value="posting_letter">Posting letter</option><option value="last_promotion_letter">Last promotion letter</option></select></label>
 <label>Select file (PDF, JPG or PNG; maximum 10 MB)<input id="documentFile" type="file" accept=".pdf,.jpg,.jpeg,.png,application/pdf,image/jpeg,image/png" required></label></div><button id="uploadButton" class="primary" type="submit">Upload document</button></form></section>
@@ -41,6 +41,8 @@ async function init(){
    if(se){message("Could not load staff register: "+se.message,"error");return}
    staff=all||[];$("adminPanel").hidden=false;$("listTitle").textContent="Selected staff member's documents";
    $("staffSelect").innerHTML='<option value="">Choose staff member</option>'+staff.map(s=>'<option value="'+esc(s.id)+'">'+esc(s.full_name)+' — '+esc(s.staff_number)+'</option>').join("");
+   if(!staff.length){message("No staff records are registered yet. First register staff in Teachers & Staff, enter each person's sign-in email, then invite that same email through User Administration. Staff can upload documents after signing in.","error");$("documentRows").innerHTML='<tr><td colspan="5" class="empty">No staff records are available for document review. <a href="staff.html">Open Teachers &amp; Staff</a>.</td></tr>';}
+
  }else{
    const {data:own,error:oe}=await db.from("staff_records").select("id,full_name,staff_number").ilike("login_email",user.email).maybeSingle();
    if(oe){message("Could not check your linked staff record: "+oe.message,"error");return}
@@ -54,16 +56,21 @@ $("staffSelect").addEventListener("change",async()=>{selectedStaffId=$("staffSel
 $("uploadForm").addEventListener("submit",async e=>{
  e.preventDefault();if(!selectedStaffId||admin)return;
  const file=$("documentFile").files[0];if(!file)return;
- const allowed=["application/pdf","image/jpeg","image/png"];
- if(!allowed.includes(file.type)||file.size>10*1024*1024){message("Choose a PDF, JPG or PNG file no larger than 10 MB.","error");return}
- const ext=file.name.split(".").pop().toLowerCase();const path=selectedStaffId+"/"+crypto.randomUUID()+"."+ext;
+ const ext=(file.name.split(".").pop()||"").toLowerCase();
+ const mimeByExtension={pdf:"application/pdf",jpg:"image/jpeg",jpeg:"image/jpeg",png:"image/png"};
+ const expectedMime=mimeByExtension[ext];
+ if(!expectedMime||file.size===0||file.size>10*1024*1024){message("Choose a non-empty PDF, JPG or PNG file no larger than 10 MB.","error");return}
+ if(file.type&&file.type!==expectedMime){message("The selected file type does not match its file extension. Please choose the original PDF, JPG or PNG file.","error");return}
+ const path=selectedStaffId+"/"+crypto.randomUUID()+"."+ext;
  $("uploadButton").disabled=true;$("uploadButton").textContent="Uploading…";
- const up=await db.storage.from("staff-personnel-documents").upload(path,file,{contentType:file.type,upsert:false});
- if(up.error){$("uploadButton").disabled=false;$("uploadButton").textContent="Upload document";message("Upload failed: "+up.error.message,"error");return}
- const ins=await db.from("staff_documents").insert({staff_id:selectedStaffId,document_type:$("documentType").value,object_path:path,original_file_name:file.name,mime_type:file.type,file_size:file.size,uploaded_by:user.id});
- $("uploadButton").disabled=false;$("uploadButton").textContent="Upload document";
- if(ins.error){await db.storage.from("staff-personnel-documents").remove([path]);message("Could not save document details: "+ins.error.message,"error");return}
- $("uploadForm").reset();message("Document uploaded successfully and is awaiting review.","ok");await loadDocs();
+ try{
+   const up=await db.storage.from("staff-personnel-documents").upload(path,file,{contentType:expectedMime,cacheControl:"3600",upsert:false});
+   if(up.error){message("Upload failed: "+up.error.message+". Check your connection and confirm that your sign-in email is linked to your staff record.","error");return}
+   const ins=await db.from("staff_documents").insert({staff_id:selectedStaffId,document_type:$("documentType").value,object_path:path,original_file_name:file.name,mime_type:expectedMime,file_size:file.size,uploaded_by:user.id});
+   if(ins.error){await db.storage.from("staff-personnel-documents").remove([path]);message("The file reached secure storage but its record could not be saved: "+ins.error.message+". The incomplete file was removed; please try again.","error");return}
+   $("uploadForm").reset();message("Document uploaded successfully and is awaiting review.","ok");await loadDocs();
+ }catch(error){message("Upload could not be completed: "+(error?.message||"Network error")+". Please try again.","error")}
+ finally{$("uploadButton").disabled=false;$("uploadButton").textContent="Upload document"}
 });
 $("documentRows").addEventListener("click",async e=>{
  const b=e.target.closest("button");if(!b)return;
