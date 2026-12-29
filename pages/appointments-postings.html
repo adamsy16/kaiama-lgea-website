@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#102b50"><title>Appointment and Posting | KAI-LEMS</title>
+<style>
+:root{--navy:#102b50;--blue:#174b83;--green:#18864b;--ink:#243449;--muted:#64748b;--line:#e2e8f0;--bg:#f3f6fa}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);font-family:Arial,Helvetica,sans-serif;color:var(--ink)}
+header{background:var(--navy);color:#fff}.bar,main{max-width:1150px;margin:auto}.bar{padding:14px 18px;display:flex;justify-content:space-between;align-items:center;gap:12px}.brand{color:#fff;text-decoration:none;font-weight:700}.brand small{display:block;color:#cbd5e1;font-weight:400;margin-top:4px}.navlink{color:#fff;text-decoration:none;border:1px solid #ffffff60;border-radius:7px;padding:9px 12px;font-size:13px}
+main{padding:26px 18px 55px}.hero{background:linear-gradient(115deg,#102b50,#1b568b);color:white;border-radius:13px;padding:25px}.eyebrow{font-size:11px;letter-spacing:1px;color:#b9d9c7;font-weight:700}.hero h1{margin:8px 0}.hero p{margin:0;color:#e1eaf3;line-height:1.6;max-width:800px}
+.notice{margin-top:15px;padding:12px 14px;border-radius:8px;background:#eff6ff;color:#1e40af;font-size:13px;line-height:1.55}.notice.error{background:#fff1f2;color:#9f1239}.notice.success{background:#ecfdf3;color:#166534}
+.panel{background:#fff;border:1px solid var(--line);border-radius:11px;padding:20px;margin-top:17px}.panel h2{margin:0 0 6px;color:var(--navy);font-size:19px}.hint{margin:0 0 16px;color:var(--muted);font-size:13px;line-height:1.6}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}label{display:block;color:#334155;font-size:13px;font-weight:700}input,select,textarea{display:block;width:100%;margin-top:7px;padding:11px;border:1px solid #cbd5e1;border-radius:7px;background:#fff;color:var(--ink);font:14px Arial}textarea{min-height:90px;resize:vertical}.wide{grid-column:1/-1}.actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:16px}button,.button{display:inline-block;border:0;border-radius:7px;background:var(--blue);color:white;padding:11px 15px;font-weight:700;font-size:13px;text-decoration:none;cursor:pointer}button.primary{background:var(--green)}button.secondary{background:#64748b}button:disabled{opacity:.6;cursor:wait}.tablewrap{overflow-x:auto}table{width:100%;border-collapse:collapse;min-width:850px}th,td{text-align:left;padding:12px 10px;border-bottom:1px solid var(--line);font-size:13px;vertical-align:top}th{background:#f8fafc;color:#53657a}td small{display:block;color:var(--muted);margin-top:4px}.pill{display:inline-block;padding:5px 8px;border-radius:20px;background:#f1f5f9;color:#475569;font-size:11px;font-weight:700}.pill.approved{background:#dcfce7;color:#166534}.pill.cancelled{background:#fee2e2;color:#991b1b}.rowactions{display:flex;gap:6px;flex-wrap:wrap}.rowactions button{padding:7px 9px;font-size:11px}.empty{text-align:center;padding:24px;color:var(--muted)}#app[hidden], [hidden]{display:none!important}#loading,#denied{max-width:650px;margin:13vh auto;padding:28px;background:#fff;border-radius:12px;text-align:center}#loading h1,#denied h1{color:var(--navy)}#loading p,#denied p{color:var(--muted);line-height:1.6}#denied a{color:var(--blue)}
+@media(max-width:650px){main{padding:18px 12px 40px}.hero{padding:20px}.panel{padding:15px}.grid{grid-template-columns:1fr}.wide{grid-column:auto}.bar{padding:12px}}
+</style>
+</head>
+<body>
+<div id="loading"><h1>Verifying officer access…</h1><p>Please wait while KAI-LEMS checks your account.</p></div>
+<div id="denied" hidden><h1>Access restricted</h1><p id="deniedText">Please sign in with an authorised officer account.</p><a href="../login.html">Return to sign in</a></div>
+<div id="app" hidden>
+<header><div class="bar"><a class="brand" href="officer-dashboard.html">KAIAMA LGEA<small>Personnel Management Department</small></a><a class="navlink" href="officer-dashboard.html">Officer dashboard</a></div></header>
+<main>
+<section class="hero"><span class="eyebrow">PERSONNEL MANAGEMENT · DEPARTMENT 1</span><h1>Appointment and Posting</h1><p>Record staff appointments, official references, effective dates and posting destinations. Posting entries form a dated history linked to each staff member's existing personnel record.</p></section>
+<div id="message" class="notice" role="status" hidden></div>
+<section id="formPanel" class="panel" hidden>
+<h2 id="formTitle">Add appointment or posting record</h2><p class="hint">Only Super Admin and LGEA Administrators can create and approve personnel actions. Use verified details from official documents.</p>
+<form id="recordForm">
+<div class="grid">
+<label>Staff member *<select id="staffId" required><option value="">Loading staff list…</option></select></label>
+<label>Record type *<select id="recordType" required><option value="appointment">Appointment</option><option value="posting">Posting</option></select></label>
+<label>Appointment / posting action *<select id="actionType" required></select></label>
+<label>Reference number<input id="referenceNumber" maxlength="100" placeholder="Official letter or reference number"></label>
+<label>Effective date *<input id="effectiveDate" type="date" required></label>
+<label>Designation / position<input id="designation" maxlength="120" placeholder="Position stated in the official letter"></label>
+<div id="destinationFields" class="wide grid" hidden>
+<label>Posting destination type *<select id="destinationType"><option value="school">School</option><option value="lgea_office">LGEA office / unit</option></select></label>
+<label>School or office name *<input id="destinationName" maxlength="200" placeholder="Enter the verified destination"></label>
+</div>
+<label class="wide">Notes<textarea id="notes" maxlength="3000" placeholder="Relevant details from the official appointment or posting decision"></textarea></label>
+</div>
+<div class="actions"><button id="saveButton" class="primary" type="submit">Save as draft</button><button id="saveApproveButton" type="button">Save and approve</button><button id="clearButton" class="secondary" type="button">Clear form</button></div>
+</form>
+</section>
+<section class="panel"><h2>Appointment and posting history</h2><p class="hint">Records are linked to the staff register and sorted by effective date. Existing Staff Records are not overwritten by these entries.</p>
+<div class="tablewrap"><table><thead><tr><th>Staff member</th><th>Record</th><th>Effective date</th><th>Reference</th><th>Designation / destination</th><th>Status</th><th>Action</th></tr></thead><tbody id="recordRows"><tr><td colspan="7">Loading records…</td></tr></tbody></table></div>
+</section>
+<section class="panel"><h2>Appointment and posting letters</h2><p class="hint">Staff can upload their appointment and posting letters through the existing Personnel Document Centre. The documents remain in private storage and follow the current personnel-document review permissions.</p><a class="button" href="staff-documents.html">Open Personnel Document Centre →</a></section>
+</main>
+</div>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>
+(function(){
+const db=window.supabase.createClient("https://qjimylgggzriddpflrlv.supabase.co","sb_publishable_tmJV1CklTlh3eTAlZxta8w_8QhJyGAr",{auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:true}});
+const $=id=>document.getElementById(id);
+const names={super_admin:"Super Admin",lgea_administrator:"LGEA Administrator",education_officer:"Education Officer",data_reporting_officer:"Data/Reporting Officer",auditor:"Auditor"};
+const readers=["super_admin","lgea_administrator","education_officer","data_reporting_officer","auditor"];
+const writers=["super_admin","lgea_administrator"];
+let canWrite=false,staff=[];
+const appointmentActions=["New appointment","Confirmation of appointment","Regularisation","Conversion","Re-engagement","Other appointment"];
+const postingActions=["Initial posting","Deployment","Posting adjustment","Other posting"];
+function esc(v){return String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
+function message(t,type){$("message").textContent=t;$("message").className="notice"+(type?" "+type:"");$("message").hidden=false;}
+function updateType(){const posting=$("recordType").value==="posting";$("destinationFields").hidden=!posting;$("destinationType").required=posting;$("destinationName").required=posting;$("actionType").innerHTML=(posting?postingActions:appointmentActions).map(x=>'<option value="'+esc(x)+'">'+esc(x)+'</option>').join("");}
+function resetForm(){$("recordForm").reset();updateType();$("formTitle").textContent="Add appointment or posting record";}
+function staffLabel(r){return r.full_name+" ("+r.staff_number+")";}
+async function loadStaff(){
+ const {data,error}=await db.from("staff_records").select("id,staff_number,full_name").order("full_name");
+ if(error)throw error;staff=data||[];
+ $("staffId").innerHTML='<option value="">Select staff member</option>'+staff.map(r=>'<option value="'+esc(r.id)+'">'+esc(staffLabel(r))+'</option>').join("");
+}
+async function loadRecords(){
+ $("recordRows").innerHTML='<tr><td colspan="7">Loading records…</td></tr>';
+ const {data,error}=await db.from("staff_appointment_postings").select("id,staff_id,record_type,action_type,reference_number,effective_date,designation,destination_type,destination_name,record_status,staff_records(full_name,staff_number)").order("effective_date",{ascending:false});
+ if(error){$("recordRows").innerHTML='<tr><td colspan="7">Records could not be loaded.</td></tr>';message("Could not load appointment and posting records: "+error.message,"error");return;}
+ const rows=data||[];
+ $("recordRows").innerHTML=rows.length?rows.map(r=>{
+  const person=r.staff_records||{},detail=[r.designation,r.destination_name].filter(Boolean).join(" · ")||"—";
+  const status=esc(r.record_status);
+  const actions=canWrite&&r.record_status==="draft"?'<button data-approve="'+esc(r.id)+'" type="button" class="primary">Approve</button><button data-cancel="'+esc(r.id)+'" type="button" class="secondary">Cancel</button>':"—";
+  return '<tr><td><strong>'+esc(person.full_name||"Staff record")+'</strong><small>'+esc(person.staff_number||"")+'</small></td><td>'+esc(r.record_type==="appointment"?"Appointment":"Posting")+'<small>'+esc(r.action_type)+'</small></td><td>'+esc(r.effective_date)+'</td><td>'+esc(r.reference_number||"—")+'</td><td>'+esc(detail)+'</td><td><span class="pill '+status+'">'+esc(status.charAt(0).toUpperCase()+status.slice(1))+'</span></td><td><div class="rowactions">'+actions+'</div></td></tr>';
+ }).join(""):'<tr><td class="empty" colspan="7">No appointment or posting records have been entered yet.</td></tr>';
+}
+async function saveRecord(approve){
+ if(!canWrite)return;
+ const type=$("recordType").value;
+ const payload={staff_id:$("staffId").value,record_type:type,action_type:$("actionType").value,reference_number:$("referenceNumber").value.trim()||null,effective_date:$("effectiveDate").value,designation:$("designation").value.trim()||null,destination_type:type==="posting"?$("destinationType").value:null,destination_name:type==="posting"?$("destinationName").value.trim():null,notes:$("notes").value.trim()||null,record_status:approve?"approved":"draft",updated_by:null};
+ if(!payload.staff_id||!payload.effective_date||(type==="posting"&&!payload.destination_name)){message("Please complete all required fields.","error");return;}
+ const {data:{user}}=await db.auth.getUser();payload.created_by=user.id;
+ if(approve){payload.approved_by=user.id;payload.approved_at=new Date().toISOString();}
+ $("saveButton").disabled=true;$("saveApproveButton").disabled=true;
+ const {error}=await db.from("staff_appointment_postings").insert(payload);
+ $("saveButton").disabled=false;$("saveApproveButton").disabled=false;
+ if(error){message("Could not save this record: "+error.message,"error");return;}
+ message(approve?"Appointment/posting record saved and approved.":"Appointment/posting record saved as draft.","success");resetForm();await loadRecords();
+}
+async function changeStatus(id,status){
+ const {data:{user}}=await db.auth.getUser();
+ const payload={record_status:status,updated_by:user.id};
+ if(status==="approved"){payload.approved_by=user.id;payload.approved_at=new Date().toISOString();}
+ else{payload.approved_by=null;payload.approved_at=null;}
+ const {error}=await db.from("staff_appointment_postings").update(payload).eq("id",id);
+ if(error){message("Could not update the record: "+error.message,"error");return;}
+ message(status==="approved"?"Record approved.":"Record cancelled.","success");await loadRecords();
+}
+async function start(){
+ const {data:{session},error}=await db.auth.getSession();
+ if(error||!session){$("loading").hidden=true;$("denied").hidden=false;return;}
+ const {data:p,error:pe}=await db.from("user_profiles").select("role,is_active").eq("user_id",session.user.id).maybeSingle();
+ if(pe||!p||!p.is_active||!readers.includes(p.role)){ $("loading").hidden=true;$("denied").hidden=false;$("deniedText").textContent="Your account does not have permission to view personnel appointment and posting records.";return;}
+ canWrite=writers.includes(p.role);
+ $("loading").hidden=true;$("app").hidden=false;
+ if(canWrite)$("formPanel").hidden=false;
+ else $("message").textContent="Read-only access · "+names[p.role];
+ try{await loadStaff();await loadRecords();}catch(e){message("Could not load the staff register: "+e.message,"error");}
+}
+$("recordType").addEventListener("change",updateType);
+$("recordForm").addEventListener("submit",e=>{e.preventDefault();saveRecord(false);});
+$("saveApproveButton").addEventListener("click",()=>{if($("recordForm").reportValidity())saveRecord(true);});
+$("clearButton").addEventListener("click",resetForm);
+$("recordRows").addEventListener("click",e=>{const a=e.target.closest("[data-approve]"),c=e.target.closest("[data-cancel]");if(a)changeStatus(a.dataset.approve,"approved");if(c&&confirm("Cancel this personnel record?"))changeStatus(c.dataset.cancel,"cancelled");});
+updateType();start();
+})();
+</script>
+</body></html>
