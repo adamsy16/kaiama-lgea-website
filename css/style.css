@@ -76,3 +76,14 @@ footer{background:#091d34;color:#d5e0eb}.footer-main{display:grid;grid-template-
 .home-welcome-link{display:inline-flex;gap:14px;align-items:center;margin-top:25px;padding:12px 17px;background:var(--green);border-radius:5px;color:#fff;text-decoration:none;font-size:12px;font-weight:800}
 .home-welcome-link:hover{background:#116c3b}
 @media(max-width:700px){.home-welcome{width:92%;min-height:calc(100vh - 220px)}.home-welcome .container{padding-top:45px;padding-bottom:45px}}
+
+/* Refined phone experience: safe sizing, readable tap targets and no sideways scrolling */
+@media(max-width:700px){
+  body{overflow-x:hidden;}
+  .navbar{gap:10px;}
+  .menu-toggle{min-width:42px;min-height:42px;}
+  .nav-links>a{min-height:44px;display:flex;align-items:center;}
+  .hero-actions .btn,.home-welcome-link{min-height:44px;}
+  .home-gallery{padding-top:12px;padding-bottom:12px;}
+}
+@media(max-width:380px){.brand-copy strong{font-size:11px}.brand-copy small{font-size:8px}.container{width:92%}}
