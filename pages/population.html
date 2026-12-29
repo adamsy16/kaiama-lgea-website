@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Aggregated student population breakdown framework for Kaiama Local Government Education Authority.">
+    <title>Student Population Breakdown | Kaiama LGEA</title>
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../css/population.css">
+</head>
+<body>
+    <header class="header">
+        <div class="container navbar">
+            <a href="../index.html" class="brand"><span class="brand-logo">K</span><span><strong>KAIAMA LGEA</strong><small>Education Authority</small></span></a>
+            <button class="menu-toggle" id="menuToggle" aria-label="Toggle navigation" aria-expanded="false">☰</button>
+            <nav class="nav-links" id="navLinks">
+                <a href="../index.html">Home</a>
+                <a href="about.html">About Us</a>
+                <a href="schools.html">Schools Directory</a>
+                <a href="students.html">Student Records</a>
+                <a href="enrolment.html">Enrolment Returns</a>
+                <a href="student-movements.html">Admissions &amp; Transfers</a>
+                <a href="population.html" aria-current="page">Population Breakdown</a>
+                <a href="staff.html">Teachers &amp; Staff</a>
+                <a href="../index.html#contact">Contact</a>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <section class="population-hero">
+            <div class="container">
+                <span class="population-eyebrow">EDUCATION STATISTICS &amp; PLANNING</span>
+                <h1>Student Population Breakdown</h1>
+                <p>A framework for reviewing verified, aggregated enrolment figures across schools and education levels in Kaiama Local Government Area.</p>
+            </div>
+        </section>
+
+        <section class="section">
+            <div class="container">
+                <span class="section-label">POPULATION REPORTING</span>
+                <h2>Understand Enrolment Across the Education Network</h2>
+                <p class="population-intro">When school returns have been submitted and approved, authorised officers will be able to compare student population totals across selected reporting periods and categories.</p>
+
+                <div class="breakdown-grid">
+                    <article><span class="breakdown-number">01</span><h3>By education level</h3><p>Compare verified totals for primary, junior secondary and senior secondary education, where applicable.</p></article>
+                    <article><span class="breakdown-number">02</span><h3>By school</h3><p>Review aggregated enrolment totals for each verified school in the LGEA directory.</p></article>
+                    <article><span class="breakdown-number">03</span><h3>By class</h3><p>Compare class-level totals within each school and reporting academic year.</p></article>
+                    <article><span class="breakdown-number">04</span><h3>By gender</h3><p>Review boys, girls and combined totals using approved school returns.</p></article>
+                </div>
+
+                <div class="population-preview">
+                    <div class="preview-heading">
+                        <div><span class="section-label">REPORT PREVIEW</span><h2>Summary Table Structure</h2></div>
+                        <span class="preview-status">No live figures</span>
+                    </div>
+                    <p class="preview-description">The reporting system will apply filters for academic year, school category, school and class. The table below illustrates the planned columns only.</p>
+                    <div class="population-table-scroll">
+                        <table class="population-table">
+                            <thead><tr><th>Reporting group</th><th>Boys</th><th>Girls</th><th>Total</th></tr></thead>
+                            <tbody>
+                                <tr><td>Primary schools</td><td>—</td><td>—</td><td>—</td></tr>
+                                <tr><td>Junior secondary</td><td>—</td><td>—</td><td>—</td></tr>
+                                <tr><td>Senior secondary</td><td>—</td><td>—</td><td>—</td></tr>
+                                <tr class="population-total"><th>Overall total</th><th>—</th><th>—</th><th>—</th></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <div class="quality-panel">
+                    <span class="section-label">DATA QUALITY CONTROLS</span>
+                    <h2>Reliable Statistics Require Verified Returns</h2>
+                    <ul>
+                        <li>Count only school returns approved by an authorised reviewer.</li>
+                        <li>Use a consistent academic year and verified school identifiers.</li>
+                        <li>Prevent duplicate school submissions from inflating totals.</li>
+                        <li>Keep a record of corrections and the officer who approved them.</li>
+                        <li>Show the reporting period and approval status alongside published figures.</li>
+                    </ul>
+                </div>
+
+                <div class="population-notice">
+                    <h3>Implementation status and privacy</h3>
+                    <p>This is a design framework, not a live statistics dashboard. It contains no official population figures and is not connected to a database. Live reports must use approved aggregated returns from a secure system. Individual learner identities and personal information must never appear in public population reports.</p>
+                </div>
+
+                <a class="btn btn-primary population-back" href="students.html">Back to Student Records</a>
+            </div>
+        </section>
+    </main>
+
+    <footer id="contact">
+        <div class="container footer-content">
+            <div><h3>KAIAMA LGEA</h3><p>Kaiama Local Government Area, Kwara State, Nigeria.</p></div>
+            <p>&copy; <span id="year"></span> Kaiama Local Government Education Authority.</p>
+            <p>All rights reserved.</p>
+        </div>
+    </footer>
+    <script src="../js/main.js"></script>
+</body>
+</html>
