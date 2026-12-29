@@ -54,7 +54,7 @@
             <div class="inspection-form-heading"><div><span class="section-label">SCHOOL VISIT RECORD</span><h2 id="inspectionFormTitle">Record an inspection</h2><p>Enter factual observations. Avoid unnecessary personal learner information.</p></div><span class="required-note">* Required</span></div>
             <input type="hidden" id="inspectionId">
             <div class="inspection-base-fields">
-              <label>School *<select id="inspectionSchool" required><option value="">Select an active registered school</option></select></label>
+              <label>School name *<input id="inspectionSchool" type="text" maxlength="200" required autocomplete="organization" placeholder="Type the full school name"></label>
               <label>Visit date *<input id="inspectionDate" type="date" required></label>
               <label>Inspection type *<select id="inspectionType" required><option value="routine">Routine supervision</option><option value="follow_up">Follow-up visit</option><option value="thematic">Thematic inspection</option><option value="emergency">Special / emergency visit</option></select></label>
             </div>
@@ -111,21 +111,15 @@
     const esc=v=>String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
     const today=()=>{const d=new Date();d.setMinutes(d.getMinutes()-d.getTimezoneOffset());return d.toISOString().slice(0,10);};
     function notify(message,error){$("inspectionMessage").textContent=message;$("inspectionMessage").className="inspection-message "+(error?"error":"success");$("inspectionMessage").hidden=false;}
-    function schoolName(id){const s=schools.find(x=>x.id===id);return s?s.school_name:"School unavailable";}
+    function schoolName(record){return record.school_name||"School name unavailable";}
     function checkedAreas(){return Array.from(document.querySelectorAll('input[name="inspectionArea"]:checked')).map(x=>x.value);}
     function setAreas(values){document.querySelectorAll('input[name="inspectionArea"]').forEach(x=>x.checked=(values||[]).includes(x.value));}
     function setFormLocked(locked){["inspectionSchool","inspectionDate","inspectionType","inspectionFindings","inspectionRecommendations","inspectionAction","inspectionOwner","inspectionTarget"].forEach(id=>$(id).disabled=locked);document.querySelectorAll('input[name="inspectionArea"]').forEach(x=>x.disabled=locked);$("inspectionFollowupFields").hidden=!locked;$("inspectionFollowupFields").querySelectorAll("input,select,textarea").forEach(x=>x.disabled=!locked);}
     function resetForm(){mode="new";$("inspectionForm").reset();$("inspectionId").value="";$("inspectionDate").value=today();$("inspectionFormTitle").textContent="Record an inspection";$("saveInspection").textContent="Save draft";$("submitInspection").hidden=false;$("cancelInspection").hidden=true;setFormLocked(false);}
-    async function loadSchools(){
-      const {data,error}=await client.from("schools").select("id,school_code,school_name,operational_status").eq("operational_status","active").order("school_name");
-      if(error){notify("Could not load registered schools: "+error.message,true);return false;}
-      schools=data||[];$("inspectionSchool").innerHTML='<option value="">Select an active registered school</option>'+schools.map(s=>'<option value="'+esc(s.id)+'">'+esc(s.school_name)+' ('+esc(s.school_code)+')</option>').join("");
-      if(!schools.length)notify("No active registered schools are available. Add and activate schools in School Registry first.",true);
-      return true;
-    }
+    async function loadSchools(){return true;}
     function renderRows(){
       const q=$("inspectionSearch").value.trim().toLowerCase();
-      const shown=records.filter(r=>(schoolName(r.school_id)+" "+r.visit_date+" "+typeNames[r.inspection_type]+" "+statuses[r.status]+" "+(r.findings||"")).toLowerCase().includes(q));
+      const shown=records.filter(r=>(schoolName(r)+" "+r.visit_date+" "+typeNames[r.inspection_type]+" "+statuses[r.status]+" "+(r.findings||"")).toLowerCase().includes(q));
       $("inspectionTotal").textContent=records.length;
       $("inspectionSubmitted").textContent=records.filter(r=>r.status==="submitted").length;
       $("inspectionApproved").textContent=records.filter(r=>r.status==="approved").length;
@@ -134,24 +128,24 @@
         const edit=canWrite&&["draft","returned"].includes(r.status),review=reviewers.includes(role)&&r.status==="submitted",follow=canWrite&&r.status==="approved";
         const action=edit?'<button class="inspection-edit" data-edit="'+esc(r.id)+'" type="button">Edit</button>':review?'<button class="inspection-edit" data-review="approved" data-id="'+esc(r.id)+'" type="button">Approve</button> <button class="inspection-return" data-review="returned" data-id="'+esc(r.id)+'" type="button">Return</button>':follow?'<button class="inspection-edit" data-follow="'+esc(r.id)+'" type="button">Update follow-up</button>':"View only";
         const snippet=(r.findings||"").length>100?(r.findings||"").slice(0,100)+"…":r.findings||"";
-        return '<tr><td><strong>'+esc(schoolName(r.school_id))+'</strong><small>'+esc(r.visit_date)+'</small></td><td>'+esc(typeNames[r.inspection_type]||r.inspection_type)+'</td><td>'+esc(snippet)+'</td><td><span class="inspection-action-status action-'+esc(r.action_status)+'">'+esc(r.action_status.replace("_"," "))+'</span>'+(r.target_date?'<small>Target: '+esc(r.target_date)+'</small>':"")+'</td><td><span class="inspection-status status-'+esc(r.status)+'">'+esc(statuses[r.status])+'</span></td><td>'+action+'</td></tr>';
+        return '<tr><td><strong>'+esc(schoolName(r))+'</strong><small>'+esc(r.visit_date)+'</small></td><td>'+esc(typeNames[r.inspection_type]||r.inspection_type)+'</td><td>'+esc(snippet)+'</td><td><span class="inspection-action-status action-'+esc(r.action_status)+'">'+esc(r.action_status.replace("_"," "))+'</span>'+(r.target_date?'<small>Target: '+esc(r.target_date)+'</small>':"")+'</td><td><span class="inspection-status status-'+esc(r.status)+'">'+esc(statuses[r.status])+'</span></td><td>'+action+'</td></tr>';
       }).join(""):'<tr><td colspan="6">No inspection records found.</td></tr>';
     }
     async function loadRecords(){
       $("inspectionRows").innerHTML='<tr><td colspan="6">Loading inspection records…</td></tr>';
-      const {data,error}=await client.from("school_inspections").select("id,school_id,visit_date,inspection_type,areas_reviewed,findings,recommendations,action_required,action_owner,target_date,action_status,follow_up_date,follow_up_notes,status,review_note,created_at").order("visit_date",{ascending:false});
+      const {data,error}=await client.from("school_inspections").select("id,school_id,school_name,visit_date,inspection_type,areas_reviewed,findings,recommendations,action_required,action_owner,target_date,action_status,follow_up_date,follow_up_notes,status,review_note,created_at").order("visit_date",{ascending:false});
       if(error){$("inspectionRows").innerHTML='<tr><td colspan="6">Inspection records could not be loaded.</td></tr>';notify("Could not load inspection records: "+error.message,true);return;}
       records=data||[];renderRows();
     }
     function fillForm(r,followOnly){
-      mode=followOnly?"followup":"edit";$("inspectionId").value=r.id;$("inspectionSchool").value=r.school_id;$("inspectionDate").value=r.visit_date;$("inspectionType").value=r.inspection_type;
+      mode=followOnly?"followup":"edit";$("inspectionId").value=r.id;$("inspectionSchool").value=r.school_name||"";$("inspectionDate").value=r.visit_date;$("inspectionType").value=r.inspection_type;
       setAreas(r.areas_reviewed);$("inspectionFindings").value=r.findings||"";$("inspectionRecommendations").value=r.recommendations||"";$("inspectionAction").value=r.action_required||"";$("inspectionOwner").value=r.action_owner||"";$("inspectionTarget").value=r.target_date||"";
       $("inspectionActionStatus").value=r.action_status||"pending";$("inspectionFollowupDate").value=r.follow_up_date||"";$("inspectionFollowupNotes").value=r.follow_up_notes||"";
       $("inspectionFormTitle").textContent=followOnly?"Update corrective-action follow-up":"Edit inspection draft";
       $("saveInspection").textContent=followOnly?"Save follow-up":"Update draft";$("submitInspection").hidden=followOnly;$("cancelInspection").hidden=false;setFormLocked(followOnly);
       $("inspectionForm").scrollIntoView({behavior:"smooth",block:"start"});
     }
-    function payload(){return {school_id:$("inspectionSchool").value,visit_date:$("inspectionDate").value,inspection_type:$("inspectionType").value,areas_reviewed:checkedAreas(),findings:$("inspectionFindings").value.trim(),recommendations:$("inspectionRecommendations").value.trim()||null,action_required:$("inspectionAction").value.trim()||null,action_owner:$("inspectionOwner").value.trim()||null,target_date:$("inspectionTarget").value||null};}
+    function payload(){return {school_id:null,school_name:$("inspectionSchool").value.trim(),visit_date:$("inspectionDate").value,inspection_type:$("inspectionType").value,areas_reviewed:checkedAreas(),findings:$("inspectionFindings").value.trim(),recommendations:$("inspectionRecommendations").value.trim()||null,action_required:$("inspectionAction").value.trim()||null,action_owner:$("inspectionOwner").value.trim()||null,target_date:$("inspectionTarget").value||null};}
     async function save(submit){
       if(!canWrite)return;
       if(mode==="followup"){
@@ -198,7 +192,7 @@
       if(!readable.includes(role)){$("inspectionDenied").hidden=false;return;}
       $("inspectionArea").hidden=false;canWrite=writers.includes(role);
       if(canWrite)$("inspectionForm").hidden=false;else notify("Your role has read-only access to inspection records.",false);
-      await loadSchools();resetForm();await loadRecords();
+      resetForm();await loadRecords();
     }
     init();
   })();
