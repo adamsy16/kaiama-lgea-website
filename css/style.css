@@ -53,3 +53,7 @@ footer{background:#091d34;color:#d5e0eb}.footer-main{display:grid;grid-template-
   .home-footer-inner{padding:15px 0;align-items:flex-start;flex-direction:column;gap:10px}
 }
 @media(prefers-reduced-motion:reduce){.education-gallery img{transition:none}}
+
+/* Official Kwara State Government emblem */
+.brand-emblem{width:48px;height:48px;object-fit:contain;display:block;flex-shrink:0}
+@media(max-width:480px){.brand-emblem{width:42px;height:42px}}
