@@ -11,13 +11,16 @@ main{max-width:1200px;margin:25px auto;padding:0 18px 48px}.welcome{background:l
 .message{padding:12px 14px;border-radius:8px;margin-top:14px;background:#eff6ff;color:#1e40af;font-size:13px;line-height:1.5}.message.error{background:#fff1f2;color:#9f1239}.message.success{background:#ecfdf3;color:#166534}
 .section-head{display:flex;align-items:end;justify-content:space-between;gap:12px;margin:27px 0 13px}.section-head h2{margin:0;color:var(--navy);font-size:20px}.section-head p{margin:5px 0 0;color:var(--muted);font-size:13px}.refresh{border:0;background:#e7eff7;color:var(--blue);padding:9px 12px;border-radius:7px;font-weight:700;cursor:pointer}
 .metrics{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}.metric{background:white;border:1px solid var(--line);border-radius:11px;padding:16px}.metric span{font-size:12px;color:var(--muted)}.metric strong{display:block;font-size:29px;color:var(--navy);margin:8px 0 3px}.metric small{font-size:11px;color:var(--muted)}
-.group{margin-top:25px}.group-head{display:flex;align-items:center;gap:10px;margin-bottom:12px}.group-mark{width:34px;height:34px;display:grid;place-items:center;border-radius:9px;background:#eaf2f8;color:var(--blue);font-weight:700}.group-head h2{font-size:17px;color:var(--navy);margin:0}.group-head p{font-size:12px;color:var(--muted);margin:3px 0 0}.tiles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}.tile{display:flex;flex-direction:column;min-height:140px;padding:16px;background:white;border:1px solid var(--line);border-radius:11px;text-decoration:none;color:inherit;transition:border-color .15s,transform .15s}.tile:hover{border-color:#9bb6d0;transform:translateY(-2px)}.tile-icon{width:34px;height:34px;display:grid;place-items:center;background:#edf5f0;color:var(--green);border-radius:9px;font-size:17px}.tile strong{margin:11px 0 5px;color:var(--navy);font-size:14px}.tile small{color:var(--muted);font-size:12px;line-height:1.5}.tile em{font-style:normal;color:var(--green);font-size:11px;font-weight:700;margin-top:auto;padding-top:10px}
+.group{margin-top:25px}
+.workspace-heading{display:flex;justify-content:space-between;align-items:end;gap:16px;margin:30px 0 15px}.workspace-heading span{font-size:10px;letter-spacing:1.5px;font-weight:800;color:var(--green)}.workspace-heading h2{margin:4px 0;color:var(--navy);font-size:22px}.workspace-heading p{margin:0;color:var(--muted);font-size:13px}
+.workspace-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;align-items:stretch}.workspace-grid .group{margin:0;padding:18px;background:#fff;border:1px solid var(--line);border-radius:12px}.workspace-grid .tiles{grid-template-columns:repeat(2,minmax(0,1fr))}.workspace-grid .group:first-child .tiles,.workspace-grid .group:nth-child(2) .tiles,.workspace-grid .group:nth-child(3) .tiles,.workspace-grid .group:nth-child(4) .tiles,.workspace-grid .group:nth-child(5) .tiles{grid-template-columns:1fr}.workspace-grid .tile{min-height:125px}.workspace-grid .group-head{align-items:flex-start}.workspace-grid .group-head h2{line-height:1.3}
+.group-head{display:flex;align-items:center;gap:10px;margin-bottom:12px}.group-mark{width:34px;height:34px;display:grid;place-items:center;border-radius:9px;background:#eaf2f8;color:var(--blue);font-weight:700}.group-head h2{font-size:17px;color:var(--navy);margin:0}.group-head p{font-size:12px;color:var(--muted);margin:3px 0 0}.tiles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}.tile{display:flex;flex-direction:column;min-height:140px;padding:16px;background:white;border:1px solid var(--line);border-radius:11px;text-decoration:none;color:inherit;transition:border-color .15s,transform .15s}.tile:hover{border-color:#9bb6d0;transform:translateY(-2px)}.tile-icon{width:34px;height:34px;display:grid;place-items:center;background:#edf5f0;color:var(--green);border-radius:9px;font-size:17px}.tile strong{margin:11px 0 5px;color:var(--navy);font-size:14px}.tile small{color:var(--muted);font-size:12px;line-height:1.5}.tile em{font-style:normal;color:var(--green);font-size:11px;font-weight:700;margin-top:auto;padding-top:10px}
 .bottom-grid{display:grid;grid-template-columns:1.2fr .8fr;gap:14px;margin-top:22px}.panel{background:white;border:1px solid var(--line);border-radius:11px;padding:18px}.panel h2{margin:0 0 8px;color:var(--navy);font-size:17px}.panel p{margin:0;color:var(--muted);font-size:13px;line-height:1.55}.task-list{margin-top:12px;display:grid;gap:9px}.task{display:flex;justify-content:space-between;gap:10px;padding:10px 0;border-bottom:1px solid var(--line);font-size:12px}.task:last-child{border-bottom:0}.task b{color:var(--navy)}.task span{color:var(--muted)}
 .empty{padding:18px;text-align:center;color:var(--muted);font-size:13px;background:#f8fafc;border-radius:8px}
 #loading,#denied{max-width:650px;margin:13vh auto;padding:28px;background:white;border-radius:12px;text-align:center}#loading h1,#denied h1{color:var(--navy)}#loading p,#denied p{color:var(--muted);line-height:1.6}#denied a{color:var(--blue);font-weight:700}
 footer{background:var(--navy);color:#dbe5ef;padding:18px;font-size:12px}footer .inner{max-width:1200px;margin:auto;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}[hidden]{display:none!important}
-@media(max-width:850px){.metrics{grid-template-columns:repeat(2,minmax(0,1fr))}.tiles{grid-template-columns:repeat(2,minmax(0,1fr))}.bottom-grid{grid-template-columns:1fr}}
-@media(max-width:560px){.top-inner{padding:11px 13px}.brand img{width:38px;height:38px}.signout{font-size:12px;padding:8px 10px}main{margin:16px auto;padding:0 12px 35px}.welcome{padding:22px 18px}.metrics{gap:8px}.metric{padding:12px}.metric strong{font-size:24px}.tiles{grid-template-columns:1fr}.section-head{align-items:flex-start;flex-direction:column}}
+@media(max-width:850px){.workspace-grid{grid-template-columns:1fr}.tiles{grid-template-columns:repeat(2,minmax(0,1fr))}.bottom-grid{grid-template-columns:1fr}}
+@media(max-width:560px){.workspace-heading{align-items:flex-start;flex-direction:column}.workspace-grid{gap:12px}.workspace-grid .group{padding:14px}.workspace-grid .tiles{grid-template-columns:1fr}.top-inner{padding:11px 13px}.brand img{width:38px;height:38px}.signout{font-size:12px;padding:8px 10px}main{margin:16px auto;padding:0 12px 35px}.welcome{padding:22px 18px}.metrics{gap:8px}.metric{padding:12px}.metric strong{font-size:24px}.tiles{grid-template-columns:1fr}.section-head{align-items:flex-start;flex-direction:column}}
 </style>
 </head>
 <body>
@@ -28,13 +31,8 @@ footer{background:var(--navy);color:#dbe5ef;padding:18px;font-size:12px}footer .
 <main>
 <section class="welcome"><span class="eyebrow">KAI-LEMS · SECURE OPERATIONS</span><h1>Education Officers Dashboard</h1><p>Live overview of school records, personnel, approved enrolment returns and outstanding review work across Kaiama Local Government Area.</p><div class="identity"><span id="email"></span><span id="role"></span><span>Account verified</span></div></section>
 <div id="status" class="message" hidden role="status"></div>
-<div class="section-head"><div><h2>Education overview</h2><p>Figures are calculated from the records your assigned role is permitted to access.</p></div><button id="refresh" class="refresh" type="button">Refresh figures</button></div>
-<section class="metrics">
-<div class="metric"><span>Registered schools</span><strong id="schoolsCount">—</strong><small>Active school records</small></div>
-<div class="metric"><span>Teaching staff</span><strong id="teachersCount">—</strong><small>Active teaching personnel</small></div>
-<div class="metric"><span>Learners</span><strong id="learnersCount">—</strong><small>Latest approved return per school</small></div>
-<div class="metric"><span>Awaiting review</span><strong id="pendingCount">—</strong><small>Enrolment, attendance and inspection</small></div>
-</section>
+<div class="workspace-heading"><div><span>WORKSPACES</span><h2>Departments and services</h2><p>Select a department or service to open its workspace.</p></div><button id="refresh" class="refresh" type="button">Refresh review status</button></div>
+<div class="workspace-grid">
 <section class="group"><div class="group-head"><span class="group-mark">▣</span><div><h2>Personnel Management Department</h2><p>Staff records, appointments and posting, promotion and transfers, and staff welfare.</p></div></div><div class="tiles"><a class="tile" href="personnel-management.html"><span class="tile-icon">▣</span><strong>Open Personnel Management Department</strong><small>Open the dedicated department workspace to access its sections and available modules.</small><em>Open department →</em></a></div></section>
 <section class="group"><div class="group-head"><span class="group-mark">▣</span><div><h2>School Supervision Department</h2><p>School inspections, teachers supervision, school performance monitoring and inspection reports.</p></div></div><div class="tiles"><a class="tile" href="school-supervision.html"><span class="tile-icon">▣</span><strong>Open School Supervision Department</strong><small>Open the dedicated department workspace to access its sections and available modules.</small><em>Open department →</em></a></div></section>
 <section class="group"><div class="group-head"><span class="group-mark">▣</span><div><h2>Planning, Research and Statistics Department</h2><p>School statistics, enrolment information, education planning and annual reports.</p></div></div><div class="tiles"><a class="tile" href="planning-research-statistics.html"><span class="tile-icon">▣</span><strong>Open Planning, Research and Statistics Department</strong><small>Open the dedicated department workspace to access its sections and available modules.</small><em>Open department →</em></a></div></section>
@@ -56,6 +54,7 @@ footer{background:var(--navy);color:#dbe5ef;padding:18px;font-size:12px}footer .
 <a class="tile" href="announcements.html"><span class="tile-icon">▤</span><strong>Announcements &amp; Circulars</strong><small>Publish official notices and circulars.</small><em>Open module →</em></a>
 <a class="tile" href="reporting-history.html"><span class="tile-icon">◷</span><strong>Reporting History</strong><small>Review reporting submissions and activity history.</small><em>Open module →</em></a>
 </div></section>
+</div>
 <div class="bottom-grid"><section class="panel"><h2>Pending review summary</h2><p>Current submissions requiring authorised review.</p><div class="task-list"><div class="task"><b>Enrolment returns</b><span id="pendingEnrolment">—</span></div><div class="task"><b>Attendance returns</b><span id="pendingAttendance">—</span></div><div class="task"><b>School inspections</b><span id="pendingInspections">—</span></div></div></section><section class="panel"><h2>Data and privacy</h2><p>Dashboard figures use protected KAI-LEMS records. Learner names, personal documents and other restricted details are not displayed in this overview. Access to individual records remains controlled by database permissions.</p></section></div>
 </main>
 <footer><div class="inner"><span>© <span id="year"></span> Kaiama Local Government Education Authority</span><span>Kaiama Local Government Area, Kwara State, Nigeria</span></div></footer>
@@ -72,26 +71,17 @@ function message(t,error){$("status").textContent=t;$("status").className="messa
 async function loadDashboard(){
  $("refresh").disabled=true;
  try{
-  const [schools,staff,enrolment,attendance,inspections]=await Promise.all([
-   db.from("schools").select("id,operational_status"),
-   db.from("staff_records").select("id,staff_category,employment_status"),
+  const [enrolment,attendance,inspections]=await Promise.all([
    db.from("enrolment_returns").select("id,school_id,status,submitted_at,enrolment_return_lines(boys_count,girls_count)").order("submitted_at",{ascending:false}).limit(1500),
    db.from("daily_attendance_returns").select("id,status").limit(1500),
    db.from("school_inspections").select("id,status").limit(1500)
   ]);
-  const failed=[schools,staff,enrolment,attendance,inspections].find(x=>x.error);
+  const failed=[enrolment,attendance,inspections].find(x=>x.error);
   if(failed)throw new Error(failed.error.message);
-  const schoolRows=schools.data||[],staffRows=staff.data||[],enrolRows=enrolment.data||[],attendanceRows=attendance.data||[],inspectionRows=inspections.data||[];
-  const latestBySchool=new Map();
-  enrolRows.filter(r=>r.status==="approved").forEach(r=>{if(!latestBySchool.has(r.school_id))latestBySchool.set(r.school_id,r)});
-  let learners=0;latestBySchool.forEach(r=>(r.enrolment_return_lines||[]).forEach(line=>{learners+=(Number(line.boys_count)||0)+(Number(line.girls_count)||0)}));
+  const enrolRows=enrolment.data||[],attendanceRows=attendance.data||[],inspectionRows=inspections.data||[];
   const pendingEnrol=enrolRows.filter(r=>r.status==="submitted").length;
   const pendingAttend=attendanceRows.filter(r=>r.status==="submitted").length;
   const pendingInspect=inspectionRows.filter(r=>r.status==="submitted").length;
-  $("schoolsCount").textContent=schoolRows.filter(s=>s.operational_status==="active").length.toLocaleString();
-  $("teachersCount").textContent=staffRows.filter(s=>s.staff_category==="teaching"&&s.employment_status==="active").length.toLocaleString();
-  $("learnersCount").textContent=learners.toLocaleString();
-  $("pendingCount").textContent=(pendingEnrol+pendingAttend+pendingInspect).toLocaleString();
   $("pendingEnrolment").textContent=pendingEnrol.toLocaleString();
   $("pendingAttendance").textContent=pendingAttend.toLocaleString();
   $("pendingInspections").textContent=pendingInspect.toLocaleString();
