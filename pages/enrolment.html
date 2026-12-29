@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="School enrolment reporting framework for Kaiama Local Government Education Authority.">
+    <title>School Enrolment Returns | Kaiama LGEA</title>
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../css/enrolment.css">
+</head>
+<body>
+    <header class="header">
+        <div class="container navbar">
+            <a href="../index.html" class="brand">
+                <span class="brand-logo">K</span>
+                <span><strong>KAIAMA LGEA</strong><small>Education Authority</small></span>
+            </a>
+            <button class="menu-toggle" id="menuToggle" aria-label="Toggle navigation" aria-expanded="false">☰</button>
+            <nav class="nav-links" id="navLinks">
+                <a href="../index.html">Home</a>
+                <a href="about.html">About Us</a>
+                <a href="schools.html">Schools Directory</a>
+                <a href="students.html">Student Records</a>
+                <a href="enrolment.html" aria-current="page">Enrolment Returns</a>
+                <a href="staff.html">Teachers &amp; Staff</a>
+                <a href="../index.html#contact">Contact</a>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <section class="enrolment-hero">
+            <div class="container">
+                <span class="enrolment-eyebrow">EDUCATION DATA &amp; PLANNING</span>
+                <h1>School Enrolment Reporting</h1>
+                <p>A standard framework for schools to report enrolment totals by class, separating boys and girls, for review by authorised education officers.</p>
+            </div>
+        </section>
+
+        <section class="section">
+            <div class="container">
+                <span class="section-label">SCHOOL RETURN FRAMEWORK</span>
+                <h2>What Each School Return Will Contain</h2>
+                <p class="enrolment-intro">Each reporting return will identify the school and academic year, then provide class-by-class totals. The system will calculate combined enrolment figures from the boys' and girls' entries.</p>
+
+                <div class="return-summary">
+                    <article><span>01</span><h3>School details</h3><p>Verified school name or code, school category and reporting period.</p></article>
+                    <article><span>02</span><h3>Class figures</h3><p>Number of boys and number of girls recorded separately for each class.</p></article>
+                    <article><span>03</span><h3>Automatic totals</h3><p>Class total and school total calculated from the submitted figures.</p></article>
+                    <article><span>04</span><h3>Review and approval</h3><p>Submission status, officer review, corrections and approval history.</p></article>
+                </div>
+
+                <div class="enrolment-table-panel">
+                    <div class="table-heading">
+                        <div><span class="section-label">ILLUSTRATIVE REPORT LAYOUT</span><h2>Class Enrolment Breakdown</h2></div>
+                        <span class="preview-label">Preview only</span>
+                    </div>
+                    <p class="table-note">The class list will be configured to match the verified classes offered by each school. The rows below show the proposed reporting columns, not real school figures.</p>
+                    <div class="table-scroll">
+                        <table class="enrolment-table">
+                            <thead><tr><th>Class</th><th>Boys</th><th>Girls</th><th>Total</th></tr></thead>
+                            <tbody>
+                                <tr><td>Class / Level 1</td><td>—</td><td>—</td><td>—</td></tr>
+                                <tr><td>Class / Level 2</td><td>—</td><td>—</td><td>—</td></tr>
+                                <tr><td>Class / Level 3</td><td>—</td><td>—</td><td>—</td></tr>
+                                <tr class="total-row"><th>School total</th><th>—</th><th>—</th><th>—</th></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <div class="workflow-panel">
+                    <span class="section-label">PROPOSED WORKFLOW</span>
+                    <h2>From School Submission to LGEA Report</h2>
+                    <ol>
+                        <li><strong>School prepares return</strong><span>Choose the reporting year and enter verified class totals.</span></li>
+                        <li><strong>Headteacher or authorised school officer submits</strong><span>The return is sent for review, with a submission record.</span></li>
+                        <li><strong>Education officer reviews</strong><span>Check totals, request corrections where needed, and record the review.</span></li>
+                        <li><strong>Approved figures feed reports</strong><span>Only approved returns contribute to LGEA summaries and statistics.</span></li>
+                    </ol>
+                </div>
+
+                <div class="data-warning">
+                    <h3>Important: this is a design preview, not a live submission form</h3>
+                    <p>No figures can currently be entered, saved or submitted on this page. Before launch, the reporting workflow must be connected to a secure database with authenticated school accounts, role-based permissions, validation, approval controls and an audit trail. Do not enter real student information here.</p>
+                </div>
+
+                <a class="btn btn-primary back-link" href="students.html">Back to Student Records</a>
+            </div>
+        </section>
+    </main>
+
+    <footer id="contact">
+        <div class="container footer-content">
+            <div><h3>KAIAMA LGEA</h3><p>Kaiama Local Government Area, Kwara State, Nigeria.</p></div>
+            <p>&copy; <span id="year"></span> Kaiama Local Government Education Authority.</p>
+            <p>All rights reserved.</p>
+        </div>
+    </footer>
+    <script src="../js/main.js"></script>
+</body>
+</html>
