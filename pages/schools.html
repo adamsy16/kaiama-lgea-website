@@ -104,7 +104,8 @@
     }
     async function loadRecords(){
       $("publicSchools").innerHTML='<div class="empty-state">Loading school directory…</div>';
-      const fields=canWrite?"id,school_code,school_name,school_type,ownership,ward,community,address,operational_status,publication_status,notes":"id,school_code,school_name,school_type,ownership,ward,community,address,operational_status,publication_status";\n      const {data,error}=await client.from("schools").select(fields).order("school_name");
+      const fields=canWrite?"id,school_code,school_name,school_type,ownership,ward,community,address,operational_status,publication_status,notes":"id,school_code,school_name,school_type,ownership,ward,community,address,operational_status,publication_status";
+      const {data,error}=await client.from("schools").select(fields).order("school_name");
       if(error){
         $("publicSchools").innerHTML='<div class="empty-state"><strong>School directory is temporarily unavailable</strong><p>Please refresh the page or contact the system administrator if the problem continues.</p></div>';
         $("publicCount").textContent="Directory unavailable";
