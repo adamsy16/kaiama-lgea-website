@@ -65,3 +65,14 @@ footer{background:#091d34;color:#d5e0eb}.footer-main{display:grid;grid-template-
  .education-logo-panel{width:92%;min-height:calc(100vh - 220px);padding:24px}
  .education-logo{width:min(72vw,320px);max-height:42vh}
 }
+
+
+/* Image-free KAI-LEMS homepage welcome panel */
+.home-welcome{width:min(1320px,94%);min-height:calc(100vh - 203px);margin:0 auto;display:flex;align-items:center;background:linear-gradient(135deg,#fff 0%,#f7fafc 100%);border:1px solid #e5ebf0;border-radius:12px}
+.home-welcome .container{padding-top:70px;padding-bottom:70px}
+.home-welcome-label{display:inline-block;color:var(--green);font-size:10px;font-weight:800;letter-spacing:.15em}
+.home-welcome h1{margin:18px 0 12px;color:var(--navy);font:800 clamp(36px,5vw,58px)/1.12 Manrope,sans-serif;letter-spacing:-.04em}
+.home-welcome p{max-width:650px;color:var(--muted);font-size:15px;line-height:1.8}
+.home-welcome-link{display:inline-flex;gap:14px;align-items:center;margin-top:25px;padding:12px 17px;background:var(--green);border-radius:5px;color:#fff;text-decoration:none;font-size:12px;font-weight:800}
+.home-welcome-link:hover{background:#116c3b}
+@media(max-width:700px){.home-welcome{width:92%;min-height:calc(100vh - 220px)}.home-welcome .container{padding-top:45px;padding-bottom:45px}}
