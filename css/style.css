@@ -57,3 +57,11 @@ footer{background:#091d34;color:#d5e0eb}.footer-main{display:grid;grid-template-
 /* Official Kwara State Government emblem */
 .brand-emblem{width:48px;height:48px;object-fit:contain;display:block;flex-shrink:0}
 @media(max-width:480px){.brand-emblem{width:42px;height:42px}}
+
+/* Landing page: official Kwara State emblem only */
+.education-logo-panel{width:min(1320px,94%);min-height:calc(100vh - 203px);margin:0 auto;display:flex;align-items:center;justify-content:center;background:#fff;border-radius:12px}
+.education-logo{display:block;width:min(42vw,390px);max-height:52vh;object-fit:contain}
+@media(max-width:700px){
+ .education-logo-panel{width:92%;min-height:calc(100vh - 220px);padding:24px}
+ .education-logo{width:min(72vw,320px);max-height:42vh}
+}
