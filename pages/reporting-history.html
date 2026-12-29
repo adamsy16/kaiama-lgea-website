@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Planned student reporting history and school return review framework for Kaiama LGEA.">
+    <title>Student Reporting History | Kaiama LGEA</title>
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../css/reporting-history.css">
+</head>
+<body>
+    <header class="header">
+        <div class="container navbar">
+            <a href="../index.html" class="brand">
+                <span class="brand-logo">K</span>
+                <span><strong>KAIAMA LGEA</strong><small>Education Authority</small></span>
+            </a>
+            <button class="menu-toggle" id="menuToggle" aria-label="Toggle navigation" aria-expanded="false">☰</button>
+            <nav class="nav-links" id="navLinks">
+                <a href="../index.html">Home</a>
+                <a href="about.html">About Us</a>
+                <a href="schools.html">Schools Directory</a>
+                <a href="students.html" aria-current="page">Student Records</a>
+                <a href="enrolment.html">Enrolment Returns</a>
+                <a href="student-movements.html">Admissions &amp; Transfers</a>
+                <a href="population.html">Population Breakdown</a>
+                <a href="reporting-history.html">Reporting History</a>
+                <a href="staff.html">Teachers &amp; Staff</a>
+                <a href="../index.html#contact">Contact</a>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <section class="history-hero">
+            <div class="container">
+                <span class="history-eyebrow">STUDENT RECORDS &amp; ACCOUNTABILITY</span>
+                <h1>Student Reporting History</h1>
+                <p>A planned record of school returns, reporting periods, review decisions and authorised corrections.</p>
+            </div>
+        </section>
+
+        <section class="section history-section">
+            <div class="container">
+                <span class="section-label">REPORTING OVERSIGHT</span>
+                <h2>Track School Returns from Submission to Approval</h2>
+                <p class="history-intro">The reporting history will help authorised education officers follow each school's submissions and identify returns that need review. The examples below describe the proposed record structure only; they are not actual school submissions.</p>
+
+                <div class="history-summary">
+                    <article><span class="summary-number">—</span><h3>Returns received</h3><p>Awaiting verified system data</p></article>
+                    <article><span class="summary-number">—</span><h3>Under review</h3><p>Awaiting verified system data</p></article>
+                    <article><span class="summary-number">—</span><h3>Approved returns</h3><p>Awaiting verified system data</p></article>
+                    <article><span class="summary-number">—</span><h3>Returned for correction</h3><p>Awaiting verified system data</p></article>
+                </div>
+
+                <div class="history-panel">
+                    <div class="history-panel-heading">
+                        <div><span class="section-label">PROPOSED REGISTER</span><h2>School Return Activity</h2></div>
+                        <span class="history-tag">Design preview · No live records</span>
+                    </div>
+                    <div class="table-wrap">
+                        <table>
+                            <thead><tr><th>School</th><th>Reporting period</th><th>Submission date</th><th>Review status</th><th>Approval status</th></tr></thead>
+                            <tbody><tr><td colspan="5" class="empty-state">No reporting records are available. Verified submissions will appear here after the secure system is implemented.</td></tr></tbody>
+                        </table>
+                    </div>
+                    <p class="table-note">The live register should display only authorised school reporting information and verified workflow statuses.</p>
+                </div>
+
+                <div class="history-details">
+                    <article><span class="detail-number">01</span><div><h3>Submission record</h3><p>School identifier, reporting period, submission date, submitting officer reference and return version.</p></div></article>
+                    <article><span class="detail-number">02</span><div><h3>Review and approval</h3><p>Assigned reviewer, review date, decision, approval date and authorised officer reference.</p></div></article>
+                    <article><span class="detail-number">03</span><div><h3>Correction history</h3><p>Reason for a correction, previous and revised values, date changed and authorised person responsible.</p></div></article>
+                </div>
+
+                <div class="history-protection">
+                    <strong aria-hidden="true">✓</strong>
+                    <div><h3>Accountability and data protection</h3><p>Every status change and correction should be traceable through an audit log. Access to identifiable student information must be restricted by role and enforced on the server. Public visitors must not be able to view private school submissions or individual learner records.</p></div>
+                </div>
+
+                <div class="history-status">
+                    <h2>Implementation status</h2>
+                    <p>This is a planning and design page only. It is not connected to a database, does not accept submissions and contains no real school or student records. Live reporting history requires secure sign-in, server-side permissions, database validation, approval controls and protected audit logs.</p>
+                    <a class="btn btn-primary" href="students.html">Back to Student Records</a>
+                    <a class="btn btn-primary" href="enrolment.html">Enrolment Returns</a>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer id="contact">
+        <div class="container footer-content">
+            <div><h3>KAIAMA LGEA</h3><p>Kaiama Local Government Area, Kwara State, Nigeria.</p></div>
+            <p>&copy; <span id="year"></span> Kaiama Local Government Education Authority.</p>
+            <p>All rights reserved.</p>
+        </div>
+    </footer>
+    <script src="../js/main.js"></script>
+</body>
+</html>
