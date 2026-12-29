@@ -132,12 +132,8 @@
                 school_head: "School Head/Principal",
                 auditor: "Auditor"
             };
-            const roleName = roleNames[profile.role] || "Assigned role";
-            showMessage(
-                "You are signed in as " + data.session.user.email +
-                ". Your " + roleName + " role has been verified. The operational dashboard and private records will remain restricted until their individual permissions and secure workflows are completed.",
-                "success"
-            );
+            window.location.href = "pages/super-admin-dashboard.html";
+            return;
         }
 
         form.addEventListener("submit", async function (event) {
