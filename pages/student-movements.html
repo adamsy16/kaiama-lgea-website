@@ -1,83 +1,155 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Student admissions, transfers and withdrawals framework for Kaiama Local Government Education Authority.">
-    <title>Admissions &amp; Student Movement | Kaiama LGEA</title>
-    <link rel="stylesheet" href="../css/style.css">
-    <link rel="stylesheet" href="../css/student-movements.css">
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Secure student admissions, transfers and withdrawals for Kaiama LGEA.">
+<meta name="theme-color" content="#102b50"><title>Admissions &amp; Student Movement | KAI-LEMS</title>
+<link rel="stylesheet" href="../css/style.css">
+<style>
+:root{--navy:#102b50;--blue:#174b83;--green:#18864b;--ink:#243449;--muted:#64748b;--line:#e2e8f0;--bg:#f3f6fa}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:Arial,Helvetica,sans-serif}.head{background:white;border-bottom:1px solid var(--line)}.head-inner{max-width:1160px;margin:auto;padding:13px 18px;display:flex;justify-content:space-between;align-items:center;gap:12px}.brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--navy)}.brand img{width:43px;height:43px;object-fit:contain}.brand strong,.brand small{display:block}.brand small{font-size:11px;color:var(--muted);margin-top:3px}.back{color:var(--blue);font-size:13px;font-weight:700;text-decoration:none}
+main{max-width:1160px;margin:24px auto;padding:0 18px 50px}.hero{background:linear-gradient(115deg,#102b50,#1b568b);color:#fff;padding:27px;border-radius:14px}.eyebrow{font-size:11px;letter-spacing:1.1px;font-weight:700;color:#b9d9c7}.hero h1{margin:9px 0;font-size:clamp(25px,4vw,34px)}.hero p{margin:0;max-width:780px;color:#e1eaf3;line-height:1.6}
+.message{padding:12px 14px;border-radius:8px;margin-top:15px;background:#eff6ff;color:#1e40af;font-size:13px;line-height:1.5}.message.error{background:#fff1f2;color:#9f1239}.message.success{background:#ecfdf3;color:#166534}
+.panel{background:white;border:1px solid var(--line);border-radius:12px;padding:20px;margin-top:18px}.panel h2{margin:0 0 7px;color:var(--navy);font-size:19px}.hint{font-size:13px;color:var(--muted);line-height:1.55;margin:0 0 16px}
+form{display:grid;grid-template-columns:1fr 1fr;gap:13px}label{display:block;font-size:13px;font-weight:700;color:#334155}label.wide{grid-column:1/-1}input,select,textarea{display:block;width:100%;margin-top:7px;padding:11px;border:1px solid #cbd5e1;border-radius:7px;background:white;color:var(--ink);font:inherit;font-size:14px}input[readonly]{background:#f8fafc;color:#64748b}button{border:0;border-radius:7px;padding:11px 14px;background:var(--blue);color:white;font-weight:700;font-size:13px;cursor:pointer}button:disabled{opacity:.6;cursor:wait}.green{background:var(--green)}.red{background:#9f1239}.grey{background:#64748b}.actions{display:flex;gap:7px;flex-wrap:wrap}.actions button{padding:8px 10px;font-size:11px}
+.form-actions{grid-column:1/-1}.section-head{display:flex;justify-content:space-between;align-items:end;gap:12px;margin-bottom:14px}.section-head h2{margin:0}.section-head p{margin:5px 0 0;font-size:13px;color:var(--muted)}
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-top:16px}.stat{background:#f8fafc;border:1px solid var(--line);border-radius:9px;padding:12px}.stat strong{display:block;color:var(--navy);font-size:22px}.stat span{font-size:11px;color:var(--muted)}
+.table-wrap{overflow-x:auto}table{width:100%;border-collapse:collapse;min-width:850px}th,td{text-align:left;padding:11px 9px;border-bottom:1px solid var(--line);font-size:12px;vertical-align:top}th{background:#f8fafc;color:#53657a}td strong{display:block;color:var(--navy)}td small{display:block;color:var(--muted);margin-top:4px}.status{display:inline-block;padding:5px 8px;border-radius:20px;font-size:10px;font-weight:700;text-transform:capitalize}.status.submitted{background:#fef3c7;color:#92400e}.status.approved{background:#dcfce7;color:#166534}.status.returned{background:#fee2e2;color:#991b1b}.status.draft{background:#e2e8f0;color:#475569}.empty{text-align:center;padding:26px;color:var(--muted);border:1px dashed #cbd5e1;border-radius:9px;font-size:13px}
+[hidden]{display:none!important}footer{background:var(--navy);color:#dbe5ef;padding:18px;font-size:12px}footer .inner{max-width:1160px;margin:auto;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+@media(max-width:700px){main{margin:16px auto;padding:0 12px 35px}.hero{padding:22px 18px}.panel{padding:15px}form{grid-template-columns:1fr}label.wide,.form-actions{grid-column:auto}.stats{grid-template-columns:repeat(2,minmax(0,1fr))}.section-head{align-items:flex-start;flex-direction:column}}
+</style>
 </head>
 <body>
-    <header class="header">
-        <div class="container navbar">
-            <a href="../index.html" class="brand"><span class="brand-logo">K</span><span><strong>KAIAMA LGEA</strong><small>Education Authority</small></span></a>
-
-        </div>
-    </header>
-
-    <main>
-        <section class="movement-hero">
-            <div class="container">
-                <span class="movement-eyebrow">STUDENT RECORDS &amp; SCHOOL ADMINISTRATION</span>
-                <h1>Admissions, Transfers and Withdrawals</h1>
-                <p>A proposed process for keeping school enrolment records accurate when learners enter, move between or leave schools.</p>
-            </div>
-        </section>
-
-        <section class="section">
-            <div class="container">
-                <span class="section-label">STUDENT MOVEMENT FRAMEWORK</span>
-                <h2>Maintain an Accurate Enrolment History</h2>
-                <p class="movement-intro">Every change to a learner's enrolment should be supported by an authorised school record, checked before it changes official population totals, and traceable through a secure history.</p>
-
-                <div class="movement-cards">
-                    <article><span class="movement-icon">＋</span><h3>New admission</h3><p>Record a learner joining a school, the entry class, admission date and required supporting documentation.</p><span class="movement-tag">Entry into a school</span></article>
-                    <article><span class="movement-icon">⇄</span><h3>School transfer</h3><p>Record movement from a previous school to a receiving school, with a verified transfer reference and effective date.</p><span class="movement-tag">Movement between schools</span></article>
-                    <article><span class="movement-icon">−</span><h3>Withdrawal or exit</h3><p>Record an authorised exit, its effective date and an approved reason category without exposing sensitive details publicly.</p><span class="movement-tag">Exit from a school</span></article>
-                </div>
-
-                <div class="movement-panel">
-                    <span class="section-label">PROPOSED RECORD FIELDS</span>
-                    <h2>Information Required for Each Change</h2>
-                    <div class="field-grid">
-                        <div><strong>School and learner reference</strong><p>Verified school identifier and a restricted learner record number.</p></div>
-                        <div><strong>Movement type</strong><p>Admission, transfer-in, transfer-out or withdrawal.</p></div>
-                        <div><strong>Class and academic year</strong><p>Relevant class or level and the reporting academic year.</p></div>
-                        <div><strong>Effective date</strong><p>Date the enrolment change takes effect.</p></div>
-                        <div><strong>Supporting reference</strong><p>Document or approval reference held securely by authorised staff.</p></div>
-                        <div><strong>Review and audit history</strong><p>Submitting officer, reviewer, status and any approved correction.</p></div>
-                    </div>
-                </div>
-
-                <div class="movement-panel process-panel">
-                    <span class="section-label">CONTROLLED WORKFLOW</span>
-                    <h2>How a Change Will Be Processed</h2>
-                    <ol>
-                        <li><strong>School records the change</strong><span>An authorised school officer selects the movement type and provides the required information.</span></li>
-                        <li><strong>School-level checks</strong><span>The school confirms the learner's current enrolment and supporting reference.</span></li>
-                        <li><strong>Education officer review</strong><span>An authorised reviewer checks the entry and approves it or returns it for correction.</span></li>
-                        <li><strong>Enrolment totals are updated</strong><span>Approved changes are reflected in the relevant school and LGEA reports, avoiding duplicate counting.</span></li>
-                    </ol>
-                </div>
-
-                <div class="movement-warning">
-                    <h3>Privacy and implementation status</h3>
-                    <p>This page is a planning preview only. It does not register learners or store movement records. Names, dates of birth, guardian details, addresses and supporting documents must only be handled in a secure, authenticated system with role-based access, validation, audit logs and appropriate retention controls. Public reports should contain aggregated figures only.</p>
-                </div>
-
-                <a class="btn btn-primary movement-back" href="students.html">Back to Student Records</a>
-            </div>
-        </section>
-    </main>
-
-    <footer id="contact">
-        <div class="container footer-content">
-            <div><h3>KAIAMA LGEA</h3><p>Kaiama Local Government Area, Kwara State, Nigeria.</p></div>
-            <p>&copy; <span id="year"></span> Kaiama Local Government Education Authority.</p>
-            <p>All rights reserved.</p>
-        </div>
-    </footer>
-    <script src="../js/main.js"></script>
+<header class="head"><div class="head-inner"><a class="brand" href="../index.html"><img src="https://kwarastate.gov.ng/wp-content/uploads/2020/04/cropped-Kwara-Vector-logo-1.png" alt="Kwara State Government emblem"><span><strong>KAIAMA LGEA</strong><small>Education Management System</small></span></a><a class="back" href="super-admin-dashboard.html">← Staff Dashboard</a></div></header>
+<main>
+<section class="hero"><span class="eyebrow">STUDENT RECORDS &amp; SCHOOL ADMINISTRATION</span><h1>Admissions, Transfers and Withdrawals</h1><p>Record student entry, movement between schools and withdrawals. Changes to official student records take effect only after an authorised officer approves the submission.</p></section>
+<div id="message" class="message" role="status" hidden></div>
+<section id="signInPanel" class="panel" hidden><h2>Sign-in required</h2><p class="hint">Student movement records are restricted to authorised KAI-LEMS officers.</p><a class="back" href="../login.html">Sign in to KAI-LEMS</a></section>
+<section id="formPanel" class="panel" hidden>
+<h2>Record a student movement</h2><p class="hint">Admissions create a student record only after approval. Transfers and withdrawals update the existing student record only after approval. Avoid entering sensitive family information in the reference field.</p>
+<form id="movementForm">
+<label>Movement type<select id="movementType" required><option value="admission">New admission</option><option value="transfer">Transfer to another school</option><option value="withdrawal">Withdrawal from school</option></select></label>
+<label id="studentField" hidden>Existing student<select id="studentSelect"><option value="">Choose student</option></select></label>
+<label id="fullNameField">Student full name<input id="fullName" maxlength="160" minlength="2" required placeholder="Full name as in school record"></label>
+<label id="admissionField">Admission number<input id="admissionNumber" maxlength="40" required placeholder="Unique admission number"></label>
+<label id="genderField">Gender<select id="gender" required><option value="">Select gender</option><option value="male">Male</option><option value="female">Female</option></select></label>
+<label id="fromSchoolField" hidden>Current school<input id="fromSchoolDisplay" readonly></label>
+<label id="toSchoolField">Receiving school<select id="toSchool" required><option value="">Choose school</option></select></label>
+<label>Class / level<input id="classLevel" maxlength="60" required placeholder="e.g. Primary 4, JSS 2"></label>
+<label>Academic year<input id="academicYear" maxlength="9" pattern="[0-9]{4}/[0-9]{4}" required placeholder="2026/2027"></label>
+<label>Effective date<input id="effectiveDate" type="date" required></label>
+<label>Reason category<select id="reasonCategory"><option value="">Select if applicable</option><option value="family_relocation">Family relocation</option><option value="change_of_school">Change of school</option><option value="completion">Completion</option><option value="personal_reason">Personal reason</option><option value="other">Other</option></select></label>
+<label class="wide">Supporting document / approval reference (optional)<input id="reference" maxlength="500" placeholder="Reference number only — do not enter private family details"></label>
+<div class="form-actions"><button id="submitMovement" class="green" type="submit">Submit for review</button></div>
+</form>
+</section>
+<section id="recordsPanel" class="panel" hidden>
+<div class="section-head"><div><h2>Student movement register</h2><p>Approved movements update the linked student register. Returned submissions remain visible with the review note.</p></div><button id="refresh" class="grey" type="button">Refresh</button></div>
+<div class="stats"><div class="stat"><strong id="totalCount">0</strong><span>Total records</span></div><div class="stat"><strong id="pendingCount">0</strong><span>Awaiting review</span></div><div class="stat"><strong id="approvedCount">0</strong><span>Approved</span></div><div class="stat"><strong id="returnedCount">0</strong><span>Returned</span></div></div>
+<div class="table-wrap" style="margin-top:16px"><table><thead><tr><th>Student</th><th>Movement</th><th>From school</th><th>To school</th><th>Effective date</th><th>Status / review note</th><th>Action</th></tr></thead><tbody id="movementRows"><tr><td colspan="7">Loading…</td></tr></tbody></table></div>
+</section>
+</main>
+<footer><div class="inner"><span>© <span id="year"></span> Kaiama Local Government Education Authority</span><span>Kaiama Local Government Area, Kwara State, Nigeria</span></div></footer>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>
+(function(){
+const db=window.supabase.createClient("https://qjimylgggzriddpflrlv.supabase.co","sb_publishable_tmJV1CklTlh3eTAlZxta8w_8QhJyGAr",{auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:true}});
+const $=id=>document.getElementById(id);
+let user=null,role=null,schools=[],students=[],records=[];
+const entryRoles=["super_admin","lgea_administrator","education_officer"];
+const readRoles=[...entryRoles,"data_reporting_officer","auditor"];
+const schoolName=id=>schools.find(s=>s.id===id)?.school_name||"—";
+function esc(s){return String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
+function say(t,kind){$("message").textContent=t;$("message").className="message"+(kind?" "+kind:"");$("message").hidden=false;}
+function setMovementFields(){
+ const type=$("movementType").value,admission=type==="admission";
+ $("studentField").hidden=admission;$("fromSchoolField").hidden=admission;$("toSchoolField").hidden=type==="withdrawal";
+ $("fullNameField").hidden=!admission;$("admissionField").hidden=!admission;$("genderField").hidden=!admission;
+ $("studentSelect").required=!admission;$("toSchool").required=type!=="withdrawal";
+ $("fullName").required=admission;$("admissionNumber").required=admission;$("gender").required=admission;
+ if(admission){$("fullName").value="";$("admissionNumber").value="";$("gender").value="";$("fromSchoolDisplay").value="";}
+ else if($("studentSelect").value)fillStudent();
+}
+function fillStudent(){
+ const s=students.find(x=>x.id===$("studentSelect").value);if(!s)return;
+ $("fullName").value=s.full_name;$("admissionNumber").value=s.admission_number;$("gender").value=s.gender;
+ $("fromSchoolDisplay").value=schoolName(s.school_id);$("classLevel").value=s.class_level;$("academicYear").value=s.academic_year;
+}
+async function loadLists(){
+ const [schoolRes,studentRes]=await Promise.all([
+  db.from("schools").select("id,school_name,school_code").order("school_name"),
+  db.from("student_records").select("id,school_id,admission_number,full_name,gender,class_level,academic_year,enrollment_status").eq("enrollment_status","active").order("full_name")
+ ]);
+ if(schoolRes.error)throw new Error("Could not load school list: "+schoolRes.error.message);
+ if(studentRes.error)throw new Error("Could not load student list: "+studentRes.error.message);
+ schools=schoolRes.data||[];students=studentRes.data||[];
+ $("toSchool").innerHTML='<option value="">Choose school</option>'+schools.map(s=>'<option value="'+esc(s.id)+'">'+esc(s.school_name)+' ('+esc(s.school_code)+')</option>').join("");
+ $("studentSelect").innerHTML='<option value="">Choose student</option>'+students.map(s=>'<option value="'+esc(s.id)+'">'+esc(s.admission_number)+' — '+esc(s.full_name)+' — '+esc(schoolName(s.school_id))+'</option>').join("");
+}
+async function loadRecords(){
+ $("movementRows").innerHTML='<tr><td colspan="7">Loading student movements…</td></tr>';
+ const {data,error}=await db.from("student_movements").select("id,movement_type,student_id,full_name,admission_number,from_school_id,to_school_id,class_level,academic_year,effective_date,status,review_note,created_by,created_at").order("created_at",{ascending:false});
+ if(error){say("Could not load movement register: "+error.message,"error");return}
+ records=data||[];
+ $("totalCount").textContent=records.length;$("pendingCount").textContent=records.filter(x=>x.status==="submitted").length;$("approvedCount").textContent=records.filter(x=>x.status==="approved").length;$("returnedCount").textContent=records.filter(x=>x.status==="returned").length;
+ $("movementRows").innerHTML=records.length?records.map(r=>{
+  const actions=entryRoles.includes(role)&&r.status==="submitted"?'<div class="actions"><button class="green" data-review="approve" data-id="'+esc(r.id)+'">Approve</button><button class="red" data-review="return" data-id="'+esc(r.id)+'">Return</button></div>':"—";
+  return '<tr><td><strong>'+esc(r.full_name)+'</strong><small>'+esc(r.admission_number||"")+'</small></td><td>'+esc(r.movement_type)+'</td><td>'+esc(schoolName(r.from_school_id))+'</td><td>'+esc(schoolName(r.to_school_id))+'</td><td>'+new Date(r.effective_date+"T00:00:00").toLocaleDateString()+'</td><td><span class="status '+esc(r.status)+'">'+esc(r.status)+'</span>'+(r.review_note?'<small>'+esc(r.review_note)+'</small>':'')+'</td><td>'+actions+'</td></tr>';
+ }).join(""):'<tr><td colspan="7" class="empty">No admissions, transfers or withdrawals have been recorded yet.</td></tr>';
+}
+async function start(){
+ const {data:{session},error}=await db.auth.getSession();
+ if(error||!session){$("signInPanel").hidden=false;return}
+ user=session.user;
+ const {data:p,error:pe}=await db.from("user_profiles").select("role,is_active").eq("user_id",user.id).maybeSingle();
+ if(pe||!p||!p.is_active||!readRoles.includes(p.role)){say("Your account does not have permission to access student movement records.","error");return}
+ role=p.role;$("recordsPanel").hidden=false;
+ if(entryRoles.includes(role))$("formPanel").hidden=false;
+ try{await loadLists();await loadRecords();}catch(e){say(e.message,"error")}
+ setMovementFields();
+}
+$("movementType").addEventListener("change",setMovementFields);
+$("studentSelect").addEventListener("change",fillStudent);
+$("movementForm").addEventListener("submit",async e=>{
+ e.preventDefault();if(!entryRoles.includes(role))return;
+ const type=$("movementType").value,selected=students.find(x=>x.id===$("studentSelect").value);
+ if(type!=="admission"&&!selected){say("Select an existing active student.","error");return}
+ const payload={
+  movement_type:type,
+  student_id:type==="admission"?null:selected.id,
+  full_name:type==="admission"?$("fullName").value.trim():selected.full_name,
+  admission_number:type==="admission"?$("admissionNumber").value.trim():selected.admission_number,
+  gender:type==="admission"?$("gender").value:selected.gender,
+  from_school_id:type==="admission"?null:selected.school_id,
+  to_school_id:type==="withdrawal"?null:$("toSchool").value,
+  class_level:$("classLevel").value.trim(),
+  academic_year:$("academicYear").value.trim(),
+  effective_date:$("effectiveDate").value,
+  reason_category:$("reasonCategory").value||null,
+  supporting_reference:$("reference").value.trim()||null,
+  status:"submitted"
+ };
+ if(type==="transfer"&&payload.from_school_id===payload.to_school_id){say("Choose a receiving school different from the current school.","error");return}
+ if(type==="admission"&&students.some(s=>s.admission_number.toLowerCase()===payload.admission_number.toLowerCase())){say("That admission number already exists. Use a unique admission number.","error");return}
+ $("submitMovement").disabled=true;$("submitMovement").textContent="Submitting…";
+ const {error}=await db.from("student_movements").insert(payload);
+ $("submitMovement").disabled=false;$("submitMovement").textContent="Submit for review";
+ if(error){say("Could not submit movement: "+error.message,"error");return}
+ $("movementForm").reset();$("effectiveDate").value=new Date().toISOString().slice(0,10);setMovementFields();say("Student movement submitted for authorised review. The official student register has not changed yet.","success");await loadRecords();
+});
+$("movementRows").addEventListener("click",async e=>{
+ const b=e.target.closest("button[data-review]");if(!b)return;
+ const id=b.dataset.id,decision=b.dataset.review;let note=null;
+ if(decision==="return"){note=prompt("Enter the reason this submission is being returned:");if(note===null)return;if(!note.trim()){say("A return reason is required.","error");return}}
+ b.disabled=true;
+ const {error}=await db.from("student_movements").update({status:decision==="approve"?"approved":"returned",review_note:note,reviewed_by:user.id,reviewed_at:new Date().toISOString(),updated_at:new Date().toISOString()}).eq("id",id);
+ if(error){b.disabled=false;say("Review action failed: "+error.message,"error");return}
+ say(decision==="approve"?"Movement approved. The linked student record has been updated.":"Movement returned with your review note.","success");await loadLists();await loadRecords();
+});
+$("refresh").addEventListener("click",async()=>{try{await loadLists();await loadRecords();}catch(e){say(e.message,"error")}});
+$("effectiveDate").value=new Date().toISOString().slice(0,10);$("year").textContent=new Date().getFullYear();
+start();
+})();
+</script>
 </body>
 </html>
