@@ -1,102 +1,88 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="School enrolment reporting framework for Kaiama Local Government Education Authority.">
-    <title>School Enrolment Returns | Kaiama LGEA</title>
-    <link rel="stylesheet" href="../css/style.css">
-    <link rel="stylesheet" href="../css/enrolment.css">
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Protected school enrolment returns for Kaiama LGEA.">
+  <meta name="theme-color" content="#102b50"><title>Enrolment Returns | KAI-LEMS</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/style.css"><link rel="stylesheet" href="../css/enrolment.css">
 </head>
 <body>
-    <header class="header">
-        <div class="container navbar">
-            <a href="../index.html" class="brand">
-                <span class="brand-logo">K</span>
-                <span><strong>KAIAMA LGEA</strong><small>Education Authority</small></span>
-            </a>
-            <button class="menu-toggle" id="menuToggle" aria-label="Toggle navigation" aria-expanded="false">☰</button>
-            <nav class="nav-links" id="navLinks">
-                <a href="../index.html">Home</a>
-                <a href="about.html">About Us</a>
-                <a href="schools.html">Schools Directory</a>
-                <a href="students.html">Student Records</a>
-                <a href="enrolment.html" aria-current="page">Enrolment Returns</a>
-                <a href="staff.html">Teachers &amp; Staff</a>
-                <a href="../index.html#contact">Contact</a>
-            </nav>
-        </div>
-    </header>
-
-    <main>
-        <section class="enrolment-hero">
-            <div class="container">
-                <span class="enrolment-eyebrow">EDUCATION DATA &amp; PLANNING</span>
-                <h1>School Enrolment Reporting</h1>
-                <p>A standard framework for schools to report enrolment totals by class, separating boys and girls, for review by authorised education officers.</p>
-            </div>
-        </section>
-
-        <section class="section">
-            <div class="container">
-                <span class="section-label">SCHOOL RETURN FRAMEWORK</span>
-                <h2>What Each School Return Will Contain</h2>
-                <p class="enrolment-intro">Each reporting return will identify the school and academic year, then provide class-by-class totals. The system will calculate combined enrolment figures from the boys' and girls' entries.</p>
-
-                <div class="return-summary">
-                    <article><span>01</span><h3>School details</h3><p>Verified school name or code, school category and reporting period.</p></article>
-                    <article><span>02</span><h3>Class figures</h3><p>Number of boys and number of girls recorded separately for each class.</p></article>
-                    <article><span>03</span><h3>Automatic totals</h3><p>Class total and school total calculated from the submitted figures.</p></article>
-                    <article><span>04</span><h3>Review and approval</h3><p>Submission status, officer review, corrections and approval history.</p></article>
-                </div>
-
-                <div class="enrolment-table-panel">
-                    <div class="table-heading">
-                        <div><span class="section-label">ILLUSTRATIVE REPORT LAYOUT</span><h2>Class Enrolment Breakdown</h2></div>
-                        <span class="preview-label">Preview only</span>
-                    </div>
-                    <p class="table-note">The class list will be configured to match the verified classes offered by each school. The rows below show the proposed reporting columns, not real school figures.</p>
-                    <div class="table-scroll">
-                        <table class="enrolment-table">
-                            <thead><tr><th>Class</th><th>Boys</th><th>Girls</th><th>Total</th></tr></thead>
-                            <tbody>
-                                <tr><td>Class / Level 1</td><td>—</td><td>—</td><td>—</td></tr>
-                                <tr><td>Class / Level 2</td><td>—</td><td>—</td><td>—</td></tr>
-                                <tr><td>Class / Level 3</td><td>—</td><td>—</td><td>—</td></tr>
-                                <tr class="total-row"><th>School total</th><th>—</th><th>—</th><th>—</th></tr>
-                            </tbody>
-                        </table>
-                    </div>
-                </div>
-
-                <div class="workflow-panel">
-                    <span class="section-label">PROPOSED WORKFLOW</span>
-                    <h2>From School Submission to LGEA Report</h2>
-                    <ol>
-                        <li><strong>School prepares return</strong><span>Choose the reporting year and enter verified class totals.</span></li>
-                        <li><strong>Headteacher or authorised school officer submits</strong><span>The return is sent for review, with a submission record.</span></li>
-                        <li><strong>Education officer reviews</strong><span>Check totals, request corrections where needed, and record the review.</span></li>
-                        <li><strong>Approved figures feed reports</strong><span>Only approved returns contribute to LGEA summaries and statistics.</span></li>
-                    </ol>
-                </div>
-
-                <div class="data-warning">
-                    <h3>Important: this is a design preview, not a live submission form</h3>
-                    <p>No figures can currently be entered, saved or submitted on this page. Before launch, the reporting workflow must be connected to a secure database with authenticated school accounts, role-based permissions, validation, approval controls and an audit trail. Do not enter real student information here.</p>
-                </div>
-
-                <a class="btn btn-primary back-link" href="students.html">Back to Student Records</a>
-            </div>
-        </section>
-    </main>
-
-    <footer id="contact">
-        <div class="container footer-content">
-            <div><h3>KAIAMA LGEA</h3><p>Kaiama Local Government Area, Kwara State, Nigeria.</p></div>
-            <p>&copy; <span id="year"></span> Kaiama Local Government Education Authority.</p>
-            <p>All rights reserved.</p>
-        </div>
-    </footer>
-    <script src="../js/main.js"></script>
-</body>
-</html>
+<header class="site-header"><div class="utility-bar"><div class="container utility-inner"><span>Kwara State, Nigeria</span><span>Education information and services</span></div></div>
+  <div class="container navbar"><a class="brand" href="../index.html"><span class="brand-mark">K</span><span class="brand-copy"><strong>KAIAMA LGEA</strong><small>Education Management System</small></span></a>
+  <button class="menu-toggle" id="menuToggle" aria-label="Open navigation" aria-controls="navLinks" aria-expanded="false"><span></span><span></span><span></span></button>
+  <nav class="nav-links" id="navLinks" aria-label="Main navigation"><a href="../index.html">Home</a><a href="schools.html">Schools</a><a href="students.html">Student Records</a><a class="active" href="enrolment.html">Enrolment Returns</a><a href="staff.html">Teachers &amp; Staff</a><a href="announcements.html">Notices</a><a class="portal-btn" href="../login.html">Staff Portal ↗</a></nav></div>
+</header>
+<main>
+  <section class="enrolment-hero"><div class="container"><span class="enrolment-eyebrow">EDUCATION DATA &amp; PLANNING</span><h1>School Enrolment Returns</h1><p>Record and review school enrolment totals by class, with boys and girls counted separately and combined totals calculated automatically.</p></div></section>
+  <section id="enrolmentPrompt" class="enrolment-prompt"><div class="container"><div><span class="section-label">RESTRICTED REPORTING WORKSPACE</span><h2>Enrolment data is protected</h2><p>Sign in through the KAI-LEMS Staff Portal to access school returns. Public visitors cannot view private enrolment records.</p></div><a class="student-signin" href="../login.html">Staff sign in →</a></div></section>
+  <section id="enrolmentWorkspace" class="section" hidden><div class="container">
+    <div class="workspace-heading"><div><span class="section-label">AUTHORISED WORKSPACE</span><h2>Enrolment reporting register</h2><p id="enrolmentIdentity">Protected school enrolment returns</p></div><span class="workspace-access">Verified access</span></div>
+    <div id="enrolmentMessage" class="enrolment-message" role="status" aria-live="polite" hidden></div>
+    <div id="enrolmentDenied" class="data-warning" hidden><h3>Access not enabled</h3><p>Your KAI-LEMS role does not have permission to view enrolment returns. Contact the system administrator if your duties require access.</p></div>
+    <div id="enrolmentArea" hidden>
+      <div class="enrolment-stats"><article><span>Returns on record</span><strong id="returnCount">0</strong></article><article><span>Submitted for review</span><strong id="submittedCount">0</strong></article><article><span>Approved returns</span><strong id="approvedCount">0</strong></article><article><span>Total learners reported</span><strong id="learnerCount">0</strong></article></div>
+      <div class="enrolment-layout">
+        <form id="returnForm" class="return-form" hidden>
+          <div class="form-heading"><div><h3 id="returnFormTitle">Create enrolment return</h3><p>Enter the official class totals for one school and reporting period.</p></div><span class="required-note">* Required</span></div>
+          <input type="hidden" id="returnId">
+          <div class="return-meta-grid">
+            <label>School *<select id="returnSchool" required><option value="">Loading schools…</option></select></label>
+            <label>Academic year *<input id="returnYear" required pattern="[0-9]{4}/[0-9]{4}" maxlength="9" placeholder="2026/2027"></label>
+            <label>Term *<select id="returnTerm" required><option value="">Select term</option><option value="term_1">First term</option><option value="term_2">Second term</option><option value="term_3">Third term</option></select></label>
+          </div>
+          <div class="class-entry-heading"><div><h4>Class enrolment breakdown</h4><p>Use one row for each class or level in the school.</p></div><button type="button" class="add-class" id="addClass">+ Add class</button></div>
+          <div class="class-entry-list" id="classRows"></div>
+          <div class="return-total"><span>School total</span><strong><span id="totalBoys">0</span> boys · <span id="totalGirls">0</span> girls · <span id="totalLearners">0</span> learners</strong></div>
+          <div class="return-actions"><button class="student-save" id="saveDraft" type="submit">Save draft</button><button class="submit-return" id="submitReturn" type="button">Save and submit for review</button><button class="student-cancel" id="cancelReturn" type="button" hidden>Cancel edit</button></div>
+          <p class="form-privacy-note">Enter aggregate counts only. Do not enter individual student names or personal information in this return.</p>
+        </form>
+        <aside class="student-help"><span class="section-label">REPORTING GUIDANCE</span><h3>Before submitting</h3><ul><li>Choose the correct registered school.</li><li>Use the correct academic year and term.</li><li>Enter boys and girls separately for every class.</li><li>Check the automatically calculated school totals.</li><li>Submit the return for authorised review.</li></ul><p>One return is allowed per school, academic year and term. Submitted returns are locked until reviewed.</p></aside>
+      </div>
+      <div class="student-records-panel"><div class="student-records-heading"><div><h3>School returns</h3><p>Review submission status and reported totals.</p></div><label class="student-search"><span class="visually-hidden">Search enrolment returns</span><input id="returnSearch" type="search" placeholder="Search school or period…"></label></div>
+        <div class="student-table-wrap"><table><thead><tr><th>School</th><th>Reporting period</th><th>Boys</th><th>Girls</th><th>Total</th><th>Status</th><th>Action</th></tr></thead><tbody id="returnRows"><tr><td colspan="7">Loading returns…</td></tr></tbody></table></div>
+      </div>
+    </div>
+  </div></section>
+</main>
+<footer><div class="container footer-main"><div class="footer-brand"><a class="brand brand-footer" href="../index.html"><span class="brand-mark">K</span><span class="brand-copy"><strong>KAIAMA LGEA</strong><small>Education Management System</small></span></a><p>Education information and administration platform for Kaiama Local Government Area, Kwara State.</p></div><div class="footer-column"><h3>Explore</h3><a href="../index.html">Home</a><a href="schools.html">Schools</a><a href="students.html">Student Records</a></div><div class="footer-column"><h3>Platform</h3><a href="../login.html">Staff Portal</a><a href="super-admin-dashboard.html">Dashboard</a></div><div class="footer-column"><h3>Location</h3><p>Kaiama Local Government Area<br>Kwara State, Nigeria</p></div></div><div class="footer-bottom"><div class="container"><span>© <span id="year"></span> KAI-LEMS · Kaiama LGEA</span><span>Protected enrolment reporting</span></div></div></footer>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script src="../js/main.js"></script>
+<script>
+(function(){
+ const client=window.supabase.createClient("https://qjimylgggzriddpflrlv.supabase.co","sb_publishable_tmJV1CklTlh3eTAlZxta8w_8QhJyGAr",{auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:true}});
+ const $=id=>document.getElementById(id);
+ const roles={super_admin:"Super Admin",lgea_administrator:"LGEA Administrator",education_officer:"Education Officer",data_reporting_officer:"Data/Reporting Officer",auditor:"Auditor"};
+ const readable=Object.keys(roles),writers=["super_admin","lgea_administrator","education_officer"],approvers=["super_admin","lgea_administrator"];
+ const terms={term_1:"First term",term_2:"Second term",term_3:"Third term"},statuses={draft:"Draft",submitted:"Submitted",returned:"Returned for correction",approved:"Approved"};
+ let schools=[],returns=[],lines=[],role="",user=null;
+ const esc=v=>String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+ function notify(v,error){$("enrolmentMessage").textContent=v;$("enrolmentMessage").className="enrolment-message "+(error?"error":"success");$("enrolmentMessage").hidden=false;}
+ function schoolLabel(id){const s=schools.find(x=>x.id===id);return s?s.school_name:"School unavailable";}
+ function addClassRow(item={}){const row=document.createElement("div");row.className="class-entry-row";row.innerHTML='<label>Class / level<input class="class-name" maxlength="60" required placeholder="e.g. Primary 1, JSS 2" value="'+esc(item.class_level||"")+'"></label><label>Boys<input class="class-boys" type="number" min="0" step="1" value="'+Number(item.boys_count||0)+'" required></label><label>Girls<input class="class-girls" type="number" min="0" step="1" value="'+Number(item.girls_count||0)+'" required></label><label class="class-row-total">Total<strong>0</strong></label><button type="button" class="remove-class" aria-label="Remove class row">Remove</button>'; $("classRows").appendChild(row);row.querySelectorAll("input").forEach(i=>i.addEventListener("input",calculate));row.querySelector(".remove-class").addEventListener("click",()=>{row.remove();calculate();});calculate();}
+ function calculate(){let boys=0,girls=0;$("classRows").querySelectorAll(".class-entry-row").forEach(row=>{const b=Math.max(0,Number(row.querySelector(".class-boys").value)||0),g=Math.max(0,Number(row.querySelector(".class-girls").value)||0);boys+=b;girls+=g;row.querySelector(".class-row-total strong").textContent=b+g;});$("totalBoys").textContent=boys;$("totalGirls").textContent=girls;$("totalLearners").textContent=boys+girls;}
+ function resetForm(){$("returnForm").reset();$("returnId").value="";$("classRows").innerHTML="";addClassRow();$("returnFormTitle").textContent="Create enrolment return";$("saveDraft").textContent="Save draft";$("submitReturn").hidden=false;$("cancelReturn").hidden=true;}
+ async function loadSchools(){const {data,error}=await client.from("schools").select("id,school_code,school_name,operational_status").eq("operational_status","active").order("school_name");if(error){notify("Could not load registered schools: "+error.message,true);return false;}schools=data||[];$("returnSchool").innerHTML='<option value="">Select a school</option>'+schools.map(s=>'<option value="'+esc(s.id)+'">'+esc(s.school_name)+' ('+esc(s.school_code)+')</option>').join("");if(!schools.length)notify("There are no active schools. Register and activate a school in School Management first.",true);return true;}
+ async function loadReturns(){const [head,detail]=await Promise.all([client.from("enrolment_returns").select("id,school_id,academic_year,term,status,submitted_at,reviewed_at,review_note,created_at").order("created_at",{ascending:false}),client.from("enrolment_return_lines").select("return_id,boys_count,girls_count,class_level")]);if(head.error||detail.error){notify("Could not load enrolment returns: "+(head.error||detail.error).message,true);return;}returns=head.data||[];lines=detail.data||[];renderReturns();}
+ function totals(id){return lines.filter(x=>x.return_id===id).reduce((a,x)=>({boys:a.boys+x.boys_count,girls:a.girls+x.girls_count}),{boys:0,girls:0});}
+ function renderReturns(){const q=$("returnSearch").value.trim().toLowerCase(),shown=returns.filter(r=>(schoolLabel(r.school_id)+" "+r.academic_year+" "+terms[r.term]+" "+statuses[r.status]).toLowerCase().includes(q));$("returnCount").textContent=returns.length;$("submittedCount").textContent=returns.filter(r=>r.status==="submitted").length;$("approvedCount").textContent=returns.filter(r=>r.status==="approved").length;$("learnerCount").textContent=lines.reduce((n,x)=>n+x.boys_count+x.girls_count,0);
+ $("returnRows").innerHTML=shown.length?shown.map(r=>{const t=totals(r.id),editable=writers.includes(role)&&["draft","returned"].includes(r.status),review=approvers.includes(role)&&r.status==="submitted";return '<tr><td><strong>'+esc(schoolLabel(r.school_id))+'</strong></td><td>'+esc(r.academic_year)+'<small>'+esc(terms[r.term])+'</small></td><td>'+t.boys+'</td><td>'+t.girls+'</td><td><strong>'+(t.boys+t.girls)+'</strong></td><td><span class="student-status status-'+esc(r.status)+'">'+esc(statuses[r.status])+'</span></td><td>'+(editable?'<button class="student-edit" data-edit="'+esc(r.id)+'" type="button">Edit</button>':review?'<button class="student-edit" data-review="approved" data-id="'+esc(r.id)+'" type="button">Approve</button> <button class="student-cancel" data-review="returned" data-id="'+esc(r.id)+'" type="button">Return</button>':"View only")+'</td></tr>';}).join(""):'<tr><td colspan="7">No enrolment returns found.</td></tr>';}
+ async function editReturn(id){const r=returns.find(x=>x.id===id);if(!r)return;const {data,error}=await client.from("enrolment_return_lines").select("class_level,boys_count,girls_count").eq("return_id",id).order("class_level");if(error){notify("Could not open this return: "+error.message,true);return;}$("returnId").value=r.id;$("returnSchool").value=r.school_id;$("returnYear").value=r.academic_year;$("returnTerm").value=r.term;$("classRows").innerHTML="";(data||[]).forEach(addClassRow);if(!data||!data.length)addClassRow();$("returnFormTitle").textContent="Edit enrolment return";$("saveDraft").textContent="Update draft";$("submitReturn").hidden=false;$("cancelReturn").hidden=false;$("returnForm").scrollIntoView({behavior:"smooth",block:"start"});}
+ async function save(submit){if(!writers.includes(role))return;if(!$("returnForm").reportValidity())return;const rowEls=[...$("classRows").querySelectorAll(".class-entry-row")];if(!rowEls.length){notify("Add at least one class row before saving.",true);return;}const classRows=rowEls.map(row=>({class_level:row.querySelector(".class-name").value.trim(),boys_count:Number(row.querySelector(".class-boys").value),girls_count:Number(row.querySelector(".class-girls").value)}));if(classRows.some(x=>!x.class_level||!Number.isInteger(x.boys_count)||!Number.isInteger(x.girls_count)||x.boys_count<0||x.girls_count<0)){notify("Check each class name and enter whole-number counts of zero or more.",true);return;}if(new Set(classRows.map(x=>x.class_level.toLowerCase())).size!==classRows.length){notify("Each class name must appear only once in a return.",true);return;}
+ const id=$("returnId").value,payload={school_id:$("returnSchool").value,academic_year:$("returnYear").value.trim(),term:$("returnTerm").value};$("saveDraft").disabled=true;$("submitReturn").disabled=true;
+ let returnId=id;let result;
+ if(id)result=await client.from("enrolment_returns").update(payload).eq("id",id).select("id").single();else result=await client.from("enrolment_returns").insert(payload).select("id").single();
+ if(result.error){$("saveDraft").disabled=false;$("submitReturn").disabled=false;notify("Could not save return: "+result.error.message,true);return;}returnId=result.data.id;
+ if(id){const del=await client.from("enrolment_return_lines").delete().eq("return_id",id);if(del.error){$("saveDraft").disabled=false;$("submitReturn").disabled=false;notify("Could not replace class figures: "+del.error.message,true);return;}}
+ const ins=await client.from("enrolment_return_lines").insert(classRows.map(x=>({...x,return_id:returnId})));
+ if(ins.error){$("saveDraft").disabled=false;$("submitReturn").disabled=false;notify("Return header saved, but class figures could not be saved: "+ins.error.message,true);return;}
+ if(submit){const sent=await client.from("enrolment_returns").update({status:"submitted"}).eq("id",returnId).select("id").single();if(sent.error){$("saveDraft").disabled=false;$("submitReturn").disabled=false;notify("The figures were saved as a draft, but submission failed: "+sent.error.message,true);await loadReturns();return;}}
+ $("saveDraft").disabled=false;$("submitReturn").disabled=false;notify(submit?"Enrolment return saved and submitted for review.":"Enrolment draft saved successfully.",false);resetForm();await loadReturns();}
+ async function review(id,status){const note=window.prompt(status==="approved"?"Optional approval note:":"State the correction required before returning this submission:");if(note===null)return;if(status==="returned"&&!note.trim()){notify("Please enter the correction required before returning the submission.",true);return;}const {error}=await client.from("enrolment_returns").update({status,review_note:note.trim()||null}).eq("id",id);if(error){notify("Review action failed: "+error.message,true);return;}notify(status==="approved"?"Enrolment return approved.":"Enrolment return returned for correction.",false);await loadReturns();}
+ $("addClass").addEventListener("click",()=>addClassRow());$("returnForm").addEventListener("submit",e=>{e.preventDefault();save(false);});$("submitReturn").addEventListener("click",()=>save(true));$("cancelReturn").addEventListener("click",resetForm);$("returnSearch").addEventListener("input",renderReturns);
+ $("returnRows").addEventListener("click",e=>{const edit=e.target.closest("[data-edit]"),reviewBtn=e.target.closest("[data-review]");if(edit)editReturn(edit.dataset.edit);if(reviewBtn)review(reviewBtn.dataset.id,reviewBtn.dataset.review);});
+ async function init(){const {data:{session},error:se}=await client.auth.getSession();if(se||!session)return;const {data:p,error:pe}=await client.from("user_profiles").select("role,is_active").eq("user_id",session.user.id).maybeSingle();if(pe||!p||!p.is_active||!roles[p.role])return;$("enrolmentPrompt").hidden=true;$("enrolmentWorkspace").hidden=false;$("enrolmentIdentity").textContent=(session.user.email||"Signed-in user")+" · "+roles[p.role];role=p.role;user=session.user;if(!readable.includes(role)){$("enrolmentDenied").hidden=false;return;}$("enrolmentArea").hidden=false;if(writers.includes(role))$("returnForm").hidden=false;else notify("Your role has read-only access to enrolment returns.",false);await loadSchools();await loadReturns();resetForm();}
+ init();
+})();
+</script>
+</body></html>
