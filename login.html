@@ -132,7 +132,7 @@
                 school_head: "School Head/Principal",
                 auditor: "Auditor"
             };
-            window.location.href = "pages/super-admin-dashboard.html";
+            window.location.href = profile.role === "school_head" ? "pages/school-head-portal.html" : "pages/super-admin-dashboard.html";
             return;
         }
 
