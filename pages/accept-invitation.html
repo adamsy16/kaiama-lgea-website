@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Secure KAI-LEMS account invitation and password setup.">
+    <title>Accept Staff Invitation | KAI-LEMS</title>
+    <style>
+        :root{--navy:#102b50;--blue:#174b83;--green:#18864b;--light:#f3f6fa;--text:#334155}
+        *{box-sizing:border-box}
+        body{margin:0;min-height:100vh;padding:24px;display:grid;place-items:center;background:var(--light);font-family:Arial,Helvetica,sans-serif;color:var(--text)}
+        .card{width:min(100%,480px);background:#fff;padding:34px;border-radius:14px;box-shadow:0 12px 35px rgba(16,43,80,.12)}
+        .brand{display:flex;align-items:center;gap:12px;margin-bottom:26px;color:var(--navy)}
+        .logo{width:46px;height:46px;border-radius:12px;background:var(--navy);color:#fff;display:grid;place-items:center;font-size:24px;font-weight:700}
+        .brand strong,.brand small{display:block}.brand small{color:var(--green);font-size:12px;margin-top:2px}
+        h1{font-size:25px;color:var(--navy);margin:0 0 9px}
+        p{line-height:1.6;margin:0 0 18px}
+        label{display:block;font-weight:700;font-size:14px;margin:16px 0 7px}
+        input{width:100%;padding:13px 14px;border:1px solid #cbd5e1;border-radius:7px;font-size:16px}
+        input:focus{outline:2px solid #b7d9c5;border-color:var(--green)}
+        button,.home-link{display:inline-block;width:100%;margin-top:22px;padding:13px 16px;border:0;border-radius:7px;background:var(--green);color:#fff;font-size:15px;font-weight:700;text-align:center;text-decoration:none;cursor:pointer}
+        button:disabled{opacity:.65;cursor:wait}
+        .message{padding:13px 14px;border-radius:7px;background:#f1f5f9;margin-top:16px;font-size:14px;overflow-wrap:anywhere}
+        .message.error{background:#fff1f2;color:#9f1239}
+        .message.success{background:#ecfdf3;color:#166534}
+        .hidden{display:none}
+        .hint{font-size:12px;color:#64748b;margin-top:7px}
+        @media(max-width:480px){.card{padding:25px 20px}}
+    </style>
+</head>
+<body>
+    <main class="card">
+        <div class="brand">
+            <span class="logo">K</span>
+            <span><strong>KAIAMA LGEA</strong><small>Education Authority</small></span>
+        </div>
+        <h1>Complete your staff account</h1>
+        <p id="intro">Please wait while we securely verify your invitation.</p>
+
+        <form id="passwordForm" class="hidden">
+            <label for="password">Create a password</label>
+            <input id="password" type="password" autocomplete="new-password" minlength="12" required placeholder="At least 12 characters">
+            <label for="confirmPassword">Confirm password</label>
+            <input id="confirmPassword" type="password" autocomplete="new-password" minlength="12" required placeholder="Enter the same password again">
+            <p class="hint">Use at least 12 characters. Do not share your password with anyone.</p>
+            <button id="saveButton" type="submit">Set password and activate account</button>
+        </form>
+
+        <div id="message" class="message" role="status" aria-live="polite">Checking invitation…</div>
+        <a id="homeLink" class="home-link hidden" href="../index.html">Return to KAI-LEMS homepage</a>
+    </main>
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script>
+    (async function () {
+        const SUPABASE_URL = "https://qjimylgggzriddpflrlv.supabase.co";
+        const SUPABASE_PUBLISHABLE_KEY = "sb_publishable_tmJV1CklTlh3eTAlZxta8w_8QhJyGAr";
+        const supabaseClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY, {
+            auth: { persistSession: true, autoRefreshToken: true, detectSessionInUrl: false }
+        });
+
+        const form = document.getElementById("passwordForm");
+        const message = document.getElementById("message");
+        const intro = document.getElementById("intro");
+        const saveButton = document.getElementById("saveButton");
+        const homeLink = document.getElementById("homeLink");
+
+        function showMessage(text, kind) {
+            message.textContent = text;
+            message.className = "message" + (kind ? " " + kind : "");
+        }
+
+        const params = new URLSearchParams(window.location.search);
+        const tokenHash = params.get("token_hash");
+        const inviteType = params.get("type");
+
+        if (tokenHash && inviteType === "invite") {
+            const { error } = await supabaseClient.auth.verifyOtp({
+                token_hash: tokenHash,
+                type: "invite"
+            });
+
+            // Remove the one-time token from the address bar after verification.
+            window.history.replaceState({}, document.title, window.location.pathname);
+            if (error) {
+                intro.textContent = "We could not verify this invitation.";
+                showMessage(error.message + " If the invitation has expired or was already used, ask the administrator to send a new invitation.", "error");
+                return;
+            }
+        }
+
+        const { data: sessionData, error: sessionError } = await supabaseClient.auth.getSession();
+        if (sessionError || !sessionData.session) {
+            intro.textContent = "This page must be opened from your latest KAI-LEMS invitation email.";
+            showMessage("No active invitation session was found. Please ask the administrator to send a fresh invitation, then open its link directly.", "error");
+            return;
+        }
+
+        intro.textContent = "Your invitation is verified. Create a password to finish setting up your account.";
+        form.classList.remove("hidden");
+        showMessage("Invitation verified for " + (sessionData.session.user.email || "your account") + ".", "success");
+
+        form.addEventListener("submit", async function (event) {
+            event.preventDefault();
+            const password = document.getElementById("password").value;
+            const confirmPassword = document.getElementById("confirmPassword").value;
+
+            if (password.length < 12) {
+                showMessage("Please use a password with at least 12 characters.", "error");
+                return;
+            }
+            if (password !== confirmPassword) {
+                showMessage("The two passwords do not match.", "error");
+                return;
+            }
+
+            saveButton.disabled = true;
+            saveButton.textContent = "Saving securely…";
+            const { error } = await supabaseClient.auth.updateUser({ password });
+            if (error) {
+                showMessage(error.message, "error");
+                saveButton.disabled = false;
+                saveButton.textContent = "Set password and activate account";
+                return;
+            }
+
+            form.classList.add("hidden");
+            intro.textContent = "Your KAI-LEMS account password has been set successfully.";
+            showMessage("Account setup completed. Keep your password private. The administrator will finish assigning and verifying your system role before you use protected staff features.", "success");
+            homeLink.classList.remove("hidden");
+        });
+    })().catch(function () {
+        const message = document.getElementById("message");
+        message.textContent = "We could not load the account setup page. Refresh the page or ask the administrator for assistance.";
+        message.className = "message error";
+    });
+    </script>
+</body>
+</html>
