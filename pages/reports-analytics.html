@@ -1,114 +1,73 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Reports, statistics and education analytics framework for Kaiama Local Government Education Authority.">
-    <title>Reports, Statistics &amp; Analytics | Kaiama LGEA</title>
-    <link rel="stylesheet" href="../css/style.css">
-    <link rel="stylesheet" href="../css/reports-analytics.css">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#102b50">
+  <meta name="description" content="Secure education statistics and analytics for Kaiama LGEA.">
+  <title>Reports &amp; Analytics | KAI-LEMS</title>
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/reports-analytics.css">
 </head>
 <body>
-    <header class="header">
-        <div class="container navbar">
-            <a href="../index.html" class="brand"><span class="brand-logo">K</span><span><strong>KAIAMA LGEA</strong><small>Education Authority</small></span></a>
-            <button class="menu-toggle" id="menuToggle" aria-label="Toggle navigation" aria-expanded="false">☰</button>
-            <nav class="nav-links" id="navLinks">
-                <a href="../index.html">Home</a>
-                <a href="about.html">About Us</a>
-                <a href="schools.html">Schools Directory</a>
-                <a href="students.html">Student Records</a>
-                <a href="staff.html">Teachers &amp; Staff</a>
-                <a href="officer-dashboard.html">Officers Dashboard</a>
-                <a href="../index.html#contact">Contact</a>
-            </nav>
+  <header class="header">
+    <div class="container navbar">
+      <a href="../index.html" class="brand"><span class="brand-logo">K</span><span><strong>KAIAMA LGEA</strong><small>Education Authority</small></span></a>
+      <button class="menu-toggle" id="menuToggle" aria-label="Toggle navigation" aria-expanded="false">☰</button>
+      <nav class="nav-links" id="navLinks">
+        <a href="../index.html">Home</a><a href="schools.html">Schools</a><a href="students.html">Students</a><a href="staff.html">Teachers &amp; Staff</a><a href="attendance.html">Attendance</a><a href="officer-dashboard.html">Officers Dashboard</a><a href="../login.html">Staff Portal</a>
+      </nav>
+    </div>
+  </header>
+  <main class="analytics-page">
+    <section class="analytics-hero"><div class="container">
+      <span class="analytics-eyebrow">EDUCATION DATA &amp; PERFORMANCE MONITORING</span>
+      <h1>Reports, Statistics &amp; Analytics</h1>
+      <p>Secure, authority-wide summaries from school records and approved education returns across Kaiama Local Government Area.</p>
+      <span class="preview-label">LIVE AGGREGATE REPORTING · AUTHORISED ACCESS</span>
+    </div></section>
+    <section id="analyticsPrompt" class="analytics-access-prompt"><div class="container">
+      <div><span class="section-label">RESTRICTED REPORTING WORKSPACE</span><h2>Sign in to view education reports</h2><p>Live statistics are available only to authorised KAI-LEMS officers. Public visitors cannot access internal reporting data.</p></div>
+      <a class="btn btn-primary" href="../login.html">Staff sign in</a>
+    </div></section>
+    <section id="analyticsWorkspace" class="section analytics-content" hidden>
+      <div class="container">
+        <div class="analytics-workspace-heading">
+          <div><span class="section-label">AUTHORISED REPORTING WORKSPACE</span><h2>Education performance overview</h2><p id="analyticsIdentity">Verified officer access</p></div>
+          <div class="analytics-actions"><button id="refreshAnalytics" class="analytics-button" type="button">Refresh reports</button><button id="exportAnalytics" class="analytics-button" type="button">Export summary CSV</button><button id="printAnalytics" class="analytics-button secondary" type="button">Print report</button></div>
         </div>
-    </header>
-
-    <main class="analytics-page">
-        <section class="analytics-hero">
-            <div class="container">
-                <span class="analytics-eyebrow">EDUCATION DATA &amp; PERFORMANCE MONITORING</span>
-                <h1>Reports, Statistics &amp; Analytics</h1>
-                <p>A central reporting framework for understanding school coverage, enrolment, staffing, attendance and education activities across Kaiama LGEA.</p>
-                <span class="preview-label">DESIGN PREVIEW — NO LIVE STATISTICS CONNECTED</span>
-            </div>
-        </section>
-
-        <section class="section analytics-content">
-            <div class="container">
-                <div class="analytics-intro">
-                    <span class="section-label">AUTHORITY-WIDE OVERVIEW</span>
-                    <h2>Education performance at a glance</h2>
-                    <p>These indicators are planned for verified and approved records. Figures remain unavailable until the relevant reporting modules and secure database are connected.</p>
-                </div>
-
-                <div class="analytics-metrics">
-                    <article class="analytics-metric"><span>School coverage</span><strong>—</strong><small>Verified active schools</small></article>
-                    <article class="analytics-metric"><span>Total enrolment</span><strong>—</strong><small>Approved pupil returns</small></article>
-                    <article class="analytics-metric"><span>Teaching workforce</span><strong>—</strong><small>Approved staff records</small></article>
-                    <article class="analytics-metric"><span>Attendance rate</span><strong>—</strong><small>Validated reporting period</small></article>
-                </div>
-
-                <section class="analytics-panel">
-                    <div class="panel-heading">
-                        <div><span class="section-label">STATISTICAL REPORTS</span><h2>Reports available in the planned system</h2></div>
-                        <span class="status-label">Framework prepared</span>
-                    </div>
-                    <div class="report-grid">
-                        <article class="report-card"><span class="report-icon">🏫</span><h3>School statistics</h3><p>School counts by level, location, ownership or operational status, where verified.</p><a href="schools.html">School directory</a></article>
-                        <article class="report-card"><span class="report-icon">▤</span><h3>Enrolment statistics</h3><p>Approved pupil totals by school, class, education level and gender.</p><a href="population.html">Population breakdown</a></article>
-                        <article class="report-card"><span class="report-icon">♙</span><h3>Staff statistics</h3><p>Teaching and non-teaching workforce summaries and deployment information.</p><a href="staff.html">Staff management</a></article>
-                        <article class="report-card"><span class="report-icon">◷</span><h3>Attendance statistics</h3><p>Validated teacher and student attendance summaries by reporting period.</p><a href="attendance.html">Attendance framework</a></article>
-                        <article class="report-card"><span class="report-icon">✓</span><h3>Inspection reports</h3><p>School visits, findings, recommendations and improvement follow-up.</p><a href="inspection.html">Inspection framework</a></article>
-                        <article class="report-card"><span class="report-icon">▥</span><h3>Submission performance</h3><p>School return submission, review, approval and correction history.</p><a href="reporting-history.html">Reporting history</a></article>
-                    </div>
-                </section>
-
-                <div class="analytics-lower">
-                    <section class="analytics-panel">
-                        <span class="section-label">TREND ANALYSIS</span>
-                        <h2>Enrolment and attendance trends</h2>
-                        <p class="panel-description">Charts will be generated from approved records and will identify the academic year and reporting period.</p>
-                        <div class="chart-placeholder"><span class="chart-symbol">▥</span><strong>No verified data available</strong><p>Trend charts will appear after approved school returns are available.</p></div>
-                    </section>
-                    <section class="analytics-panel">
-                        <span class="section-label">REPORTING PERIOD</span>
-                        <h2>Period-based analysis</h2>
-                        <ul class="period-list">
-                            <li><strong>Daily</strong><span>Operational attendance summaries</span></li>
-                            <li><strong>Monthly</strong><span>School activity and attendance summaries</span></li>
-                            <li><strong>Termly</strong><span>Enrolment, staffing and performance reports</span></li>
-                            <li><strong>Annual</strong><span>Consolidated education statistics</span></li>
-                        </ul>
-                    </section>
-                </div>
-
-                <section class="data-governance">
-                    <span class="section-label">DATA QUALITY &amp; GOVERNANCE</span>
-                    <h2>How reports will remain reliable</h2>
-                    <div class="governance-grid">
-                        <div><strong>Verified source records</strong><p>Use submitted records only after the required checks and approval.</p></div>
-                        <div><strong>Clear reporting periods</strong><p>Display academic year, term, dates and the date the report was generated.</p></div>
-                        <div><strong>Consistent calculations</strong><p>Use documented formulas and prevent duplicate school submissions.</p></div>
-                        <div><strong>Accountable corrections</strong><p>Keep an audit history of corrections, approvals and report generation.</p></div>
-                    </div>
-                </section>
-
-                <div class="privacy-note">
-                    <span class="notice-icon">✓</span>
-                    <div><h2>Privacy and authorised access</h2><p>Public statistics should contain approved aggregate figures only. Individual learner and staff information, sensitive school-level records and restricted reports must be protected by authenticated accounts, role-based server permissions and database access policies.</p></div>
-                </div>
-
-                <div class="implementation-note">
-                    <div><span class="section-label">IMPLEMENTATION STATUS</span><h2>Reporting framework prepared</h2><p>This page is a design preview. It does not calculate live statistics, export reports or store information. Live analytics will be developed after secure authentication, database permissions and verified reporting workflows are in place.</p></div>
-                    <a class="btn btn-primary" href="officer-dashboard.html">Return to Officers Dashboard</a>
-                </div>
-            </div>
-        </section>
-    </main>
-
-    <footer id="contact"><div class="container footer-content"><div><h3>KAIAMA LGEA</h3><p>Kaiama Local Government Area, Kwara State, Nigeria.</p></div><p>&copy; <span id="year"></span> Kaiama Local Government Education Authority.</p><p>All rights reserved.</p></div></footer>
-    <script src="../js/main.js"></script>
+        <div id="analyticsMessage" class="analytics-message" role="status" aria-live="polite" hidden></div>
+        <div id="analyticsDenied" class="analytics-denied" hidden><strong>Reports access is not enabled for this account.</strong><p>Contact the Super Admin if your duties require reporting access.</p></div>
+        <div id="analyticsArea" hidden>
+          <div class="analytics-period">
+            <label for="periodFilter">Approved enrolment reporting period</label>
+            <select id="periodFilter"><option value="latest">Latest approved period</option></select>
+            <span id="periodNote">Figures are calculated from approved returns only.</span>
+          </div>
+          <div class="analytics-metrics">
+            <article class="analytics-metric"><span>Active schools</span><strong id="metricSchools">—</strong><small>Registered and operational</small></article>
+            <article class="analytics-metric"><span>Approved enrolment</span><strong id="metricEnrolment">—</strong><small id="metricPeriod">Selected approved period</small></article>
+            <article class="analytics-metric"><span>Active workforce</span><strong id="metricStaff">—</strong><small>Teaching and non-teaching staff</small></article>
+            <article class="analytics-metric"><span>Student attendance</span><strong id="metricAttendance">—</strong><small>Approved daily returns</small></article>
+          </div>
+          <div class="analytics-report-grid">
+            <section class="analytics-panel"><span class="section-label">SCHOOL COVERAGE</span><h2>Schools by ownership</h2><div id="ownershipBreakdown" class="analytics-bars"><p class="analytics-empty">Loading school statistics…</p></div></section>
+            <section class="analytics-panel"><span class="section-label">APPROVED ENROLMENT</span><h2>Learners by gender</h2><div id="genderBreakdown" class="analytics-bars"><p class="analytics-empty">Loading approved enrolment…</p></div><p id="enrolmentTotalNote" class="analytics-footnote"></p></section>
+            <section class="analytics-panel"><span class="section-label">WORKFORCE</span><h2>Active staff categories</h2><div id="staffBreakdown" class="analytics-bars"><p class="analytics-empty">Loading staff statistics…</p></div></section>
+            <section class="analytics-panel"><span class="section-label">ATTENDANCE</span><h2>Approved attendance totals</h2><div id="attendanceBreakdown" class="analytics-stat-list"><p class="analytics-empty">Loading attendance…</p></div></section>
+          </div>
+          <div class="analytics-lower">
+            <section class="analytics-panel"><span class="section-label">INSPECTION &amp; MONITORING</span><h2>Inspection action status</h2><div id="inspectionBreakdown" class="analytics-stat-list"><p class="analytics-empty">Loading inspection statistics…</p></div></section>
+            <section class="analytics-panel"><span class="section-label">RETURN SUBMISSIONS</span><h2>Enrolment return workflow</h2><div id="submissionBreakdown" class="analytics-stat-list"><p class="analytics-empty">Loading submission statistics…</p></div></section>
+          </div>
+          <div class="analytics-governance"><strong>Data quality note</strong><p>Enrolment totals use approved returns for the selected academic year and term. Attendance rates use approved daily returns only. School and workforce figures use authorised registry records. This page displays aggregate figures only; it does not display learner or staff names.</p><small id="generatedAt">Report not yet refreshed.</small></div>
+        </div>
+      </div>
+    </section>
+  </main>
+  <footer id="contact"><div class="container footer-content"><div><h3>KAIAMA LGEA</h3><p>Kaiama Local Government Area, Kwara State, Nigeria.</p></div><p>&copy; <span id="year"></span> Kaiama Local Government Education Authority.</p><p>All rights reserved.</p></div></footer>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="../js/main.js"></script>
+  <script src="../js/reports-analytics.js"></script>
 </body>
 </html>
