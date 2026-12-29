@@ -50,6 +50,7 @@
         <div id="message" class="message hidden" role="status" aria-live="polite"></div>
         <button id="logoutButton" class="hidden" type="button">Sign Out</button>
         <a id="teacherPortalLink" class="home-link hidden" href="pages/teacher-portal.html">Open Teacher Portal</a>
+        <a id="officerDashboardLink" class="home-link hidden" href="pages/officer-dashboard.html">Open Education Officers Dashboard</a>
         <a id="staffDashboardLink" class="home-link hidden" href="pages/super-admin-dashboard.html">Open Staff Dashboard</a>
         <a class="secondary" href="index.html">Return to public homepage</a>
         <p class="security">Your account role is checked against a protected database profile. Private records remain unavailable until the relevant role permissions and workflows are implemented.</p>
@@ -72,6 +73,7 @@
         const message = document.getElementById("message");
         const forgotLink = document.getElementById("forgotLink");
         const teacherPortalLink = document.getElementById("teacherPortalLink");
+        const officerDashboardLink = document.getElementById("officerDashboardLink");
         const staffDashboardLink = document.getElementById("staffDashboardLink");
 
         function showMessage(text, kind) {
@@ -130,6 +132,12 @@
 
             if (profile.role === "school_head") {
                 window.location.href = "pages/school-head-portal.html";
+                return;
+            }
+
+            if (["lgea_administrator", "education_officer", "data_reporting_officer", "auditor"].includes(profile.role)) {
+                officerDashboardLink.classList.remove("hidden");
+                showMessage("Your authorised education officer role is active. Open the Education Officers Dashboard to continue.", "success");
                 return;
             }
 
