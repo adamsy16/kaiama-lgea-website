@@ -111,7 +111,7 @@
       $("publicSchools").innerHTML='<div class="empty-state">Loading school directory…</div>';
       const fields=canWrite?"id,school_code,school_name,school_type,ownership,ward,community,address,facilities,operational_status,publication_status,verified_at,notes":"id,school_code,school_name,school_type,ownership,ward,community,address,facilities,operational_status,publication_status,verified_at";
       let schoolQuery=client.from("schools").select(fields).order("school_name");
-      if(!canWrite) schoolQuery=schoolQuery.eq("ownership","public").eq("school_type","primary").eq("publication_status,verified_at","published").eq("operational_status","active");
+      if(!canWrite) schoolQuery=schoolQuery.eq("ownership","public").eq("school_type","primary").eq("publication_status","published").eq("operational_status","active").not("verified_at","is",null);
       const {data,error}=await schoolQuery;
       if(error){
         $("publicSchools").innerHTML='<div class="empty-state"><strong>School directory is temporarily unavailable</strong><p>Please refresh the page or contact the system administrator if the problem continues.</p></div>';
