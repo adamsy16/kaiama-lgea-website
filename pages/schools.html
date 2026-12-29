@@ -92,7 +92,7 @@
     function normalise(s){return [s.school_name,s.ward].filter(Boolean).join(" ").toLowerCase();}
     function renderPublic(){
       const q=$("publicSearch").value.trim().toLowerCase();
-      const list=records.filter(s=>s.ownership==="public"&&s.school_type==="primary"&&s.publication_status==="published"&&s.operational_status==="active"&&(!q||normalise(s).includes(q)));
+      const list=records.filter(s=>s.ownership==="public"&&s.school_type==="primary"&&s.publication_status==="published"&&s.operational_status==="active"&&!!s.verified_at&&(!q||normalise(s).includes(q)));
       $("publicCount").textContent=list.length+" verified public primary school"+(list.length===1?"":"s");
       $("publicSchools").innerHTML=list.length?list.map(s=>{
         const contact=contactMap.get(s.id), facilities=Array.isArray(s.facilities)?s.facilities.filter(Boolean):[];
@@ -109,9 +109,9 @@
     }
     async function loadRecords(){
       $("publicSchools").innerHTML='<div class="empty-state">Loading school directory…</div>';
-      const fields=canWrite?"id,school_code,school_name,school_type,ownership,ward,community,address,facilities,operational_status,publication_status,notes":"id,school_code,school_name,school_type,ownership,ward,community,address,facilities,operational_status,publication_status";
+      const fields=canWrite?"id,school_code,school_name,school_type,ownership,ward,community,address,facilities,operational_status,publication_status,verified_at,notes":"id,school_code,school_name,school_type,ownership,ward,community,address,facilities,operational_status,publication_status,verified_at";
       let schoolQuery=client.from("schools").select(fields).order("school_name");
-      if(!canWrite) schoolQuery=schoolQuery.eq("ownership","public").eq("school_type","primary").eq("publication_status","published").eq("operational_status","active");
+      if(!canWrite) schoolQuery=schoolQuery.eq("ownership","public").eq("school_type","primary").eq("publication_status,verified_at","published").eq("operational_status","active");
       const {data,error}=await schoolQuery;
       if(error){
         $("publicSchools").innerHTML='<div class="empty-state"><strong>School directory is temporarily unavailable</strong><p>Please refresh the page or contact the system administrator if the problem continues.</p></div>';
