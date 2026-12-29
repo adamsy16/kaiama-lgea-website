@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Secure teacher portal for authorised teaching staff of Kaiama LGEA.">
+<meta name="theme-color" content="#102b50"><title>Teacher Portal | KAI-LEMS</title>
+<style>
+:root{--navy:#102b50;--blue:#174b83;--green:#18864b;--ink:#243449;--muted:#64748b;--line:#e2e8f0;--bg:#f3f6fa}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:Arial,Helvetica,sans-serif}.top{background:var(--navy);color:#fff}.topin{max-width:1100px;margin:auto;padding:13px 18px;display:flex;justify-content:space-between;align-items:center;gap:12px}.brand{display:flex;align-items:center;gap:10px;color:white;text-decoration:none}.brand img{width:42px;height:42px;object-fit:contain;background:white;border-radius:50%;padding:2px}.brand strong,.brand small{display:block}.brand small{font-size:11px;color:#cbd5e1;margin-top:3px}.btn{border:0;border-radius:7px;padding:10px 14px;background:var(--green);color:white;font-weight:700;cursor:pointer;text-decoration:none;display:inline-block}.btn.secondary{background:#e8eef5;color:var(--blue)}.btn:disabled{opacity:.6;cursor:wait}
+main{max-width:1100px;margin:24px auto;padding:0 16px 45px}.hero{background:linear-gradient(115deg,#102b50,#1b568b);color:white;padding:25px;border-radius:13px}.hero small{color:#c4e5d1;font-weight:700;letter-spacing:1px}.hero h1{margin:8px 0;font-size:clamp(25px,4vw,34px)}.hero p{color:#e2eaf3;line-height:1.5;margin:0}.identity{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}.identity span{font-size:12px;border:1px solid #ffffff40;background:#ffffff18;border-radius:18px;padding:7px 10px}
+.notice{padding:12px 14px;border-radius:8px;background:#eff6ff;color:#1e40af;margin:14px 0;font-size:13px;line-height:1.5}.notice.error{background:#fff1f2;color:#9f1239}.notice.success{background:#ecfdf3;color:#166534}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:18px}.panel{background:white;border:1px solid var(--line);border-radius:11px;padding:18px;min-width:0}.panel h2{font-size:18px;color:var(--navy);margin:0 0 6px}.panel>p{font-size:13px;color:var(--muted);line-height:1.5;margin:0 0 14px}.profile{display:grid;grid-template-columns:1fr 1fr;gap:12px}.field{padding:10px;background:#f8fafc;border-radius:7px}.field small{display:block;color:var(--muted);font-size:11px;margin-bottom:5px}.field strong{font-size:13px;overflow-wrap:anywhere}.list{display:grid;gap:9px}.item{padding:12px;border:1px solid var(--line);border-radius:8px}.item strong{display:block;color:var(--navy);font-size:14px;margin-bottom:5px}.item p{font-size:13px;line-height:1.5;color:var(--muted);margin:0 0 6px;white-space:pre-wrap}.item small{font-size:11px;color:var(--muted)}.empty{padding:15px;background:#f8fafc;border-radius:8px;text-align:center;color:var(--muted);font-size:13px}
+form{display:grid;gap:10px}label{font-size:12px;font-weight:700;color:var(--ink)}input,select,textarea{display:block;width:100%;margin-top:5px;padding:10px 11px;border:1px solid #cbd5e1;border-radius:7px;background:white;font:inherit;font-size:14px}textarea{min-height:90px;resize:vertical}.formrow{display:grid;grid-template-columns:1fr 1fr;gap:10px}.tag{font-size:11px;background:#eef2f7;color:#475569;border-radius:15px;padding:4px 8px;display:inline-block;margin-top:6px}
+#loading,#denied{max-width:600px;margin:12vh auto;padding:28px;background:white;border-radius:12px;text-align:center}#loading h1,#denied h1{color:var(--navy)}#loading p,#denied p{color:var(--muted);line-height:1.5}footer{background:var(--navy);color:#dbe5ef;padding:18px;text-align:center;font-size:12px}[hidden]{display:none!important}
+@media(max-width:700px){.grid{grid-template-columns:1fr}.profile{grid-template-columns:1fr 1fr}}@media(max-width:430px){.profile,.formrow{grid-template-columns:1fr}.topin{padding:10px 12px}.brand img{width:36px;height:36px}main{padding:0 12px 35px}.hero{padding:21px 17px}}
+</style>
+</head>
+<body>
+<div id="loading"><h1>Checking teacher access…</h1><p>KAI-LEMS is verifying your secure staff account.</p></div>
+<div id="denied" hidden><h1>Teacher access restricted</h1><p id="deniedText">Your account is not linked to an active teaching staff record.</p><a class="btn" href="../login.html">Return to staff sign in</a></div>
+<div id="app" hidden>
+<header class="top"><div class="topin"><a class="brand" href="../index.html"><img src="https://kwarastate.gov.ng/wp-content/uploads/2020/04/cropped-Kwara-Vector-logo-1.png" alt="Kwara State Government emblem"><span><strong>KAIAMA LGEA</strong><small>Secure Teacher Portal</small></span></a><button id="logout" class="btn secondary" type="button">Sign out</button></div></header>
+<main>
+<section class="hero"><small>KAI-LEMS · STAFF SERVICES</small><h1>Teacher Portal</h1><p>Access your staff profile, posting information, training updates, professional resources and official staff services.</p><div class="identity"><span id="staffName"></span><span id="staffNumber"></span><span id="staffEmail"></span></div></section>
+<div id="status" class="notice" role="status" aria-live="polite" hidden></div>
+<div class="grid">
+<section class="panel"><h2>Staff Profile Management</h2><p>Review your official personnel details. For corrections, contact the authorised LGEA personnel administrator.</p><div id="profile" class="profile"><div class="empty">Loading profile…</div></div></section>
+<section class="panel"><h2>Posting Information</h2><p>Your approved appointment and posting history.</p><div id="postings" class="list"><div class="empty">Loading posting history…</div></div></section>
+<section class="panel"><h2>Training Announcements</h2><p>Official workshops, seminars and teacher training opportunities.</p><div id="training" class="list"><div class="empty">Loading training announcements…</div></div></section>
+<section class="panel"><h2>Professional Development Resources</h2><p>Learning materials and professional development links approved for staff.</p><div id="resources" class="list"><div class="empty">Loading resources…</div></div></section>
+<section class="panel"><h2>Official Staff Notices</h2><p>Private notices and circulars issued to authorised teaching staff.</p><div id="notices" class="list"><div class="empty">Loading staff notices…</div></div></section>
+<section class="panel"><h2>Leave and Administration Requests</h2><p>Submit a leave request and check its review status.</p>
+<form id="leaveForm">
+<label>Leave type<select id="leaveType" required><option value="">Choose leave type</option><option value="annual">Annual leave</option><option value="sick">Sick leave</option><option value="maternity">Maternity leave</option><option value="paternity">Paternity leave</option><option value="compassionate">Compassionate leave</option><option value="study">Study leave</option><option value="other">Other</option></select></label>
+<div class="formrow"><label>Start date<input id="startDate" type="date" required></label><label>End date<input id="endDate" type="date" required></label></div>
+<label>Reason<textarea id="reason" minlength="10" maxlength="3000" required placeholder="Provide the reason for your request."></textarea></label>
+<button class="btn" id="submitLeave" type="submit">Submit leave request</button>
+</form><h3 style="font-size:14px;color:var(--navy);margin:18px 0 9px">My requests</h3><div id="leaveList" class="list"><div class="empty">Loading requests…</div></div>
+</section>
+</div>
+</main>
+<footer>© <span id="year"></span> Kaiama Local Government Education Authority · Staff access is monitored and protected.</footer>
+</div>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>
+(function(){
+const db=window.supabase.createClient("https://qjimylgggzriddpflrlv.supabase.co","sb_publishable_tmJV1CklTlh3eTAlZxta8w_8QhJyGAr",{auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:true}});
+const $=id=>document.getElementById(id);let staff=null;
+function esc(v){return String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
+function say(t,k){$("status").textContent=t;$("status").className="notice"+(k?" "+k:"");$("status").hidden=false;}
+function date(v){return v?new Date(v+"T00:00:00").toLocaleDateString():"Not recorded";}
+function empty(el,msg){$(el).innerHTML='<div class="empty">'+esc(msg)+'</div>';}
+async function init(){
+ const {data:{session}}=await db.auth.getSession();
+ if(!session){location.href="../login.html";return}
+ const {data:rows,error}=await db.from("staff_records").select("id,staff_number,full_name,staff_category,designation,employment_status,qualification,appointment_date,current_school_name,office_unit,login_email").eq("login_email",session.user.email).eq("staff_category","teaching").limit(2);
+ if(error||!rows||rows.length!==1){$("loading").hidden=true;$("denied").hidden=false;$("deniedText").textContent=error?"Your staff record could not be verified. Please contact the LGEA administrator.":"This account is not linked to exactly one teaching staff record. Ask the authorised administrator to verify your staff profile.";return}
+ staff=rows[0];$("loading").hidden=true;$("app").hidden=false;
+ $("staffName").textContent=staff.full_name;$("staffNumber").textContent=staff.staff_number;$("staffEmail").textContent=session.user.email;
+ renderProfile();await Promise.all([loadPostings(),loadTraining(),loadResources(),loadNotices(),loadLeaves()]);
+}
+function renderProfile(){
+ const fields=[["Full name",staff.full_name],["Staff number",staff.staff_number],["Designation",staff.designation],["Qualification",staff.qualification],["Employment status",staff.employment_status],["Appointment date",date(staff.appointment_date)],["Current posting",staff.current_school_name],["Office unit",staff.office_unit]];
+ $("profile").innerHTML=fields.map(([k,v])=>'<div class="field"><small>'+esc(k)+'</small><strong>'+esc(v||"Not recorded")+'</strong></div>').join("");
+}
+async function loadPostings(){
+ const {data,error}=await db.from("staff_appointment_postings").select("record_type,action_type,reference_number,effective_date,designation,destination_name,record_status,notes").eq("staff_id",staff.id).eq("record_status","approved").order("effective_date",{ascending:false});
+ if(error){empty("postings","Posting information could not be loaded.");return}
+ if(!data?.length){empty("postings","No approved appointment or posting records are available.");return}
+ $("postings").innerHTML=data.map(x=>'<article class="item"><strong>'+esc(x.action_type||x.record_type)+'</strong><p>'+esc(x.designation||"")+(x.destination_name?" · "+esc(x.destination_name):"")+'</p><small>'+esc(date(x.effective_date))+(x.reference_number?" · Ref: "+esc(x.reference_number):"")+'</small></article>').join("");
+}
+async function loadTraining(){
+ const {data,error}=await db.from("staff_training_announcements").select("title,description,venue,starts_on,ends_on,registration_deadline").eq("published",true).order("starts_on",{ascending:true});
+ if(error){empty("training","Training announcements could not be loaded.");return}
+ if(!data?.length){empty("training","There are no published training announcements at present.");return}
+ $("training").innerHTML=data.map(x=>'<article class="item"><strong>'+esc(x.title)+'</strong><p>'+esc(x.description)+'</p><small>'+(x.venue?esc(x.venue)+" · ":"")+(x.starts_on?esc(date(x.starts_on)):"Date to be announced")+(x.ends_on?" – "+esc(date(x.ends_on)):"")+(x.registration_deadline?" · Register by "+esc(date(x.registration_deadline)):"")+'</small></article>').join("");
+}
+async function loadResources(){
+ const {data,error}=await db.from("staff_professional_resources").select("title,description,resource_type,resource_url").eq("published",true).order("created_at",{ascending:false});
+ if(error){empty("resources","Professional resources could not be loaded.");return}
+ if(!data?.length){empty("resources","No professional development resources have been published yet.");return}
+ $("resources").innerHTML=data.map(x=>'<article class="item"><strong>'+esc(x.title)+'</strong><p>'+esc(x.description)+'</p><small>'+esc(x.resource_type.replace("_"," "))+'</small><p><a href="'+esc(x.resource_url)+'" target="_blank" rel="noopener noreferrer">Open resource ↗</a></p></article>').join("");
+}
+async function loadNotices(){
+ const {data,error}=await db.from("staff_official_notices").select("title,body,created_at").eq("published",true).order("created_at",{ascending:false});
+ if(error){empty("notices","Official staff notices could not be loaded.");return}
+ if(!data?.length){empty("notices","There are no published staff notices at present.");return}
+ $("notices").innerHTML=data.map(x=>'<article class="item"><strong>'+esc(x.title)+'</strong><p>'+esc(x.body)+'</p><small>'+esc(new Date(x.created_at).toLocaleDateString())+'</small></article>').join("");
+}
+async function loadLeaves(){
+ const {data,error}=await db.from("staff_leave_requests").select("id,leave_type,start_date,end_date,reason,status,admin_note,created_at").eq("staff_id",staff.id).order("created_at",{ascending:false});
+ if(error){empty("leaveList","Your requests could not be loaded.");return}
+ if(!data?.length){empty("leaveList","You have not submitted any leave requests.");return}
+ $("leaveList").innerHTML=data.map(x=>'<article class="item"><strong>'+esc(x.leave_type.replace("_"," "))+' leave</strong><p>'+esc(date(x.start_date))+' – '+esc(date(x.end_date))+'</p><span class="tag">'+esc(x.status)+'</span>'+(x.admin_note?'<p>Administrator note: '+esc(x.admin_note)+'</p>':'')+'</article>').join("");
+}
+$("leaveForm").addEventListener("submit",async e=>{
+ e.preventDefault();const start=$("startDate").value,end=$("endDate").value,reason=$("reason").value.trim();
+ if(end<start){say("The end date cannot be earlier than the start date.","error");return}
+ $("submitLeave").disabled=true;$("submitLeave").textContent="Submitting…";
+ const {error}=await db.from("staff_leave_requests").insert({staff_id:staff.id,leave_type:$("leaveType").value,start_date:start,end_date:end,reason});
+ $("submitLeave").disabled=false;$("submitLeave").textContent="Submit leave request";
+ if(error){say("Your request could not be submitted: "+error.message,"error");return}
+ $("leaveForm").reset();say("Your leave request has been submitted for administrative review.","success");await loadLeaves();
+});
+$("logout").addEventListener("click",async()=>{const {error}=await db.auth.signOut({scope:"local"});if(error){say("Sign out failed: "+error.message,"error");return}location.href="../login.html"});
+$("year").textContent=new Date().getFullYear();init().catch(e=>{ $("loading").hidden=true;$("denied").hidden=false;$("deniedText").textContent="Teacher portal could not be opened. Please sign in again.";});
+})();
+</script>
+</body></html>
