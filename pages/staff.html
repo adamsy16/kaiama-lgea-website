@@ -1,113 +1,158 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Teacher and education staff management framework for Kaiama Local Government Education Authority.">
-    <title>Teachers and Staff | Kaiama LGEA</title>
-    <link rel="stylesheet" href="../css/style.css">
-    <link rel="stylesheet" href="../css/staff.css">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Secure teacher and staff records management for Kaiama LGEA.">
+  <meta name="theme-color" content="#102b50">
+  <title>Teachers &amp; Staff | KAI-LEMS</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/staff.css">
 </head>
 <body>
-    <header class="header">
-        <div class="container navbar">
-            <a href="../index.html" class="brand">
-                <span class="brand-logo">K</span>
-                <span><strong>KAIAMA LGEA</strong><small>Education Authority</small></span>
-            </a>
-            <button class="menu-toggle" id="menuToggle" aria-label="Toggle navigation" aria-expanded="false">☰</button>
-            <nav class="nav-links" id="navLinks">
-                <a href="../index.html">Home</a>
-                <a href="about.html">About Us</a>
-                <a href="schools.html">Schools Directory</a>
-                <a href="staff.html" aria-current="page">Teachers &amp; Staff</a>
-                <a href="../index.html#services">Our Services</a>
-                <a href="../index.html#contact">Contact</a>
-            </nav>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="utility-bar"><div class="container utility-inner"><span>Kwara State, Nigeria</span><span>Education information and services</span></div></div>
+    <div class="container navbar">
+      <a class="brand" href="../index.html"><span class="brand-mark">K</span><span class="brand-copy"><strong>KAIAMA LGEA</strong><small>Education Management System</small></span></a>
+      <button class="menu-toggle" id="menuToggle" aria-label="Open navigation" aria-controls="navLinks" aria-expanded="false"><span></span><span></span><span></span></button>
+      <nav class="nav-links" id="navLinks" aria-label="Main navigation">
+        <a href="../index.html">Home</a><a href="about.html">About</a><a href="schools.html">Schools</a><a class="active" href="staff.html">Teachers &amp; Staff</a><a href="../index.html#services">Services</a><a href="announcements.html">Notices</a><a class="portal-btn" href="../login.html">Staff Portal ↗</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="staff-hero"><div class="container">
+      <span class="section-label">HUMAN RESOURCE ADMINISTRATION</span>
+      <h1>Teachers and Staff Management</h1>
+      <p>A secure register for teaching, non-teaching and education personnel serving public and private schools across Kaiama Local Government Area.</p>
+    </div></section>
+
+    <section class="staff-overview"><div class="container">
+      <div class="staff-overview-heading"><div><span class="section-label">PERSONNEL CATEGORIES</span><h2>Education workforce records</h2><p>Maintain accurate personnel information and current school or office postings.</p></div></div>
+      <div class="staff-category-grid">
+        <article class="staff-category-card"><span class="category-icon">T</span><h3>Teaching staff</h3><p>Teachers and instructional personnel working in recognised schools.</p></article>
+        <article class="staff-category-card"><span class="category-icon">S</span><h3>Non-teaching staff</h3><p>Administrative, technical and support personnel serving schools.</p></article>
+        <article class="staff-category-card"><span class="category-icon">O</span><h3>Education officers</h3><p>Personnel serving in LGEA offices and education administration.</p></article>
+      </div>
+    </div></section>
+
+    <section id="staffPrompt" class="staff-prompt"><div class="container">
+      <div><span class="section-label">RESTRICTED STAFF WORKSPACE</span><h2>Staff records are protected</h2><p>Sign in through the KAI-LEMS Staff Portal. Only authorised officers can view personnel records. Super Admin and LGEA Administrators can register and update records.</p></div>
+      <a class="staff-signin" href="../login.html">Staff sign in <span>→</span></a>
+    </div></section>
+
+    <section id="staffWorkspace" class="staff-workspace" hidden>
+      <div class="container">
+        <div class="workspace-heading"><div><span class="section-label">AUTHORISED WORKSPACE</span><h2>Staff register</h2><p id="staffIdentity">Secure personnel records</p></div><span class="workspace-access">Verified access</span></div>
+        <div id="staffMessage" class="staff-message" role="status" aria-live="polite" hidden></div>
+        <div id="staffAccessDenied" class="staff-denied" hidden><strong>Staff records access is not enabled for this role.</strong><p>Contact the Super Admin if your duties require personnel record access.</p></div>
+        <div class="staff-workspace-grid">
+          <form id="staffForm" class="staff-form" hidden>
+            <div class="form-heading"><div><h3 id="staffFormTitle">Register staff member</h3><p>Use verified appointment and posting information.</p></div><span class="required-note">* Required</span></div>
+            <input type="hidden" id="staffId">
+            <div class="staff-form-grid">
+              <label>Staff number *<input id="staffNumber" required maxlength="40" pattern="[A-Za-z0-9][A-Za-z0-9/_-]{2,39}" placeholder="e.g. KAI-STAFF-001"></label>
+              <label>Full name *<input id="fullName" required maxlength="160" placeholder="Name as shown on official records"></label>
+              <label>Staff category *<select id="staffCategory" required><option value="">Select category</option><option value="teaching">Teaching staff</option><option value="non_teaching">Non-teaching staff</option><option value="education_officer">Education officer</option></select></label>
+              <label>Designation *<input id="designation" required maxlength="120" placeholder="e.g. Classroom Teacher"></label>
+              <label>Employment status *<select id="employmentStatus" required><option value="active">Active</option><option value="on_leave">On leave</option><option value="suspended">Suspended</option><option value="retired">Retired</option><option value="resigned">Resigned</option><option value="terminated">Terminated</option></select></label>
+              <label>Qualification<input id="qualification" maxlength="240" placeholder="Highest relevant qualification"></label>
+              <label>Appointment date<input id="appointmentDate" type="date"></label>
+              <label>Current school<select id="currentSchool"><option value="">No school selected</option></select></label>
+              <label class="staff-wide">LGEA office / unit (if not assigned to a school)<input id="officeUnit" maxlength="160" placeholder="e.g. Education Secretary's Office"></label>
+            </div>
+            <div class="staff-form-actions"><button class="staff-save" id="saveStaff" type="submit">Save staff record</button><button class="staff-cancel" id="cancelStaffEdit" type="button" hidden>Cancel edit</button></div>
+          </form>
+          <aside class="staff-side-panel"><span class="section-label">RECORD SUMMARY</span><strong id="staffTotal">—</strong><small>Staff records visible to your role</small><div class="staff-stat-row"><span>Active staff</span><b id="staffActive">—</b></div><div class="staff-stat-row"><span>Teaching staff</span><b id="staffTeaching">—</b></div><div class="staff-stat-row"><span>Non-teaching</span><b id="staffNonTeaching">—</b></div><div class="staff-stat-row"><span>Education officers</span><b id="staffOfficers">—</b></div><p class="staff-privacy-note">Personnel information is restricted to authorised KAI-LEMS accounts. No staff personal contact or identity documents are collected in this module.</p></aside>
         </div>
-    </header>
-
-    <main>
-        <section class="staff-hero">
-            <div class="container">
-                <span class="staff-eyebrow">HUMAN RESOURCE ADMINISTRATION</span>
-                <h1>Teachers and Staff Management</h1>
-                <p>A structured framework for organising teacher and education personnel records across the Kaiama education network.</p>
-            </div>
-        </section>
-
-        <section class="section staff-section">
-            <div class="container">
-                <span class="section-label">STAFF CATEGORIES</span>
-                <h2>Personnel Across the Education Network</h2>
-                <p class="staff-intro">The planned staff management module will support authorised administration of personnel serving in schools and the Education Authority.</p>
-
-                <div class="staff-grid">
-                    <article class="staff-card">
-                        <span class="staff-index">01</span>
-                        <div class="staff-symbol" aria-hidden="true">T</div>
-                        <h3>Teaching Staff</h3>
-                        <p>Teachers and instructional personnel assigned to recognised schools.</p>
-                    </article>
-                    <article class="staff-card">
-                        <span class="staff-index">02</span>
-                        <div class="staff-symbol" aria-hidden="true">S</div>
-                        <h3>Non-Teaching Staff</h3>
-                        <p>Administrative, technical and support personnel serving schools.</p>
-                    </article>
-                    <article class="staff-card">
-                        <span class="staff-index">03</span>
-                        <div class="staff-symbol" aria-hidden="true">O</div>
-                        <h3>Education Officers</h3>
-                        <p>Authorised personnel involved in education administration, monitoring and support.</p>
-                    </article>
-                </div>
-            </div>
-        </section>
-
-        <section class="staff-records">
-            <div class="container staff-record-layout">
-                <div>
-                    <span class="section-label">RECORD MANAGEMENT</span>
-                    <h2>What the Secure Staff Module Will Support</h2>
-                    <ul class="staff-feature-list">
-                        <li>Staff identification and approved personnel number</li>
-                        <li>Staff category, designation and employment status</li>
-                        <li>School or office assignment</li>
-                        <li>Professional qualifications and appointment details</li>
-                        <li>Deployment, transfer and posting history</li>
-                        <li>Search, filtering and authorised record updates</li>
-                    </ul>
-                </div>
-                <aside class="staff-security">
-                    <span class="security-mark" aria-hidden="true">✓</span>
-                    <h3>Privacy and Access Control</h3>
-                    <p>Individual staff records are not displayed on this public page. Registration and record access will be restricted to authorised officers through a secure portal with server-side permissions.</p>
-                </aside>
-            </div>
-        </section>
-
-        <section class="section staff-status-section">
-            <div class="container">
-                <div class="staff-status-panel">
-                    <div>
-                        <span class="section-label">IMPLEMENTATION STATUS</span>
-                        <h2>Staff Records Module</h2>
-                        <p>The public information page is in place. Staff registration, database storage, profile management and officer permissions will be implemented in later development stages after the secure system foundation is prepared.</p>
-                    </div>
-                    <span class="staff-status">System development planned</span>
-                </div>
-            </div>
-        </section>
-    </main>
-
-    <footer id="contact">
-        <div class="container footer-content">
-            <div><h3>KAIAMA LGEA</h3><p>Kaiama Local Government Area, Kwara State, Nigeria.</p></div>
-            <p>&copy; <span id="year"></span> Kaiama Local Government Education Authority.</p>
-            <p>All rights reserved.</p>
+        <div class="staff-records-panel">
+          <div class="staff-records-heading"><div><h3>Personnel records</h3><p>Search by name, staff number, designation or school.</p></div><label class="staff-search"><span class="visually-hidden">Search staff records</span><input id="staffSearch" type="search" placeholder="Search staff records…"></label></div>
+          <div class="staff-table-wrap"><table><thead><tr><th>Staff member</th><th>Category</th><th>Designation</th><th>Current posting</th><th>Status</th><th>Action</th></tr></thead><tbody id="staffRows"><tr><td colspan="6">Loading staff records…</td></tr></tbody></table></div>
         </div>
-    </footer>
-    <script src="../js/main.js"></script>
+      </div>
+    </section>
+  </main>
+
+  <footer><div class="container footer-main"><div class="footer-brand"><a class="brand brand-footer" href="../index.html"><span class="brand-mark">K</span><span class="brand-copy"><strong>KAIAMA LGEA</strong><small>Education Management System</small></span></a><p>Education information and administration platform for Kaiama Local Government Area, Kwara State.</p></div><div class="footer-column"><h3>Explore</h3><a href="../index.html">Home</a><a href="schools.html">Schools</a><a href="announcements.html">Notices</a></div><div class="footer-column"><h3>Platform</h3><a href="../login.html">Staff Portal</a><a href="super-admin-dashboard.html">Dashboard</a></div><div class="footer-column"><h3>Location</h3><p>Kaiama Local Government Area<br>Kwara State, Nigeria</p></div></div><div class="footer-bottom"><div class="container"><span>© <span id="year"></span> KAI-LEMS · Kaiama LGEA</span><span>Restricted personnel records</span></div></div></footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="../js/main.js"></script>
+  <script>
+  (function(){
+    const client=window.supabase.createClient("https://qjimylgggzriddpflrlv.supabase.co","sb_publishable_tmJV1CklTlh3eTAlZxta8w_8QhJyGAr",{auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:true}});
+    const $=id=>document.getElementById(id);
+    const roleNames={super_admin:"Super Admin",lgea_administrator:"LGEA Administrator",education_officer:"Education Officer",data_reporting_officer:"Data/Reporting Officer",school_head:"School Head/Principal",auditor:"Auditor"};
+    const allowed=["super_admin","lgea_administrator","education_officer","data_reporting_officer","auditor"];
+    const writable=["super_admin","lgea_administrator"];
+    const categoryNames={teaching:"Teaching",non_teaching:"Non-teaching",education_officer:"Education officer"};
+    const statusNames={active:"Active",on_leave:"On leave",suspended:"Suspended",retired:"Retired",resigned:"Resigned",terminated:"Terminated"};
+    let records=[],schools=[],canWrite=false;
+    function esc(value){return String(value??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
+    function showMessage(value,isError){$("staffMessage").textContent=value;$("staffMessage").className="staff-message "+(isError?"error":"success");$("staffMessage").hidden=false;}
+    function posting(r){return r.school_name||r.office_unit||"Not assigned";}
+    function renderRows(){
+      const q=$("staffSearch").value.trim().toLowerCase();
+      const list=records.filter(r=>[r.full_name,r.staff_number,r.designation,r.school_name,r.office_unit].filter(Boolean).join(" ").toLowerCase().includes(q));
+      $("staffTotal").textContent=records.length;
+      $("staffActive").textContent=records.filter(r=>r.employment_status==="active").length;
+      $("staffTeaching").textContent=records.filter(r=>r.staff_category==="teaching").length;
+      $("staffNonTeaching").textContent=records.filter(r=>r.staff_category==="non_teaching").length;
+      $("staffOfficers").textContent=records.filter(r=>r.staff_category==="education_officer").length;
+      $("staffRows").innerHTML=list.length?list.map(r=>'<tr><td><strong>'+esc(r.full_name)+'</strong><small>'+esc(r.staff_number)+'</small></td><td>'+esc(categoryNames[r.staff_category]||r.staff_category)+'</td><td>'+esc(r.designation)+'</td><td>'+esc(posting(r))+'</td><td><span class="staff-status-pill status-'+esc(r.employment_status)+'">'+esc(statusNames[r.employment_status]||r.employment_status)+'</span></td><td>'+(canWrite?'<button class="staff-edit" data-edit="'+esc(r.id)+'" type="button">Edit</button>':"View only")+'</td></tr>').join(""):'<tr><td colspan="6">No staff records found.</td></tr>';
+    }
+    async function loadSchools(){
+      const {data,error}=await client.from("schools").select("id,school_name").order("school_name");
+      if(error){showMessage("School list could not be loaded. You can still save staff without a school assignment. "+error.message,true);return;}
+      schools=data||[];
+      $("currentSchool").innerHTML='<option value="">No school selected</option>'+schools.map(s=>'<option value="'+esc(s.id)+'">'+esc(s.school_name)+'</option>').join("");
+    }
+    async function loadStaff(){
+      $("staffRows").innerHTML='<tr><td colspan="6">Loading staff records…</td></tr>';
+      const {data,error}=await client.from("staff_records").select("id,staff_number,full_name,staff_category,designation,employment_status,qualification,appointment_date,current_school_id,office_unit,schools:current_school_id(school_name)").order("full_name");
+      if(error){$("staffRows").innerHTML='<tr><td colspan="6">Staff records could not be loaded.</td></tr>';showMessage("Could not load staff records: "+error.message,true);return;}
+      records=(data||[]).map(r=>({...r,school_name:r.schools?.school_name||null}));
+      renderRows();
+    }
+    function resetStaffForm(){
+      $("staffForm").reset();$("staffId").value="";$("staffFormTitle").textContent="Register staff member";$("saveStaff").textContent="Save staff record";$("cancelStaffEdit").hidden=true;
+    }
+    function editStaff(id){
+      const r=records.find(x=>x.id===id);if(!r)return;
+      $("staffId").value=r.id;$("staffNumber").value=r.staff_number;$("fullName").value=r.full_name;$("staffCategory").value=r.staff_category;$("designation").value=r.designation;$("employmentStatus").value=r.employment_status;$("qualification").value=r.qualification||"";$("appointmentDate").value=r.appointment_date||"";$("currentSchool").value=r.current_school_id||"";$("officeUnit").value=r.office_unit||"";
+      $("staffFormTitle").textContent="Edit staff record";$("saveStaff").textContent="Update staff record";$("cancelStaffEdit").hidden=false;$("staffForm").scrollIntoView({behavior:"smooth",block:"start"});
+    }
+    $("staffForm").addEventListener("submit",async e=>{
+      e.preventDefault();if(!canWrite)return;
+      const id=$("staffId").value,schoolId=$("currentSchool").value||null;
+      const payload={staff_number:$("staffNumber").value.trim(),full_name:$("fullName").value.trim(),staff_category:$("staffCategory").value,designation:$("designation").value.trim(),employment_status:$("employmentStatus").value,qualification:$("qualification").value.trim()||null,appointment_date:$("appointmentDate").value||null,current_school_id:schoolId,office_unit:schoolId?null:($("officeUnit").value.trim()||null)};
+      $("saveStaff").disabled=true;$("saveStaff").textContent="Saving…";
+      const result=id?await client.from("staff_records").update(payload).eq("id",id).select("id").single():await client.from("staff_records").insert(payload).select("id").single();
+      $("saveStaff").disabled=false;$("saveStaff").textContent=id?"Update staff record":"Save staff record";
+      if(result.error){showMessage("Could not save staff record: "+result.error.message,true);return;}
+      showMessage(id?"Staff record updated successfully.":"Staff member registered successfully.",false);resetStaffForm();await loadStaff();
+    });
+    $("cancelStaffEdit").addEventListener("click",resetStaffForm);
+    $("staffRows").addEventListener("click",e=>{const b=e.target.closest("[data-edit]");if(b)editStaff(b.dataset.edit);});
+    $("staffSearch").addEventListener("input",renderRows);
+    async function init(){
+      const {data:{session},error:sessionError}=await client.auth.getSession();
+      if(sessionError||!session){return;}
+      const {data:profile,error:profileError}=await client.from("user_profiles").select("role,is_active").eq("user_id",session.user.id).maybeSingle();
+      if(profileError||!profile||!profile.is_active||!roleNames[profile.role])return;
+      $("staffWorkspace").hidden=false;$("staffPrompt").hidden=true;
+      $("staffIdentity").textContent=(session.user.email||"Signed-in user")+" · "+roleNames[profile.role];
+      if(!allowed.includes(profile.role)){$("staffAccessDenied").hidden=false;$("staffRecordsPanel")?.setAttribute("hidden","");return;}
+      canWrite=writable.includes(profile.role);
+      if(canWrite){$("staffForm").hidden=false;}else{showMessage("Your role has read-only access to staff records. Contact a Super Admin or LGEA Administrator for changes.",false);}
+      await loadSchools();await loadStaff();
+    }
+    init();
+  })();
+  </script>
 </body>
 </html>
