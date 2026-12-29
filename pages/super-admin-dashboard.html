@@ -13,9 +13,10 @@
     .logout{border:1px solid #9fb1c6;background:transparent;color:#fff;padding:10px 14px;border-radius:7px;font-weight:700;cursor:pointer}
     main{max-width:1180px;margin:30px auto;padding:0 20px 48px}.welcome{background:linear-gradient(115deg,#102b50,#1b568b);color:#fff;border-radius:14px;padding:30px}.eyebrow{font-size:12px;letter-spacing:1.2px;font-weight:700;color:#b9d9c7}.welcome h1{margin:10px 0;font-size:clamp(25px,4vw,34px)}.welcome p{margin:0;color:#e2eaf2;line-height:1.6}
     .identity{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}.identity span{font-size:13px;background:#ffffff1a;border:1px solid #ffffff35;border-radius:20px;padding:7px 11px}
-    .section-head{display:flex;align-items:end;justify-content:space-between;gap:14px;margin:30px 0 15px}.section-head h2{margin:0;color:var(--navy);font-size:22px}.section-head p{margin:6px 0 0;color:var(--muted);font-size:14px}
+    .section-head{display:flex;align-items:end;justify-content:space-between;gap:14px;margin:32px 0 15px}.section-head h2{margin:0;color:var(--navy);font-size:21px}.section-head p{margin:5px 0 0;color:var(--muted);font-size:13px}
     .status{font-size:12px;font-weight:700;color:#166534;background:#dcfce7;border-radius:20px;padding:7px 10px;white-space:nowrap}
-    .grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:15px}.tile{display:block;background:#fff;border:1px solid var(--line);border-radius:11px;padding:19px;text-decoration:none;color:inherit;box-shadow:0 3px 12px #102b5008;transition:transform .15s,border-color .15s}.tile:hover{transform:translateY(-2px);border-color:#9bb6d0}.tile-icon{font-size:23px}.tile h3{margin:12px 0 6px;color:var(--navy);font-size:17px}.tile p{margin:0;color:var(--muted);font-size:13px;line-height:1.5}.tile .open{display:inline-block;margin-top:13px;color:var(--green);font-size:13px;font-weight:700}
+    .module-section{margin-top:25px}.module-heading{display:flex;align-items:center;gap:12px;margin:0 0 12px}.module-heading .module-mark{width:34px;height:34px;display:grid;place-items:center;border-radius:9px;background:#eaf2f8;color:var(--blue);font-size:17px}.module-heading h2{margin:0;color:var(--navy);font-size:17px}.module-heading p{margin:2px 0 0;color:var(--muted);font-size:12px}
+    .grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:13px}.tile{position:relative;display:flex;flex-direction:column;min-height:165px;background:#fff;border:1px solid var(--line);border-radius:11px;padding:17px;text-decoration:none;color:inherit;box-shadow:0 3px 12px #102b5008;transition:transform .15s,border-color .15s,box-shadow .15s}.tile:hover{transform:translateY(-2px);border-color:#9bb6d0;box-shadow:0 8px 22px #102b5010}.tile-icon{width:37px;height:37px;display:grid;place-items:center;border-radius:9px;background:#edf5f0;color:var(--green);font-size:19px}.tile h3{margin:12px 0 5px;color:var(--navy);font-size:15px}.tile p{margin:0;color:var(--muted);font-size:12px;line-height:1.5}.tile .open{display:inline-block;margin-top:auto;padding-top:12px;color:var(--green);font-size:11px;font-weight:700}
     .notice{margin-top:24px;background:#fff;border:1px solid #d9e4ee;border-left:4px solid #d69b2d;border-radius:9px;padding:17px 19px}.notice h3{margin:0 0 7px;color:var(--navy);font-size:16px}.notice p{margin:0;color:#526174;font-size:13px;line-height:1.6}
     .locked{background:#f8fafc;border:1px dashed #b8c5d3;border-radius:11px;padding:20px;margin-top:16px}.locked h3{margin:0 0 6px;color:var(--navy)}.locked p{margin:0;color:var(--muted);font-size:13px;line-height:1.6}
     .message{max-width:650px;margin:14vh auto;background:#fff;padding:30px;border-radius:12px;box-shadow:0 12px 36px #102b5018;text-align:center}.message h1{color:var(--navy)}.message p{line-height:1.6;color:var(--muted)}.message a{color:var(--blue);font-weight:700}
@@ -39,21 +40,43 @@
         <div class="identity"><span id="accountEmail"></span><span id="accountRole"></span><span>Account status: Active</span></div>
       </section>
 
-      <div class="section-head"><div><h2>Education Management Modules</h2><p>Open a module to view its current management framework.</p></div><span class="status">Identity verified</span></div>
-      <section class="grid" aria-label="Education management modules">
-        <a class="tile" href="schools.html"><span class="tile-icon">🏫</span><h3>School Management</h3><p>Register, search, update and publish verified school records.</p><span class="open">Open module →</span></a>
-        <a class="tile" href="staff.html"><span class="tile-icon">👥</span><h3>Teachers &amp; Staff</h3><p>Register staff, update personnel records and manage school or office postings.</p><span class="open">Open module →</span></a>
-        <a class="tile" href="staff-documents.html"><span class="tile-icon">📁</span><h3>Personnel Documents</h3><p>Staff upload certificates and official letters; authorised officers review private personnel files.</p><span class="open">Open module →</span></a>
-        <a class="tile" href="students.html"><span class="tile-icon">🎓</span><h3>Student Records</h3><p>Register, search and update protected student records.</p><span class="open">Open module →</span></a>
-        <a class="tile" href="enrolment.html"><span class="tile-icon">📋</span><h3>Enrolment Returns</h3><p>Create, submit and review school enrolment returns with automatic class and school totals.</p><span class="open">Open module →</span></a>
-        <a class="tile" href="student-movements.html"><span class="tile-icon">↔</span><h3>Admissions &amp; Transfers</h3><p>Proposed workflow for admissions, transfers and withdrawals.</p><span class="open">Open module →</span></a>
-        <a class="tile" href="attendance.html"><span class="tile-icon">✓</span><h3>Attendance Monitoring</h3><p>Daily teacher and student attendance totals with secure submission and review.</p><span class="open">Open module →</span></a>
-        <a class="tile" href="inspection.html"><span class="tile-icon">🔎</span><h3>School Inspection</h3><p>School visits, inspection findings, corrective actions and follow-up tracking.</p><span class="open">Open module →</span></a>
-        <a class="tile" href="announcements.html"><span class="tile-icon">📢</span><h3>Announcements &amp; Circulars</h3><p>Public notices, circulars and publication archive.</p><span class="open">Open module →</span></a>
-        <a class="tile" href="reports-analytics.html"><span class="tile-icon">📊</span><h3>Reports &amp; Analytics</h3><p>Aggregated education statistics and reporting framework.</p><span class="open">Open module →</span></a>
-        <a class="tile" id="userAdminTile" href="user-administration.html" hidden><span class="tile-icon">🔐</span><h3>User Administration</h3><p>Invite staff, assign roles, control account status and review administration activity.</p><span class="open">Open module →</span></a>
-        <a class="tile" href="reporting-history.html"><span class="tile-icon">🕘</span><h3>Reporting History</h3><p>Submission, review and correction history framework.</p><span class="open">Open module →</span></a>
-        <a class="tile" href="population.html"><span class="tile-icon">📈</span><h3>Population Reports</h3><p>Aggregated population breakdown by school, level and gender.</p><span class="open">Open module →</span></a>
+      <div class="section-head"><div><h2>Management workspace</h2><p>Tools are grouped by responsibility to make everyday tasks easier to find.</p></div><span class="status">Identity verified</span></div>
+
+      <section class="module-section" aria-labelledby="recordsHeading">
+        <div class="module-heading"><span class="module-mark">▦</span><div><h2 id="recordsHeading">Core records</h2><p>Maintain the main education, school and personnel registers.</p></div></div>
+        <div class="grid">
+          <a class="tile" href="schools.html"><span class="tile-icon">🏫</span><h3>School Management</h3><p>Register, search, update and publish verified school records.</p><span class="open">Open module →</span></a>
+          <a class="tile" href="staff.html"><span class="tile-icon">👥</span><h3>Teachers &amp; Staff</h3><p>Maintain personnel records, designations and current postings.</p><span class="open">Open module →</span></a>
+          <a class="tile" href="students.html"><span class="tile-icon">🎓</span><h3>Student Records</h3><p>Register, search and update protected student records.</p><span class="open">Open module →</span></a>
+        </div>
+      </section>
+
+      <section class="module-section" aria-labelledby="monitoringHeading">
+        <div class="module-heading"><span class="module-mark">✓</span><div><h2 id="monitoringHeading">Monitoring &amp; field operations</h2><p>Track school returns, attendance and inspection activities.</p></div></div>
+        <div class="grid">
+          <a class="tile" href="enrolment.html"><span class="tile-icon">📋</span><h3>Enrolment Returns</h3><p>Submit and review school enrolment returns and totals.</p><span class="open">Open module →</span></a>
+          <a class="tile" href="attendance.html"><span class="tile-icon">✓</span><h3>Attendance Monitoring</h3><p>Manage daily teacher and student attendance returns.</p><span class="open">Open module →</span></a>
+          <a class="tile" href="inspection.html"><span class="tile-icon">🔎</span><h3>School Inspection</h3><p>Record school visits, findings and corrective-action follow-up.</p><span class="open">Open module →</span></a>
+          <a class="tile" href="student-movements.html"><span class="tile-icon">↔</span><h3>Admissions &amp; Transfers</h3><p>Access the admissions and student movement workflow.</p><span class="open">Open module →</span></a>
+        </div>
+      </section>
+
+      <section class="module-section" aria-labelledby="insightHeading">
+        <div class="module-heading"><span class="module-mark">▤</span><div><h2 id="insightHeading">Reports &amp; communication</h2><p>Review education information and share official updates.</p></div></div>
+        <div class="grid">
+          <a class="tile" href="reports-analytics.html"><span class="tile-icon">📊</span><h3>Reports &amp; Analytics</h3><p>Review aggregated education statistics and reporting insights.</p><span class="open">Open module →</span></a>
+          <a class="tile" href="population.html"><span class="tile-icon">📈</span><h3>Population Reports</h3><p>View population breakdowns by school, level and gender.</p><span class="open">Open module →</span></a>
+          <a class="tile" href="announcements.html"><span class="tile-icon">📢</span><h3>Announcements &amp; Circulars</h3><p>Manage official notices, circulars and publication records.</p><span class="open">Open module →</span></a>
+          <a class="tile" href="reporting-history.html"><span class="tile-icon">🕘</span><h3>Reporting History</h3><p>Review reporting submissions, corrections and activity history.</p><span class="open">Open module →</span></a>
+        </div>
+      </section>
+
+      <section class="module-section" aria-labelledby="adminHeading">
+        <div class="module-heading"><span class="module-mark">⚙</span><div><h2 id="adminHeading">Security &amp; administration</h2><p>Manage personnel files and authorised platform access.</p></div></div>
+        <div class="grid">
+          <a class="tile" href="staff-documents.html"><span class="tile-icon">📁</span><h3>Personnel Documents</h3><p>Upload, review and manage private staff certificates and employment documents.</p><span class="open">Open module →</span></a>
+          <a class="tile" id="userAdminTile" href="user-administration.html" hidden><span class="tile-icon">🔐</span><h3>User Administration</h3><p>Invite staff, assign roles, control account status and review administration activity.</p><span class="open">Open module →</span></a>
+        </div>
       </section>
 
       <section class="locked">
