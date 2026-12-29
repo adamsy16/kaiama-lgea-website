@@ -63,7 +63,19 @@
               <label>Current school<input id="currentSchool" type="text" maxlength="180" placeholder="Type the school name"></label>
               <label class="staff-wide">LGEA office / unit (if not assigned to a school)<input id="officeUnit" maxlength="160" placeholder="e.g. Education Secretary's Office"></label>
             </div>
-            <p class="staff-privacy-note">Enter the email address the staff member uses to sign in. This links their account to their private personnel document folder.</p>
+            <div class="staff-biodata-heading"><h4>Staff biodata</h4><p>Personal information is stored separately from the public-facing school directory and is restricted by staff-record permissions.</p></div>
+            <div class="staff-form-grid">
+              <label>Date of birth<input id="dateOfBirth" type="date"></label>
+              <label>Gender<select id="gender"><option value="">Select gender</option><option value="female">Female</option><option value="male">Male</option><option value="prefer_not_to_say">Prefer not to say</option></select></label>
+              <label>Phone number<input id="phoneNumber" type="tel" maxlength="30" placeholder="Staff contact number"></label>
+              <label>NIN (11 digits)<input id="ninNumber" inputmode="numeric" maxlength="11" pattern="[0-9]{11}" placeholder="Enter 11-digit NIN"></label>
+              <label>State of origin<input id="stateOfOrigin" maxlength="80" placeholder="e.g. Kwara"></label>
+              <label>Local Government of origin<input id="lgaOfOrigin" maxlength="100" placeholder="Local Government Area"></label>
+              <label class="staff-wide">Residential address<input id="residentialAddress" maxlength="500" placeholder="House number, street, town"></label>
+              <label>Next of kin name<input id="nextOfKinName" maxlength="160" placeholder="Full name"></label>
+              <label>Next of kin phone<input id="nextOfKinPhone" type="tel" maxlength="30" placeholder="Contact number"></label>
+            </div>
+            <p class="staff-privacy-note">Enter the email address the staff member uses to sign in. This links their account to their private personnel document folder. NIN is optional and must be entered accurately.</p>
             <div class="staff-form-actions"><button class="staff-save" id="saveStaff" type="submit">Save staff record</button><button class="staff-cancel" id="cancelStaffEdit" type="button" hidden>Cancel edit</button></div>
           </form>
           <aside class="staff-side-panel"><span class="section-label">RECORD SUMMARY</span><strong id="staffTotal">—</strong><small>Staff records visible to your role</small><div class="staff-stat-row"><span>Active staff</span><b id="staffActive">—</b></div><div class="staff-stat-row"><span>Teaching staff</span><b id="staffTeaching">—</b></div><div class="staff-stat-row"><span>Non-teaching</span><b id="staffNonTeaching">—</b></div><div class="staff-stat-row"><span>Education officers</span><b id="staffOfficers">—</b></div><p class="staff-privacy-note">Personnel information and uploaded identity documents are restricted to the staff member and authorised officers.</p></aside>
@@ -114,9 +126,12 @@
     function resetStaffForm(){
       $("staffForm").reset();$("staffId").value="";$("staffFormTitle").textContent="Register staff member";$("saveStaff").textContent="Save staff record";$("cancelStaffEdit").hidden=true;
     }
-    function editStaff(id){
+    async function editStaff(id){
       const r=records.find(x=>x.id===id);if(!r)return;
       $("staffId").value=r.id;$("loginEmail").value=r.login_email||"";$("staffNumber").value=r.staff_number;$("fullName").value=r.full_name;$("staffCategory").value=r.staff_category;$("designation").value=r.designation;$("employmentStatus").value=r.employment_status;$("qualification").value=r.qualification||"";$("appointmentDate").value=r.appointment_date||"";$("currentSchool").value=r.current_school_name||"";$("officeUnit").value=r.office_unit||"";
+      const {data:b,error}=await client.from("staff_biodata").select("date_of_birth,gender,phone_number,nin_number,state_of_origin,local_government_of_origin,residential_address,next_of_kin_name,next_of_kin_phone").eq("staff_id",id).maybeSingle();
+      if(error){showMessage("Staff record opened, but biodata could not be loaded: "+error.message,true);}
+      $("dateOfBirth").value=b?.date_of_birth||"";$("gender").value=b?.gender||"";$("phoneNumber").value=b?.phone_number||"";$("ninNumber").value=b?.nin_number||"";$("stateOfOrigin").value=b?.state_of_origin||"";$("lgaOfOrigin").value=b?.local_government_of_origin||"";$("residentialAddress").value=b?.residential_address||"";$("nextOfKinName").value=b?.next_of_kin_name||"";$("nextOfKinPhone").value=b?.next_of_kin_phone||"";
       $("staffFormTitle").textContent="Edit staff record";$("saveStaff").textContent="Update staff record";$("cancelStaffEdit").hidden=false;$("staffForm").scrollIntoView({behavior:"smooth",block:"start"});
     }
     $("staffForm").addEventListener("submit",async e=>{
@@ -125,9 +140,12 @@
       const payload={login_email:$("loginEmail").value.trim().toLowerCase()||null,staff_number:$("staffNumber").value.trim(),full_name:$("fullName").value.trim(),staff_category:$("staffCategory").value,designation:$("designation").value.trim(),employment_status:$("employmentStatus").value,qualification:$("qualification").value.trim()||null,appointment_date:$("appointmentDate").value||null,current_school_id:null,current_school_name:schoolName||null,office_unit:schoolName?null:($("officeUnit").value.trim()||null)};
       $("saveStaff").disabled=true;$("saveStaff").textContent="Saving…";
       const result=id?await client.from("staff_records").update(payload).eq("id",id).select("id").single():await client.from("staff_records").insert(payload).select("id").single();
+      if(result.error){$("saveStaff").disabled=false;$("saveStaff").textContent=id?"Update staff record":"Save staff record";showMessage("Could not save staff record: "+result.error.message,true);return;}
+      const biodata={staff_id:result.data.id,date_of_birth:$("dateOfBirth").value||null,gender:$("gender").value||null,phone_number:$("phoneNumber").value.trim()||null,nin_number:$("ninNumber").value.trim()||null,state_of_origin:$("stateOfOrigin").value.trim()||null,local_government_of_origin:$("lgaOfOrigin").value.trim()||null,residential_address:$("residentialAddress").value.trim()||null,next_of_kin_name:$("nextOfKinName").value.trim()||null,next_of_kin_phone:$("nextOfKinPhone").value.trim()||null,updated_at:new Date().toISOString()};
+      const bioResult=await client.from("staff_biodata").upsert(biodata,{onConflict:"staff_id"});
       $("saveStaff").disabled=false;$("saveStaff").textContent=id?"Update staff record":"Save staff record";
-      if(result.error){showMessage("Could not save staff record: "+result.error.message,true);return;}
-      showMessage(id?"Staff record updated successfully.":"Staff member registered successfully.",false);resetStaffForm();await loadStaff();
+      if(bioResult.error){showMessage("The staff record was saved, but biodata could not be saved: "+bioResult.error.message+". Please edit the staff record and try again.",true);await loadStaff();return;}
+      showMessage(id?"Staff record and biodata updated successfully.":"Staff member and biodata registered successfully.",false);resetStaffForm();await loadStaff();
     });
     $("cancelStaffEdit").addEventListener("click",resetStaffForm);
     $("staffRows").addEventListener("click",e=>{const b=e.target.closest("[data-edit]");if(b)editStaff(b.dataset.edit);});
