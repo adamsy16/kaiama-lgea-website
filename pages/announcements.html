@@ -1,83 +1,144 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Official announcements and circulars framework for Kaiama Local Government Education Authority.">
-    <title>Announcements &amp; Circulars | Kaiama LGEA</title>
-    <link rel="stylesheet" href="../css/style.css">
-    <link rel="stylesheet" href="../css/announcements.css">
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Official announcements and circulars from Kaiama Local Government Education Authority.">
+<meta name="theme-color" content="#102b50">
+<title>Announcements &amp; Circulars | KAI-LEMS</title>
+<link rel="stylesheet" href="../css/style.css">
+<style>
+:root{--navy:#102b50;--blue:#174b83;--green:#18864b;--ink:#243449;--muted:#64748b;--line:#e2e8f0;--bg:#f3f6fa}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:Arial,Helvetica,sans-serif}
+.site-head{background:#fff;border-bottom:1px solid var(--line)}.head-inner{max-width:1120px;margin:auto;padding:13px 18px;display:flex;justify-content:space-between;align-items:center;gap:14px}.brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--navy)}.brand img{width:43px;height:43px;object-fit:contain}.brand strong,.brand small{display:block}.brand small{color:var(--muted);font-size:11px;margin-top:3px}.head-link{color:var(--blue);font-weight:700;text-decoration:none;font-size:13px}
+main{max-width:1120px;margin:24px auto;padding:0 18px 50px}.hero{padding:27px;border-radius:14px;background:linear-gradient(115deg,#102b50,#1b568b);color:white}.eyebrow{font-size:11px;letter-spacing:1.1px;font-weight:700;color:#b9d9c7}.hero h1{margin:9px 0;font-size:clamp(25px,4vw,34px)}.hero p{margin:0;max-width:760px;color:#e1eaf3;line-height:1.65}
+.notice{padding:12px 14px;border-radius:8px;margin:16px 0;background:#eff6ff;color:#1e40af;font-size:13px;line-height:1.5}.notice.error{background:#fff1f2;color:#9f1239}.notice.success{background:#ecfdf3;color:#166534}
+.panel{background:white;border:1px solid var(--line);border-radius:12px;padding:20px;margin-top:18px}.panel h2{margin:0 0 7px;color:var(--navy);font-size:19px}.hint{color:var(--muted);font-size:13px;line-height:1.55;margin:0 0 16px}
+form{display:grid;grid-template-columns:1fr 1fr;gap:13px}label{display:block;font-size:13px;font-weight:700;color:#334155}label.wide{grid-column:1/-1}input,select,textarea{display:block;width:100%;margin-top:7px;padding:11px;border:1px solid #cbd5e1;border-radius:7px;background:white;color:var(--ink);font:inherit;font-size:14px}textarea{min-height:110px;resize:vertical}
+button,.btn{border:0;border-radius:7px;padding:11px 14px;background:var(--blue);color:white;font-weight:700;cursor:pointer;text-decoration:none;font-size:13px;display:inline-block}button:disabled{opacity:.6;cursor:wait}.green{background:var(--green)}.muted-btn{background:#64748b}.red-btn{background:#9f1239}.form-actions{grid-column:1/-1;display:flex;gap:9px;flex-wrap:wrap}
+.section-head{display:flex;justify-content:space-between;align-items:end;gap:12px;margin-bottom:13px}.section-head h2{margin:0;color:var(--navy)}.section-head p{margin:5px 0 0;color:var(--muted);font-size:13px}
+.filters{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:14px}.filters input,.filters select{max-width:260px;margin:0}
+.notice-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}.notice-card{border:1px solid var(--line);border-radius:10px;padding:16px;background:#fff;min-width:0}.notice-card.pinned{border-color:#d6b45b;background:#fffdf6}.card-top{display:flex;justify-content:space-between;gap:8px;align-items:center}.tag{display:inline-block;padding:5px 8px;border-radius:20px;background:#edf3f8;color:#31516f;font-size:10px;font-weight:700}.tag.pinned{background:#fff0c2;color:#815b05}.tag.draft{background:#f1f5f9;color:#475569}.tag.published{background:#dcfce7;color:#166534}.tag.withdrawn,.tag.archived{background:#fee2e2;color:#991b1b}.notice-card h3{margin:12px 0 7px;color:var(--navy);font-size:17px}.notice-card p{font-size:13px;line-height:1.6;color:#526174;white-space:pre-wrap;overflow-wrap:anywhere}.meta{font-size:11px;color:var(--muted)}.card-actions{display:flex;gap:7px;flex-wrap:wrap;margin-top:12px}.card-actions button,.card-actions a{padding:8px 10px;font-size:11px}.empty{padding:28px;text-align:center;color:var(--muted);border:1px dashed #cbd5e1;border-radius:9px;grid-column:1/-1;font-size:13px}.admin-only[hidden]{display:none!important}
+footer{padding:20px 18px;background:var(--navy);color:#dbe5ef;font-size:12px}footer .inner{max-width:1120px;margin:auto;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+@media(max-width:700px){main{margin:16px auto;padding:0 12px 35px}.hero{padding:22px 18px}.panel{padding:15px}form{grid-template-columns:1fr}label.wide,.form-actions{grid-column:auto}.notice-list{grid-template-columns:1fr}.section-head{align-items:flex-start;flex-direction:column}.filters input,.filters select{max-width:none;flex:1 1 100%}}
+</style>
 </head>
 <body>
-    <header class="header">
-        <div class="container navbar">
-            <a href="../index.html" class="brand"><img class="brand-emblem" src="https://kwarastate.gov.ng/wp-content/uploads/2020/04/cropped-Kwara-Vector-logo-1.png" alt="Kwara State Government emblem"><span><strong>KAIAMA LGEA</strong><small>Education Authority</small></span></a>
-        </div>
-    </header>
-
-    <main>
-        <section class="announcements-hero">
-            <div class="container">
-                <span class="announcements-eyebrow">OFFICIAL INFORMATION &amp; UPDATES</span>
-                <h1>Announcements and Circulars</h1>
-                <p>Access public notices, official circulars and education updates issued through the Kaiama Local Government Education Authority.</p>
-                <span class="preview-label">PUBLIC INFORMATION FRAMEWORK — NO NOTICES PUBLISHED YET</span>
-            </div>
-        </section>
-
-        <section class="section announcements-content">
-            <div class="container">
-                <div class="notice-intro">
-                    <div><span class="section-label">NOTICE BOARD</span><h2>Latest official information</h2><p>Only verified and approved information should be published here. Check this page for future updates.</p></div>
-                    <span class="publication-status">Publication status: Not connected</span>
-                </div>
-
-                <section class="pinned-section">
-                    <div class="pinned-heading"><span class="pin-icon">★</span><div><span class="section-label">IMPORTANT NOTICES</span><h2>Pinned announcements</h2></div></div>
-                    <div class="empty-notices"><span class="empty-symbol">—</span><strong>No pinned announcements</strong><p>Important approved notices will appear in this area when the publishing system is available.</p></div>
-                </section>
-
-                <div class="notice-columns">
-                    <section class="notice-panel">
-                        <div class="panel-title"><div><span class="section-label">AUTHORITY UPDATES</span><h2>Announcements</h2></div><span class="category-count">Public notices</span></div>
-                        <div class="empty-category"><span class="document-icon">▤</span><strong>No announcements available</strong><p>There are currently no published announcements to display.</p></div>
-                    </section>
-                    <section class="notice-panel">
-                        <div class="panel-title"><div><span class="section-label">OFFICIAL DOCUMENTS</span><h2>Circulars</h2></div><span class="category-count">Official circulars</span></div>
-                        <div class="empty-category"><span class="document-icon">▧</span><strong>No circulars available</strong><p>Approved circulars and downloadable documents will be listed here after publication.</p></div>
-                    </section>
-                </div>
-
-                <section class="archive-panel">
-                    <div class="panel-title"><div><span class="section-label">PREVIOUS PUBLICATIONS</span><h2>Notice archive</h2><p>Older notices will remain available for reference, with their original publication dates and status.</p></div><span class="archive-label">Archive</span></div>
-                    <div class="archive-empty">No archived announcements or circulars are available yet.</div>
-                </section>
-
-                <section class="publishing-guidelines">
-                    <span class="section-label">PUBLICATION STANDARDS</span>
-                    <h2>How official notices should be managed</h2>
-                    <div class="guideline-grid">
-                        <article><strong>Verify before publishing</strong><p>Confirm the issuing office, document source and approval before making a notice public.</p></article>
-                        <article><strong>Show clear dates</strong><p>Display publication date, effective date where relevant and any response deadline.</p></article>
-                        <article><strong>Organise by category</strong><p>Separate general announcements, school notices, staff updates and official circulars.</p></article>
-                        <article><strong>Keep an archive</strong><p>Preserve previous publications and record corrections or withdrawal of notices.</p></article>
-                    </div>
-                </section>
-
-                <div class="access-notice">
-                    <span class="access-icon">✓</span>
-                    <div><h2>Controlled publishing access</h2><p>Members of the public may view published notices. Creating, editing, pinning, withdrawing or archiving notices must be restricted to authorised officers through secure sign-in and server-side permissions. Uploaded circulars must be checked before publication and stored securely.</p></div>
-                </div>
-
-                <div class="implementation-note">
-                    <div><span class="section-label">IMPLEMENTATION STATUS</span><h2>Publishing framework prepared</h2><p>This page is a public-facing design preview. It does not yet accept uploads or publish notices. The live publishing workflow, approval controls, document storage and audit history will be implemented after secure authentication and database access controls are ready.</p></div>
-                    <a class="btn btn-primary" href="officer-dashboard.html">Return to Officers Dashboard</a>
-                </div>
-            </div>
-        </section>
-    </main>
-
-    <footer id="contact"><div class="container footer-content"><div><h3>KAIAMA LGEA</h3><p>Kaiama Local Government Area, Kwara State, Nigeria.</p></div><p>&copy; <span id="year"></span> Kaiama Local Government Education Authority.</p><p>All rights reserved.</p></div></footer>
-    <script src="../js/main.js"></script>
+<header class="site-head"><div class="head-inner">
+<a class="brand" href="../index.html"><img src="https://kwarastate.gov.ng/wp-content/uploads/2020/04/cropped-Kwara-Vector-logo-1.png" alt="Kwara State Government emblem"><span><strong>KAIAMA LGEA</strong><small>Education Management System</small></span></a>
+<a class="head-link" href="super-admin-dashboard.html">Staff Dashboard</a>
+</div></header>
+<main>
+<section class="hero"><span class="eyebrow">OFFICIAL INFORMATION &amp; UPDATES</span><h1>Announcements and Circulars</h1><p>Public notices, education updates and approved circulars issued through Kaiama Local Government Education Authority. Only notices published by authorised officers appear here.</p></section>
+<div id="status" class="notice" role="status" hidden></div>
+<section class="panel admin-only" id="managePanel" hidden>
+<h2>Publish an official notice</h2><p class="hint">Only active Super Admins and LGEA Administrators can create, publish, withdraw or archive notices. PDF circulars are stored in a private bucket and become readable to the public only after publication.</p>
+<form id="noticeForm">
+<label>Notice title<input id="title" maxlength="180" minlength="5" required placeholder="Enter the official notice title"></label>
+<label>Category<select id="category" required><option value="general">General announcement</option><option value="school_notice">School notice</option><option value="staff_notice">Staff notice</option><option value="circular">Official circular</option><option value="admission_notice">Admission notice</option><option value="event">Education event</option></select></label>
+<label class="wide">Short summary<textarea id="summary" maxlength="500" rows="2" placeholder="Brief description (optional)"></textarea></label>
+<label class="wide">Notice details<textarea id="body" minlength="10" maxlength="12000" required placeholder="Write the full official notice. Include important dates and instructions."></textarea></label>
+<label class="wide">Attach circular (PDF only, maximum 10 MB)<input id="pdfFile" type="file" accept=".pdf,application/pdf"></label>
+<div class="form-actions"><button id="saveDraft" type="button" class="muted-btn">Save as draft</button><button id="publishNow" type="submit" class="green">Publish notice</button></div>
+</form>
+</section>
+<section class="panel">
+<div class="section-head"><div><h2 id="listTitle">Published notices</h2><p id="listHint">Official information available to the public.</p></div><button id="refreshButton" class="muted-btn" type="button">Refresh</button></div>
+<div class="filters"><input id="search" type="search" placeholder="Search notices…" aria-label="Search notices"><select id="categoryFilter" aria-label="Filter by category"><option value="">All categories</option><option value="general">General announcement</option><option value="school_notice">School notice</option><option value="staff_notice">Staff notice</option><option value="circular">Official circular</option><option value="admission_notice">Admission notice</option><option value="event">Education event</option></select></div>
+<div id="noticeList" class="notice-list"><div class="empty">Loading published notices…</div></div>
+</section>
+</main>
+<footer><div class="inner"><span>© <span id="year"></span> Kaiama Local Government Education Authority</span><span>Kaiama Local Government Area, Kwara State, Nigeria</span></div></footer>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>
+(function(){
+const db=window.supabase.createClient("https://qjimylgggzriddpflrlv.supabase.co","sb_publishable_tmJV1CklTlh3eTAlZxta8w_8QhJyGAr",{auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:true}});
+const $=id=>document.getElementById(id);
+const categoryNames={general:"General announcement",school_notice:"School notice",staff_notice:"Staff notice",circular:"Official circular",admission_notice:"Admission notice",event:"Education event"};
+let isAdmin=false,items=[];
+function esc(s){return String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
+function say(t,kind){$("status").textContent=t;$("status").className="notice"+(kind?" "+kind:"");$("status").hidden=false;}
+function hideMessage(){$("status").hidden=true;}
+async function initialise(){
+ const {data:{session}}=await db.auth.getSession();
+ if(session){
+  const {data:p}=await db.from("user_profiles").select("role,is_active").eq("user_id",session.user.id).maybeSingle();
+  isAdmin=!!p&&p.is_active===true&&["super_admin","lgea_administrator"].includes(p.role);
+ }
+ if(isAdmin){$("managePanel").hidden=false;$("listTitle").textContent="Notice management";$("listHint").textContent="Drafts, published notices and archived records are visible to authorised administrators."}
+ await loadNotices();
+}
+async function loadNotices(){
+ $("noticeList").innerHTML='<div class="empty">Loading notices…</div>';
+ let q=db.from("announcements").select("id,title,summary,body,category,document_path,document_name,is_pinned,publication_status,published_at,created_at").order("is_pinned",{ascending:false}).order("created_at",{ascending:false});
+ if(!isAdmin)q=q.eq("publication_status","published");
+ const {data,error}=await q;
+ if(error){$("noticeList").innerHTML='<div class="empty">Notices could not be loaded. Please refresh the page.</div>';say("Could not load announcements: "+error.message,"error");return}
+ items=data||[];renderNotices();
+}
+async function renderNotices(){
+ const term=$("search").value.trim().toLowerCase(),cat=$("categoryFilter").value;
+ const list=items.filter(x=>(!cat||x.category===cat)&&(!term||(x.title+" "+(x.summary||"")+" "+x.body).toLowerCase().includes(term)));
+ if(!list.length){$("noticeList").innerHTML='<div class="empty">'+(isAdmin?"No notices match your search. Create a new notice above.":"There are currently no published notices.")+'</div>';return}
+ const cards=await Promise.all(list.map(async x=>{
+  let fileLink="";
+  if(x.document_path){
+   const {data}=await db.storage.from("lgea-circulars").createSignedUrl(x.document_path,3600);
+   if(data?.signedUrl)fileLink='<a class="btn muted-btn" href="'+esc(data.signedUrl)+'" target="_blank" rel="noopener">View circular PDF</a>';
+  }
+  const state=isAdmin?'<span class="tag '+esc(x.publication_status)+'">'+esc(x.publication_status)+'</span>':'';
+  const pin=x.is_pinned?'<span class="tag pinned">Pinned</span>':'';
+  let actions=fileLink;
+  if(isAdmin){
+   const next=x.publication_status==="published"?"withdraw":x.publication_status==="archived"?"republish":"publish";
+   const nextLabel=next==="withdraw"?"Withdraw":next==="republish"?"Republish":"Publish";
+   actions+='<button type="button" class="green" data-action="'+next+'" data-id="'+esc(x.id)+'">'+nextLabel+'</button>';
+   actions+='<button type="button" class="muted-btn" data-action="pin" data-id="'+esc(x.id)+'">'+(x.is_pinned?"Unpin":"Pin")+'</button>';
+   if(x.publication_status!=="archived")actions+='<button type="button" class="red-btn" data-action="archive" data-id="'+esc(x.id)+'">Archive</button>';
+  }
+  return '<article class="notice-card '+(x.is_pinned?"pinned":"")+'"><div class="card-top"><span class="tag">'+esc(categoryNames[x.category]||x.category)+'</span><span>'+state+' '+pin+'</span></div><h3>'+esc(x.title)+'</h3>'+(x.summary?'<p><strong>'+esc(x.summary)+'</strong></p>':'')+'<p>'+esc(x.body)+'</p><div class="meta">'+(x.publication_status==="published"&&x.published_at?"Published ":"Created ")+new Date(x.published_at||x.created_at).toLocaleDateString()+(x.document_name?" · "+esc(x.document_name):"")+'</div><div class="card-actions">'+actions+'</div></article>';
+ }));
+ $("noticeList").innerHTML=cards.join("");
+}
+async function createNotice(publish){
+ hideMessage();
+ const title=$("title").value.trim(),body=$("body").value.trim(),file=$("pdfFile").files[0];
+ if(title.length<5||body.length<10){say("Enter a notice title and details before saving.","error");return}
+ if(file&&(file.type!=="application/pdf"||!file.name.toLowerCase().endsWith(".pdf")||file.size===0||file.size>10*1024*1024)){say("Choose a valid PDF file no larger than 10 MB.","error");return}
+ $("saveDraft").disabled=$("publishNow").disabled=true;$("saveDraft").textContent="Saving…";$("publishNow").textContent="Saving…";
+ let path=null;
+ try{
+  if(file){
+   path="announcements/"+crypto.randomUUID()+".pdf";
+   const up=await db.storage.from("lgea-circulars").upload(path,file,{contentType:"application/pdf",upsert:false});
+   if(up.error)throw new Error("Circular upload failed: "+up.error.message);
+  }
+  const payload={title,summary:$("summary").value.trim()||null,body,category:$("category").value,document_path:path,document_name:file?.name||null,publication_status:publish?"published":"draft",published_at:publish?new Date().toISOString():null};
+  const {error}=await db.from("announcements").insert(payload);
+  if(error){if(path)await db.storage.from("lgea-circulars").remove([path]);throw new Error("Could not save notice: "+error.message)}
+  $("noticeForm").reset();say(publish?"Notice published successfully.":"Notice saved as a draft.","success");await loadNotices();
+ }catch(e){say(e.message||"Could not save this notice. Please try again.","error")}
+ finally{$("saveDraft").disabled=$("publishNow").disabled=false;$("saveDraft").textContent="Save as draft";$("publishNow").textContent="Publish notice"}
+}
+async function changeNotice(id,action){
+ const item=items.find(x=>x.id===id);if(!item)return;
+ let update={};
+ if(action==="publish"||action==="republish")update={publication_status:"published",published_at:new Date().toISOString()};
+ if(action==="withdraw")update={publication_status:"withdrawn"};
+ if(action==="archive")update={publication_status:"archived",is_pinned:false};
+ if(action==="pin")update={is_pinned:!item.is_pinned};
+ const {error}=await db.from("announcements").update({...update,updated_by:(await db.auth.getUser()).data.user?.id||null,updated_at:new Date().toISOString()}).eq("id",id);
+ if(error){say("Could not update notice: "+error.message,"error");return}
+ say("Notice updated successfully.","success");await loadNotices();
+}
+$("noticeForm").addEventListener("submit",e=>{e.preventDefault();createNotice(true)});
+$("saveDraft").addEventListener("click",()=>createNotice(false));
+$("noticeList").addEventListener("click",e=>{const b=e.target.closest("button[data-action]");if(!b)return;changeNotice(b.dataset.id,b.dataset.action)});
+$("refreshButton").addEventListener("click",loadNotices);
+$("search").addEventListener("input",renderNotices);
+$("categoryFilter").addEventListener("change",renderNotices);
+$("year").textContent=new Date().getFullYear();
+initialise();
+})();
+</script>
 </body>
 </html>
