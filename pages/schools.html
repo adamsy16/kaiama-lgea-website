@@ -136,7 +136,9 @@
     $("schoolForm").addEventListener("submit",async e=>{
       e.preventDefault();if(!canWrite)return;
       const id=$("schoolId").value;
-      const payload={school_code:$("schoolCode").value.trim(),school_name:$("schoolName").value.trim(),school_type:$("schoolType").value,ownership:$("ownership").value,ward:$("ward").value.trim()||null,community:$("community").value.trim()||null,address:$("address").value.trim()||null,facilities:$("facilities").value.split(",").map(x=>x.trim()).filter(Boolean),operational_status:$("operationalStatus").value,publication_status:$("publicationStatus").value,notes:$("notes").value.trim()||null};
+      const {data:{user:currentUser}}=await client.auth.getUser();
+      const publishStatus=$("publicationStatus").value;
+      const payload={school_code:$("schoolCode").value.trim(),school_name:$("schoolName").value.trim(),school_type:$("schoolType").value,ownership:$("ownership").value,ward:$("ward").value.trim()||null,community:$("community").value.trim()||null,address:$("address").value.trim()||null,facilities:$("facilities").value.split(",").map(x=>x.trim()).filter(Boolean),operational_status:$("operationalStatus").value,publication_status:publishStatus,verified_at:["verified","published"].includes(publishStatus)?new Date().toISOString():null,verified_by:["verified","published"].includes(publishStatus)?currentUser?.id:null,notes:$("notes").value.trim()||null};
       $("saveSchool").disabled=true;$("saveSchool").textContent="Saving…";
       const result=id?await client.from("schools").update(payload).eq("id",id).select("id").single():await client.from("schools").insert(payload).select("id").single();
       $("saveSchool").disabled=false;$("saveSchool").textContent=id?"Update school record":"Save school record";
