@@ -1,132 +1,191 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Teacher and student attendance reporting framework for Kaiama Local Government Education Authority.">
-    <title>Attendance &amp; Reporting | Kaiama LGEA</title>
-    <link rel="stylesheet" href="../css/style.css">
-    <link rel="stylesheet" href="../css/attendance.css">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#102b50">
+  <meta name="description" content="Secure daily school attendance summaries for Kaiama LGEA.">
+  <title>Attendance Management | KAI-LEMS</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/attendance.css">
 </head>
 <body>
-    <header class="header">
-        <div class="container navbar">
-            <a href="../index.html" class="brand"><span class="brand-logo">K</span><span><strong>KAIAMA LGEA</strong><small>Education Authority</small></span></a>
-            <button class="menu-toggle" id="menuToggle" aria-label="Toggle navigation" aria-expanded="false">☰</button>
-            <nav class="nav-links" id="navLinks">
-                <a href="../index.html">Home</a>
-                <a href="about.html">About Us</a>
-                <a href="schools.html">Schools Directory</a>
-                <a href="students.html">Student Records</a>
-                <a href="staff.html">Teachers &amp; Staff</a>
-                <a href="officer-dashboard.html">Officers Dashboard</a>
-                <a href="../index.html#contact">Contact</a>
-            </nav>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="utility-bar"><div class="container utility-inner"><span>Kwara State, Nigeria</span><span>Education information and services</span></div></div>
+    <div class="container navbar">
+      <a class="brand" href="../index.html"><span class="brand-mark">K</span><span class="brand-copy"><strong>KAIAMA LGEA</strong><small>Education Management System</small></span></a>
+      <button class="menu-toggle" id="menuToggle" aria-label="Open navigation" aria-controls="navLinks" aria-expanded="false"><span></span><span></span><span></span></button>
+      <nav class="nav-links" id="navLinks" aria-label="Main navigation">
+        <a href="../index.html">Home</a><a href="schools.html">Schools</a><a href="students.html">Students</a><a href="staff.html">Teachers &amp; Staff</a><a class="active" href="attendance.html">Attendance</a><a href="officer-dashboard.html">Officers Dashboard</a><a class="portal-btn" href="../login.html">Staff Portal ↗</a>
+      </nav>
+    </div>
+  </header>
+  <main id="main">
+    <section class="attendance-hero"><div class="container">
+      <span class="section-label">SCHOOL MONITORING &amp; ACCOUNTABILITY</span>
+      <h1>Daily Attendance Management</h1>
+      <p>Record daily attendance totals for learners and teachers across public and private schools in Kaiama Local Government Area.</p>
+      <span class="attendance-secure-label">SECURE OFFICER WORKSPACE</span>
+    </div></section>
+    <section id="attendancePrompt" class="attendance-prompt"><div class="container">
+      <div><span class="section-label">RESTRICTED ATTENDANCE DATA</span><h2>Attendance information is protected</h2><p>Sign in through the KAI-LEMS Staff Portal. Only authorised education officers can record and review attendance returns.</p></div>
+      <a class="attendance-signin" href="../login.html">Staff sign in <span>→</span></a>
+    </div></section>
+    <section id="attendanceWorkspace" class="attendance-workspace" hidden>
+      <div class="container">
+        <div class="workspace-heading"><div><span class="section-label">AUTHORISED WORKSPACE</span><h2>Attendance register</h2><p id="attendanceIdentity">Daily school attendance returns</p></div><span class="workspace-access">Verified access</span></div>
+        <div id="attendanceMessage" class="attendance-message" role="status" aria-live="polite" hidden></div>
+        <div id="attendanceDenied" class="attendance-denied" hidden><strong>Attendance records access is not enabled for this role.</strong><p>Contact the Super Admin if your duties require access.</p></div>
+        <div id="attendanceArea" hidden>
+          <div class="attendance-summary">
+            <article><span>Daily returns</span><strong id="attendanceTotal">0</strong><small>Records available to your role</small></article>
+            <article><span>Submitted for review</span><strong id="attendanceSubmitted">0</strong><small>Awaiting officer review</small></article>
+            <article><span>Approved returns</span><strong id="attendanceApproved">0</strong><small>Reviewed and approved</small></article>
+            <article><span>Learners present</span><strong id="learnersPresent">0</strong><small>Across visible daily returns</small></article>
+          </div>
+          <div class="attendance-work-grid">
+            <form id="attendanceForm" class="attendance-form" hidden>
+              <div class="attendance-form-heading"><div><span class="section-label">DAILY SCHOOL RETURN</span><h2 id="attendanceFormTitle">Record attendance</h2><p>Enter totals only. Do not enter learner or staff names.</p></div><span class="required-note">* Required</span></div>
+              <input type="hidden" id="attendanceId">
+              <div class="attendance-base-fields">
+                <label>School *<select id="attendanceSchool" required><option value="">Select a registered school</option></select></label>
+                <label>Attendance date *<input id="attendanceDate" type="date" required></label>
+              </div>
+              <div class="attendance-count-group">
+                <div class="count-group-title"><div><h3>Student attendance</h3><p>Late students are included in the present total.</p></div><span class="count-total" id="studentRate">0 / 0 present</span></div>
+                <div class="count-fields">
+                  <label>Expected students *<input id="studentExpected" type="number" min="0" step="1" value="0" required></label>
+                  <label>Present *<input id="studentPresent" type="number" min="0" step="1" value="0" required></label>
+                  <label>Absent *<input id="studentAbsent" type="number" min="0" step="1" value="0" required></label>
+                  <label>Late (included in present) *<input id="studentLate" type="number" min="0" step="1" value="0" required></label>
+                </div>
+              </div>
+              <div class="attendance-count-group">
+                <div class="count-group-title"><div><h3>Teacher attendance</h3><p>Late teachers are included in the present total.</p></div><span class="count-total" id="teacherRate">0 / 0 present</span></div>
+                <div class="count-fields">
+                  <label>Expected teachers *<input id="teacherExpected" type="number" min="0" step="1" value="0" required></label>
+                  <label>Present *<input id="teacherPresent" type="number" min="0" step="1" value="0" required></label>
+                  <label>Absent *<input id="teacherAbsent" type="number" min="0" step="1" value="0" required></label>
+                  <label>Late (included in present) *<input id="teacherLate" type="number" min="0" step="1" value="0" required></label>
+                </div>
+              </div>
+              <p class="attendance-validation-hint">Check that Present + Absent equals Expected, and Late does not exceed Present, for both groups.</p>
+              <div class="attendance-form-actions"><button class="attendance-save" id="saveAttendance" type="submit">Save draft</button><button class="attendance-submit" id="submitAttendance" type="button">Submit for review</button><button class="attendance-cancel" id="cancelAttendance" type="button" hidden>Cancel edit</button></div>
+            </form>
+            <aside class="attendance-info-panel"><span class="section-label">HOW TO RECORD</span><h3>Daily totals only</h3><ul><li>Choose the school and the date attendance was taken.</li><li>Enter expected, present, absent and late totals for students.</li><li>Enter the same totals for teachers.</li><li>Save as a draft or submit the completed return for review.</li></ul><p>Individual names and personal details are not collected in this attendance summary.</p></aside>
+          </div>
+          <section class="attendance-records">
+            <div class="attendance-records-heading"><div><span class="section-label">ATTENDANCE HISTORY</span><h2>Daily returns</h2><p>Search school, date or review status.</p></div><label class="attendance-search"><span class="visually-hidden">Search attendance returns</span><input id="attendanceSearch" type="search" placeholder="Search returns…"></label></div>
+            <div class="attendance-table-wrap"><table><thead><tr><th>School / date</th><th>Students present</th><th>Students absent</th><th>Teachers present</th><th>Teachers absent</th><th>Status</th><th>Action</th></tr></thead><tbody id="attendanceRows"><tr><td colspan="7">Loading attendance returns…</td></tr></tbody></table></div>
+            <p class="attendance-table-note">Late figures are included within the present totals. Attendance percentages are calculated from present divided by expected.</p>
+          </section>
         </div>
-    </header>
-
-    <main>
-        <section class="attendance-hero">
-            <div class="container">
-                <span class="attendance-eyebrow">SCHOOL MONITORING &amp; ACCOUNTABILITY</span>
-                <h1>Attendance and Reporting</h1>
-                <p>A planned framework for recording attendance, identifying patterns of absence and reviewing attendance summaries across schools in Kaiama LGEA.</p>
-                <span class="preview-label">DESIGN PREVIEW — NOT A LIVE ATTENDANCE SYSTEM</span>
-            </div>
-        </section>
-
-        <section class="section attendance-content">
-            <div class="container">
-                <div class="section-intro">
-                    <span class="section-label">ATTENDANCE OVERVIEW</span>
-                    <h2>What the system will monitor</h2>
-                    <p>Attendance information should be submitted by schools, checked for completeness and reviewed by authorised officers before it is used for planning or official reporting.</p>
-                </div>
-
-                <div class="attendance-types">
-                    <article class="attendance-card">
-                        <span class="attendance-icon">♙</span>
-                        <h3>Teacher attendance</h3>
-                        <p>Daily staff attendance summaries, lateness, approved absence and school-level reporting.</p>
-                        <span class="planned-tag">Planned module</span>
-                    </article>
-                    <article class="attendance-card">
-                        <span class="attendance-icon">▤</span>
-                        <h3>Student attendance</h3>
-                        <p>Daily learner attendance totals, absence patterns and class-level summaries.</p>
-                        <span class="planned-tag">Planned module</span>
-                    </article>
-                    <article class="attendance-card">
-                        <span class="attendance-icon">▦</span>
-                        <h3>School attendance returns</h3>
-                        <p>School submissions, reporting periods, completeness checks and officer review.</p>
-                        <span class="planned-tag">Planned module</span>
-                    </article>
-                    <article class="attendance-card">
-                        <span class="attendance-icon">▥</span>
-                        <h3>Attendance reports</h3>
-                        <p>Daily, monthly and termly summaries for authorised monitoring and planning.</p>
-                        <span class="planned-tag">Planned module</span>
-                    </article>
-                </div>
-
-                <div class="attendance-layout">
-                    <section class="attendance-panel">
-                        <span class="section-label">PROPOSED REPORT FORMAT</span>
-                        <h2>School attendance summary</h2>
-                        <p class="panel-description">Illustrative structure only. No actual school attendance figures are displayed.</p>
-                        <div class="table-wrap">
-                            <table>
-                                <thead><tr><th>Reporting item</th><th>Teachers</th><th>Students</th></tr></thead>
-                                <tbody>
-                                    <tr><td>Expected attendance</td><td>—</td><td>—</td></tr>
-                                    <tr><td>Present</td><td>—</td><td>—</td></tr>
-                                    <tr><td>Absent</td><td>—</td><td>—</td></tr>
-                                    <tr><td>Late</td><td>—</td><td>—</td></tr>
-                                    <tr><td>Attendance rate</td><td>—</td><td>—</td></tr>
-                                </tbody>
-                            </table>
-                        </div>
-                        <p class="table-note">The live system should calculate rates from validated attendance records and clearly show the reporting dates.</p>
-                    </section>
-
-                    <aside class="attendance-panel review-panel">
-                        <span class="section-label">REPORTING WORKFLOW</span>
-                        <h2>Submission and review</h2>
-                        <ol class="workflow-list">
-                            <li><strong>School records attendance</strong><span>Daily records are maintained by designated school personnel.</span></li>
-                            <li><strong>School submits a return</strong><span>Summaries are submitted for the defined reporting period.</span></li>
-                            <li><strong>Officer reviews the return</strong><span>Completeness and unusual figures are checked.</span></li>
-                            <li><strong>Approved report is archived</strong><span>Approval and any correction are recorded for accountability.</span></li>
-                        </ol>
-                    </aside>
-                </div>
-
-                <section class="reporting-controls">
-                    <span class="section-label">REPORTING AND DATA QUALITY</span>
-                    <h2>Controls required before approval</h2>
-                    <div class="control-grid">
-                        <div><strong>Consistent reporting periods</strong><p>Each return must identify its school, date range and academic term.</p></div>
-                        <div><strong>Completeness checks</strong><p>Expected totals and submitted figures should be checked before approval.</p></div>
-                        <div><strong>Absence monitoring</strong><p>Repeated or unusual absence patterns should be flagged for authorised follow-up.</p></div>
-                        <div><strong>Correction history</strong><p>Changes should record who made them, when and why.</p></div>
-                    </div>
-                </section>
-
-                <div class="attendance-notice">
-                    <span class="notice-icon">✓</span>
-                    <div><h2>Privacy and responsible access</h2><p>Individual attendance records can reveal sensitive information about learners and staff. Access must be restricted by role, protected by server-side permissions and recorded in an audit trail. Public reports should contain only approved aggregate statistics, not names or individual absence details.</p></div>
-                </div>
-
-                <div class="implementation-note">
-                    <div><span class="section-label">IMPLEMENTATION STATUS</span><h2>Framework prepared</h2><p>This page is a design preview. It does not record attendance, accept submissions or store staff or student data. Live attendance capture, reporting, approvals and follow-up will be implemented after secure authentication and database permissions are ready.</p></div>
-                    <a class="btn btn-primary" href="officer-dashboard.html">Return to Officers Dashboard</a>
-                </div>
-            </div>
-        </section>
-    </main>
-
-    <footer id="contact"><div class="container footer-content"><div><h3>KAIAMA LGEA</h3><p>Kaiama Local Government Area, Kwara State, Nigeria.</p></div><p>&copy; <span id="year"></span> Kaiama Local Government Education Authority.</p><p>All rights reserved.</p></div></footer>
-    <script src="../js/main.js"></script>
+      </div>
+    </section>
+  </main>
+  <footer><div class="container footer-main"><div class="footer-brand"><a class="brand brand-footer" href="../index.html"><span class="brand-mark">K</span><span class="brand-copy"><strong>KAIAMA LGEA</strong><small>Education Management System</small></span></a><p>Education information and administration platform for Kaiama Local Government Area, Kwara State.</p></div><div class="footer-column"><h3>Explore</h3><a href="../index.html">Home</a><a href="schools.html">Schools</a></div><div class="footer-column"><h3>Platform</h3><a href="../login.html">Staff Portal</a><a href="super-admin-dashboard.html">Dashboard</a></div><div class="footer-column"><h3>Location</h3><p>Kaiama Local Government Area<br>Kwara State, Nigeria</p></div></div><div class="footer-bottom"><div class="container"><span>© <span id="year"></span> KAI-LEMS · Kaiama LGEA</span><span>Restricted attendance records</span></div></div></footer>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="../js/main.js"></script>
+  <script>
+  (function(){
+    const client=window.supabase.createClient("https://qjimylgggzriddpflrlv.supabase.co","sb_publishable_tmJV1CklTlh3eTAlZxta8w_8QhJyGAr",{auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:true}});
+    const $=id=>document.getElementById(id);
+    const roleNames={super_admin:"Super Admin",lgea_administrator:"LGEA Administrator",education_officer:"Education Officer",data_reporting_officer:"Data/Reporting Officer",auditor:"Auditor"};
+    const readable=Object.keys(roleNames),writers=["super_admin","lgea_administrator","education_officer"],reviewers=["super_admin","lgea_administrator"];
+    const statuses={draft:"Draft",submitted:"Submitted",returned:"Returned for correction",approved:"Approved"};
+    let role="",records=[],schools=[],canWrite=false;
+    const esc=v=>String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+    function notify(message,error){$("attendanceMessage").textContent=message;$("attendanceMessage").className="attendance-message "+(error?"error":"success");$("attendanceMessage").hidden=false;}
+    function schoolName(id){const s=schools.find(x=>x.id===id);return s?s.school_name:"School unavailable";}
+    function val(id){return Number($(id).value);}
+    function updateCounts(){
+      $("studentRate").textContent=val("studentPresent")+" / "+val("studentExpected")+" present";
+      $("teacherRate").textContent=val("teacherPresent")+" / "+val("teacherExpected")+" present";
+    }
+    function validCounts(prefix){
+      const expected=val(prefix+"Expected"),present=val(prefix+"Present"),absent=val(prefix+"Absent"),late=val(prefix+"Late");
+      return [expected,present,absent,late].every(Number.isInteger)&&[expected,present,absent,late].every(n=>n>=0)&&present+absent===expected&&late<=present;
+    }
+    function resetForm(){
+      $("attendanceForm").reset();$("attendanceId").value="";
+      ["studentExpected","studentPresent","studentAbsent","studentLate","teacherExpected","teacherPresent","teacherAbsent","teacherLate"].forEach(id=>$(id).value="0");
+      $("attendanceDate").value=new Date().toLocaleDateString("en-CA");
+      $("attendanceFormTitle").textContent="Record attendance";$("saveAttendance").textContent="Save draft";$("submitAttendance").hidden=false;$("cancelAttendance").hidden=true;updateCounts();
+    }
+    async function loadSchools(){
+      const {data,error}=await client.from("schools").select("id,school_code,school_name,operational_status").eq("operational_status","active").order("school_name");
+      if(error){notify("Could not load registered schools: "+error.message,true);return false;}
+      schools=data||[];$("attendanceSchool").innerHTML='<option value="">Select a registered school</option>'+schools.map(s=>'<option value="'+esc(s.id)+'">'+esc(s.school_name)+' ('+esc(s.school_code)+')</option>').join("");
+      if(!schools.length)notify("No active schools are available. Add and activate schools in School Registry first.",true);
+      return true;
+    }
+    function renderRows(){
+      const q=$("attendanceSearch").value.trim().toLowerCase();
+      const shown=records.filter(r=>(schoolName(r.school_id)+" "+r.attendance_date+" "+statuses[r.status]).toLowerCase().includes(q));
+      $("attendanceTotal").textContent=records.length;
+      $("attendanceSubmitted").textContent=records.filter(r=>r.status==="submitted").length;
+      $("attendanceApproved").textContent=records.filter(r=>r.status==="approved").length;
+      $("learnersPresent").textContent=records.reduce((n,r)=>n+r.student_present,0);
+      $("attendanceRows").innerHTML=shown.length?shown.map(r=>{
+        const edit=canWrite&&["draft","returned"].includes(r.status),review=reviewers.includes(role)&&r.status==="submitted";
+        return '<tr><td><strong>'+esc(schoolName(r.school_id))+'</strong><small>'+esc(r.attendance_date)+'</small></td><td>'+r.student_present+' <small>of '+r.student_expected+'</small></td><td>'+r.student_absent+'</td><td>'+r.teacher_present+' <small>of '+r.teacher_expected+'</small></td><td>'+r.teacher_absent+'</td><td><span class="attendance-status status-'+esc(r.status)+'">'+esc(statuses[r.status])+'</span></td><td>'+(edit?'<button class="attendance-edit" data-edit="'+esc(r.id)+'" type="button">Edit</button>':review?'<button class="attendance-edit" data-review="approved" data-id="'+esc(r.id)+'" type="button">Approve</button> <button class="attendance-return" data-review="returned" data-id="'+esc(r.id)+'" type="button">Return</button>':"View only")+'</td></tr>';
+      }).join(""):'<tr><td colspan="7">No attendance returns found.</td></tr>';
+    }
+    async function loadRecords(){
+      $("attendanceRows").innerHTML='<tr><td colspan="7">Loading attendance returns…</td></tr>';
+      const {data,error}=await client.from("daily_attendance_returns").select("id,school_id,attendance_date,student_expected,student_present,student_absent,student_late,teacher_expected,teacher_present,teacher_absent,teacher_late,status,review_note,created_at").order("attendance_date",{ascending:false});
+      if(error){$("attendanceRows").innerHTML='<tr><td colspan="7">Attendance returns could not be loaded.</td></tr>';notify("Could not load attendance returns: "+error.message,true);return;}
+      records=data||[];renderRows();
+    }
+    function fillForm(r){
+      $("attendanceId").value=r.id;$("attendanceSchool").value=r.school_id;$("attendanceDate").value=r.attendance_date;
+      ["studentExpected","studentPresent","studentAbsent","studentLate","teacherExpected","teacherPresent","teacherAbsent","teacherLate"].forEach(id=>{const key=id.replace(/[A-Z]/g,m=>"_"+m.toLowerCase());$(id).value=r[key]??0;});
+      $("attendanceFormTitle").textContent="Edit attendance return";$("saveAttendance").textContent="Update draft";$("submitAttendance").hidden=false;$("cancelAttendance").hidden=false;updateCounts();$("attendanceForm").scrollIntoView({behavior:"smooth",block:"start"});
+    }
+    async function save(submit){
+      if(!canWrite)return;
+      if(!$("attendanceForm").reportValidity())return;
+      if(!validCounts("student")||!validCounts("teacher")){notify("Check the totals: Present + Absent must equal Expected, and Late cannot exceed Present.",true);return;}
+      const id=$("attendanceId").value;
+      const payload={school_id:$("attendanceSchool").value,attendance_date:$("attendanceDate").value,student_expected:val("studentExpected"),student_present:val("studentPresent"),student_absent:val("studentAbsent"),student_late:val("studentLate"),teacher_expected:val("teacherExpected"),teacher_present:val("teacherPresent"),teacher_absent:val("teacherAbsent"),teacher_late:val("teacherLate")};
+      $("saveAttendance").disabled=true;$("submitAttendance").disabled=true;
+      const result=id?await client.from("daily_attendance_returns").update(payload).eq("id",id).select("id").single():await client.from("daily_attendance_returns").insert(payload).select("id").single();
+      $("saveAttendance").disabled=false;$("submitAttendance").disabled=false;
+      if(result.error){notify("Could not save attendance: "+result.error.message,true);return;}
+      const recordId=result.data.id;
+      if(submit){const sent=await client.from("daily_attendance_returns").update({status:"submitted"}).eq("id",recordId).select("id").single();if(sent.error){notify("Attendance was saved as a draft, but submission failed: "+sent.error.message,true);await loadRecords();return;}}
+      notify(submit?"Attendance saved and submitted for review.":"Attendance draft saved successfully.",false);resetForm();await loadRecords();
+    }
+    async function review(id,status){
+      let note=window.prompt(status==="approved"?"Optional approval note:":"State the correction required before returning this attendance report:");
+      if(note===null)return;if(status==="returned"&&!note.trim()){notify("Enter the correction required before returning this report.",true);return;}
+      const {error}=await client.from("daily_attendance_returns").update({status,review_note:note.trim()||null}).eq("id",id);
+      if(error){notify("Review action failed: "+error.message,true);return;}
+      notify(status==="approved"?"Attendance return approved.":"Attendance return returned for correction.",false);await loadRecords();
+    }
+    $("attendanceForm").addEventListener("submit",e=>{e.preventDefault();save(false);});
+    $("submitAttendance").addEventListener("click",()=>save(true));
+    $("cancelAttendance").addEventListener("click",resetForm);
+    $("attendanceSearch").addEventListener("input",renderRows);
+    ["studentExpected","studentPresent","teacherExpected","teacherPresent"].forEach(id=>$(id).addEventListener("input",updateCounts));
+    $("attendanceRows").addEventListener("click",e=>{const edit=e.target.closest("[data-edit]"),review=e.target.closest("[data-review]");if(edit){const r=records.find(x=>x.id===edit.dataset.edit);if(r)fillForm(r);}if(review)reviewAction(review.dataset.id,review.dataset.review);});
+    async function reviewAction(id,status){await review(id,status);}
+    async function init(){
+      const {data:{session},error:sessionError}=await client.auth.getSession();if(sessionError||!session)return;
+      const {data:profile,error:profileError}=await client.from("user_profiles").select("role,is_active").eq("user_id",session.user.id).maybeSingle();
+      if(profileError||!profile||!profile.is_active||!roleNames[profile.role])return;
+      role=profile.role;$("attendancePrompt").hidden=true;$("attendanceWorkspace").hidden=false;$("attendanceIdentity").textContent=(session.user.email||"Signed-in user")+" · "+roleNames[role];
+      if(!readable.includes(role)){$("attendanceDenied").hidden=false;return;}
+      $("attendanceArea").hidden=false;canWrite=writers.includes(role);
+      if(canWrite)$("attendanceForm").hidden=false;else notify("Your role has read-only access to attendance returns.",false);
+      await loadSchools();resetForm();await loadRecords();
+    }
+    init();
+  })();
+  </script>
 </body>
 </html>
