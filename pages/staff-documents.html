@@ -21,21 +21,21 @@ const db=window.supabase.createClient("https://qjimylgggzriddpflrlv.supabase.co"
 const $=id=>document.getElementById(id);
 const names={passport:"Passport photograph",olevel_certificate:"O’Level certificate",nce_certificate:"NCE certificate",degree_certificate:"Degree certificate",nin_document:"NIN document",state_of_origin:"State of Origin certificate",local_government_certificate:"Local Government certificate",appointment_letter:"Appointment letter",posting_letter:"Posting letter",last_promotion_letter:"Last promotion letter"};
 const roles=["super_admin","lgea_administrator","education_officer","data_reporting_officer","auditor"];
-let user=null,admin=false,staff=[],selectedStaffId=null;
+let user=null,admin=false,reviewer=false,staff=[],selectedStaffId=null;
 function message(t,kind){$("status").textContent=t;$("status").className="msg "+(kind||"");$("status").hidden=false}
 function esc(s){return String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
 async function loadDocs(){
  if(!selectedStaffId){$("documentRows").innerHTML='<tr><td colspan="5" class="empty">No linked staff record was found. Ask an LGEA Administrator to add your sign-in email to your staff record.</td></tr>';return}
  const {data,error}=await db.from("staff_documents").select("id,document_type,object_path,original_file_name,review_status,review_note,created_at").eq("staff_id",selectedStaffId).order("created_at",{ascending:false});
  if(error){message("Could not load documents: "+error.message,"error");return}
- $("documentRows").innerHTML=data.length?data.map(d=>'<tr><td><strong>'+esc(names[d.document_type]||d.document_type)+'</strong>'+(d.review_note?'<small>Note: '+esc(d.review_note)+'</small>':'')+'</td><td>'+esc(d.original_file_name)+'</td><td>'+new Date(d.created_at).toLocaleDateString()+'</td><td><span class="pill '+esc(d.review_status)+'">'+esc(d.review_status)+'</span></td><td><div class="actions"><button type="button" data-open="'+esc(d.object_path)+'" class="secondary">View / Download</button>'+(admin?'<button type="button" data-approve="'+esc(d.id)+'">Approve</button><button type="button" class="reject" data-reject="'+esc(d.id)+'">Return</button>':'')+'</div></td></tr>').join(""):'<tr><td colspan="5" class="empty">No documents uploaded yet.</td></tr>';
+ $("documentRows").innerHTML=data.length?data.map(d=>'<tr><td><strong>'+esc(names[d.document_type]||d.document_type)+'</strong>'+(d.review_note?'<small>Note: '+esc(d.review_note)+'</small>':'')+'</td><td>'+esc(d.original_file_name)+'</td><td>'+new Date(d.created_at).toLocaleDateString()+'</td><td><span class="pill '+esc(d.review_status)+'">'+esc(d.review_status)+'</span></td><td><div class="actions"><button type="button" data-open="'+esc(d.object_path)+'" class="secondary">View / Download</button>'+(reviewer?'<button type="button" data-approve="'+esc(d.id)+'">Approve</button><button type="button" class="reject" data-reject="'+esc(d.id)+'">Return</button>':'')+'</div></td></tr>').join(""):'<tr><td colspan="5" class="empty">No documents uploaded yet.</td></tr>';
 }
 async function init(){
  const {data:{session}}=await db.auth.getSession();if(!session){message("Please sign in through the KAI-LEMS Staff Portal to continue.","error");$("documentRows").innerHTML='<tr><td colspan="5"><a href="../login.html">Staff sign in</a></td></tr>';return}
  user=session.user;
  const {data:profile,error}=await db.from("user_profiles").select("role,is_active").eq("user_id",user.id).maybeSingle();
  if(error||!profile||!profile.is_active){message("Your active KAI-LEMS account could not be verified.","error");return}
- admin=roles.includes(profile.role);
+ admin=roles.includes(profile.role);reviewer=["super_admin","lgea_administrator"].includes(profile.role);
  if(admin){
    const {data:all,error:se}=await db.from("staff_records").select("id,full_name,staff_number,login_email").order("full_name");
    if(se){message("Could not load staff register: "+se.message,"error");return}
@@ -68,7 +68,7 @@ $("uploadForm").addEventListener("submit",async e=>{
 $("documentRows").addEventListener("click",async e=>{
  const b=e.target.closest("button");if(!b)return;
  if(b.dataset.open){const {data,error}=await db.storage.from("staff-personnel-documents").createSignedUrl(b.dataset.open,90);if(error){message("Could not open file: "+error.message,"error");return}window.open(data.signedUrl,"_blank","noopener");return}
- const id=b.dataset.approve||b.dataset.reject;if(!id||!admin)return;
+ const id=b.dataset.approve||b.dataset.reject;if(!id||!reviewer)return;
  const approved=!!b.dataset.approve;let note=null;if(!approved){note=prompt("Enter the reason this document is being returned:");if(note===null)return;if(!note.trim()){message("Please enter a reason before returning the document.","error");return}}
  const {error}=await db.from("staff_documents").update({review_status:approved?"approved":"rejected",review_note:note,reviewed_by:user.id,reviewed_at:new Date().toISOString(),updated_at:new Date().toISOString()}).eq("id",id);
  if(error){message("Review action failed: "+error.message,"error");return}
