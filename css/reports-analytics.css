@@ -1,0 +1,49 @@
+.analytics-page{background:#f5f7fa}
+.analytics-hero{padding:72px 0 66px;background:linear-gradient(115deg,#0b2342,#174b83);color:#fff}
+.analytics-eyebrow{color:#a9e6c3;font-size:12px;font-weight:700;letter-spacing:2px}
+.analytics-hero h1{max-width:850px;margin:17px 0 12px;font-size:clamp(34px,5vw,52px);line-height:1.15}
+.analytics-hero p{max-width:760px;color:#e1eaf4;font-size:17px}
+.preview-label{display:inline-block;margin-top:23px;padding:7px 12px;border:1px solid rgba(255,255,255,.45);border-radius:5px;font-size:11px;font-weight:700;letter-spacing:.6px}
+.analytics-content{padding-top:52px}
+.analytics-intro{max-width:790px;margin-bottom:28px}
+.analytics-intro h2,.analytics-panel h2,.data-governance h2{margin:8px 0;color:#102b50;font-size:27px}
+.analytics-intro p,.panel-description{color:#5b6878;font-size:14px}
+.analytics-metrics{display:grid;grid-template-columns:repeat(4,1fr);gap:15px;margin:26px 0}
+.analytics-metric{padding:21px;background:#fff;border:1px solid #e2e8f0;border-radius:10px}
+.analytics-metric span,.analytics-metric small{display:block;color:#64748b;font-size:12px}
+.analytics-metric strong{display:block;margin:7px 0;color:#102b50;font-size:34px}
+.analytics-panel,.data-governance{padding:25px;background:#fff;border:1px solid #e2e8f0;border-radius:10px}
+.panel-heading{display:flex;align-items:center;justify-content:space-between;gap:15px;flex-wrap:wrap}
+.status-label{padding:6px 10px;background:#edf7f1;color:#176c40;border-radius:5px;font-size:11px;font-weight:700}
+.report-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:22px}
+.report-card{padding:19px;border:1px solid #e7edf3;border-radius:9px}
+.report-icon{font-size:23px;color:#18864b}
+.report-card h3{margin:9px 0 6px;color:#102b50;font-size:17px}
+.report-card p{min-height:62px;color:#5b6878;font-size:13px}
+.report-card a{display:inline-block;margin-top:12px;color:#18864b;font-size:13px;font-weight:700;text-decoration:none}
+.report-card a:hover{text-decoration:underline}
+.analytics-lower{display:grid;grid-template-columns:1.35fr 1fr;gap:18px;margin:20px 0}
+.chart-placeholder{display:flex;min-height:205px;flex-direction:column;align-items:center;justify-content:center;margin-top:18px;padding:25px;text-align:center;border:1px dashed #cbd5e1;border-radius:8px;background:#f8fafc}
+.chart-symbol{color:#18864b;font-size:34px}
+.chart-placeholder strong{margin:7px 0;color:#102b50;font-size:15px}
+.chart-placeholder p{color:#64748b;font-size:12px}
+.period-list{list-style:none;margin-top:15px}
+.period-list li{display:flex;flex-direction:column;gap:2px;padding:12px 0;border-bottom:1px solid #edf1f5}
+.period-list li:last-child{border-bottom:0}
+.period-list strong{color:#17395f;font-size:14px}
+.period-list span{color:#64748b;font-size:12px}
+.data-governance{margin-bottom:20px}
+.governance-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;margin-top:19px}
+.governance-grid div{padding-left:13px;border-left:3px solid #18864b}
+.governance-grid strong{color:#17395f;font-size:13px}
+.governance-grid p{margin-top:5px;color:#64748b;font-size:12px}
+.privacy-note{display:flex;gap:15px;margin:20px 0;padding:23px;background:#edf7f1;border:1px solid #d4e9dc;border-radius:10px}
+.notice-icon{display:grid;place-items:center;flex:0 0 34px;width:34px;height:34px;border-radius:50%;background:#18864b;color:#fff}
+.privacy-note h2{margin-bottom:5px;color:#102b50;font-size:19px}
+.privacy-note p{color:#475569;font-size:13px}
+.implementation-note{display:flex;align-items:center;justify-content:space-between;gap:22px;padding:25px;background:#fff;border:1px solid #e2e8f0;border-radius:10px}
+.implementation-note h2{margin:7px 0;color:#102b50;font-size:22px}
+.implementation-note p{max-width:760px;color:#526174;font-size:13px}
+.implementation-note .btn{flex-shrink:0}
+@media(max-width:900px){.analytics-metrics{grid-template-columns:repeat(2,1fr)}.report-grid{grid-template-columns:repeat(2,1fr)}.analytics-lower{grid-template-columns:1fr}.governance-grid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:550px){.analytics-hero{padding:53px 0}.analytics-content{padding-top:38px}.analytics-metrics,.report-grid,.governance-grid{grid-template-columns:1fr}.analytics-panel,.data-governance{padding:19px}.implementation-note{align-items:flex-start;flex-direction:column}.privacy-note{padding:17px}}
