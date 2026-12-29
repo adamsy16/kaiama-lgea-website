@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Student population and school records framework for Kaiama Local Government Education Authority.">
+    <title>Student Population &amp; Records | Kaiama LGEA</title>
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../css/students.css">
+</head>
+<body>
+    <header class="header">
+        <div class="container navbar">
+            <a href="../index.html" class="brand">
+                <span class="brand-logo">K</span>
+                <span><strong>KAIAMA LGEA</strong><small>Education Authority</small></span>
+            </a>
+            <button class="menu-toggle" id="menuToggle" aria-label="Toggle navigation" aria-expanded="false">☰</button>
+            <nav class="nav-links" id="navLinks">
+                <a href="../index.html">Home</a>
+                <a href="about.html">About Us</a>
+                <a href="schools.html">Schools Directory</a>
+                <a href="students.html" aria-current="page">Student Records</a>
+                <a href="staff.html">Teachers &amp; Staff</a>
+                <a href="../index.html#contact">Contact</a>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <section class="students-hero">
+            <div class="container">
+                <span class="students-eyebrow">EDUCATION DATA &amp; PLANNING</span>
+                <h1>Student Population and School Records</h1>
+                <p>A planned framework for maintaining accurate school enrolment information and supporting education planning across Kaiama Local Government Area.</p>
+            </div>
+        </section>
+
+        <section class="section student-section">
+            <div class="container">
+                <span class="section-label">STUDENT DATA OVERVIEW</span>
+                <h2>Reliable Information for Better Planning</h2>
+                <p class="student-intro">The Authority will be able to review verified enrolment information by school, education level, class and academic year. Figures will only be displayed after they have been collected, checked and approved.</p>
+
+                <div class="student-stat-grid">
+                    <article class="student-stat">
+                        <span class="stat-icon" aria-hidden="true">▦</span>
+                        <h3>Total Enrolment</h3>
+                        <p>Verified number of learners registered in the selected academic year.</p>
+                        <span class="stat-status">Data not yet available</span>
+                    </article>
+                    <article class="student-stat">
+                        <span class="stat-icon" aria-hidden="true">＋</span>
+                        <h3>New Admissions</h3>
+                        <p>New learners admitted and recorded by participating schools.</p>
+                        <span class="stat-status">Data not yet available</span>
+                    </article>
+                    <article class="student-stat">
+                        <span class="stat-icon" aria-hidden="true">⇄</span>
+                        <h3>Transfers</h3>
+                        <p>Verified learner movements into and out of schools.</p>
+                        <span class="stat-status">Data not yet available</span>
+                    </article>
+                    <article class="student-stat">
+                        <span class="stat-icon" aria-hidden="true">▤</span>
+                        <h3>School Returns</h3>
+                        <p>Enrolment submissions received and reviewed from schools.</p>
+                        <span class="stat-status">Data not yet available</span>
+                    </article>
+                </div>
+
+                <div class="records-panel">
+                    <div class="records-heading">
+                        <div>
+                            <span class="section-label">RECORDS FRAMEWORK</span>
+                            <h2>What the System Will Track</h2>
+                        </div>
+                        <span class="framework-label">Planned capability</span>
+                    </div>
+                    <div class="records-grid">
+                        <article>
+                            <h3>School enrolment</h3>
+                            <p>School, education level, class, academic year and verified enrolment totals.</p>
+                        </article>
+                        <article>
+                            <h3>Admissions and exits</h3>
+                            <p>New admissions, transfers, withdrawals and other approved changes in enrolment.</p>
+                        </article>
+                        <article>
+                            <h3>Population breakdown</h3>
+                            <p>Aggregated totals by class and other approved reporting categories.</p>
+                        </article>
+                        <article>
+                            <h3>Reporting history</h3>
+                            <p>Submission dates, review status and authorised corrections to school returns.</p>
+                        </article>
+                    </div>
+                </div>
+
+                <div class="data-protection">
+                    <span class="protection-icon" aria-hidden="true">✓</span>
+                    <div>
+                        <h3>Student privacy and data protection</h3>
+                        <p>This public page will show approved summary statistics only. Names, dates of birth, addresses, guardian contacts, photographs and individual learner files must remain restricted to authorised personnel. Individual records will not be collected through this page.</p>
+                    </div>
+                </div>
+
+                <div class="next-step-note">
+                    <h2>Implementation status</h2>
+                    <p>This page presents the planned student-records framework. It is not yet connected to a database and does not contain real student records or official enrolment figures. Secure registration, role-based access, validation and audit history must be implemented before private student data is entered.</p>
+                    <a class="btn btn-primary" href="schools.html">View Schools Directory</a>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer id="contact">
+        <div class="container footer-content">
+            <div><h3>KAIAMA LGEA</h3><p>Kaiama Local Government Area, Kwara State, Nigeria.</p></div>
+            <p>&copy; <span id="year"></span> Kaiama Local Government Education Authority.</p>
+            <p>All rights reserved.</p>
+        </div>
+    </footer>
+    <script src="../js/main.js"></script>
+</body>
+</html>
