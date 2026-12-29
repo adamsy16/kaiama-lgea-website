@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Student admissions, transfers and withdrawals framework for Kaiama Local Government Education Authority.">
+    <title>Admissions &amp; Student Movement | Kaiama LGEA</title>
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../css/student-movements.css">
+</head>
+<body>
+    <header class="header">
+        <div class="container navbar">
+            <a href="../index.html" class="brand"><span class="brand-logo">K</span><span><strong>KAIAMA LGEA</strong><small>Education Authority</small></span></a>
+            <button class="menu-toggle" id="menuToggle" aria-label="Toggle navigation" aria-expanded="false">☰</button>
+            <nav class="nav-links" id="navLinks">
+                <a href="../index.html">Home</a>
+                <a href="about.html">About Us</a>
+                <a href="schools.html">Schools Directory</a>
+                <a href="students.html">Student Records</a>
+                <a href="enrolment.html">Enrolment Returns</a>
+                <a href="student-movements.html" aria-current="page">Admissions &amp; Transfers</a>
+                <a href="staff.html">Teachers &amp; Staff</a>
+                <a href="../index.html#contact">Contact</a>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <section class="movement-hero">
+            <div class="container">
+                <span class="movement-eyebrow">STUDENT RECORDS &amp; SCHOOL ADMINISTRATION</span>
+                <h1>Admissions, Transfers and Withdrawals</h1>
+                <p>A proposed process for keeping school enrolment records accurate when learners enter, move between or leave schools.</p>
+            </div>
+        </section>
+
+        <section class="section">
+            <div class="container">
+                <span class="section-label">STUDENT MOVEMENT FRAMEWORK</span>
+                <h2>Maintain an Accurate Enrolment History</h2>
+                <p class="movement-intro">Every change to a learner's enrolment should be supported by an authorised school record, checked before it changes official population totals, and traceable through a secure history.</p>
+
+                <div class="movement-cards">
+                    <article><span class="movement-icon">＋</span><h3>New admission</h3><p>Record a learner joining a school, the entry class, admission date and required supporting documentation.</p><span class="movement-tag">Entry into a school</span></article>
+                    <article><span class="movement-icon">⇄</span><h3>School transfer</h3><p>Record movement from a previous school to a receiving school, with a verified transfer reference and effective date.</p><span class="movement-tag">Movement between schools</span></article>
+                    <article><span class="movement-icon">−</span><h3>Withdrawal or exit</h3><p>Record an authorised exit, its effective date and an approved reason category without exposing sensitive details publicly.</p><span class="movement-tag">Exit from a school</span></article>
+                </div>
+
+                <div class="movement-panel">
+                    <span class="section-label">PROPOSED RECORD FIELDS</span>
+                    <h2>Information Required for Each Change</h2>
+                    <div class="field-grid">
+                        <div><strong>School and learner reference</strong><p>Verified school identifier and a restricted learner record number.</p></div>
+                        <div><strong>Movement type</strong><p>Admission, transfer-in, transfer-out or withdrawal.</p></div>
+                        <div><strong>Class and academic year</strong><p>Relevant class or level and the reporting academic year.</p></div>
+                        <div><strong>Effective date</strong><p>Date the enrolment change takes effect.</p></div>
+                        <div><strong>Supporting reference</strong><p>Document or approval reference held securely by authorised staff.</p></div>
+                        <div><strong>Review and audit history</strong><p>Submitting officer, reviewer, status and any approved correction.</p></div>
+                    </div>
+                </div>
+
+                <div class="movement-panel process-panel">
+                    <span class="section-label">CONTROLLED WORKFLOW</span>
+                    <h2>How a Change Will Be Processed</h2>
+                    <ol>
+                        <li><strong>School records the change</strong><span>An authorised school officer selects the movement type and provides the required information.</span></li>
+                        <li><strong>School-level checks</strong><span>The school confirms the learner's current enrolment and supporting reference.</span></li>
+                        <li><strong>Education officer review</strong><span>An authorised reviewer checks the entry and approves it or returns it for correction.</span></li>
+                        <li><strong>Enrolment totals are updated</strong><span>Approved changes are reflected in the relevant school and LGEA reports, avoiding duplicate counting.</span></li>
+                    </ol>
+                </div>
+
+                <div class="movement-warning">
+                    <h3>Privacy and implementation status</h3>
+                    <p>This page is a planning preview only. It does not register learners or store movement records. Names, dates of birth, guardian details, addresses and supporting documents must only be handled in a secure, authenticated system with role-based access, validation, audit logs and appropriate retention controls. Public reports should contain aggregated figures only.</p>
+                </div>
+
+                <a class="btn btn-primary movement-back" href="students.html">Back to Student Records</a>
+            </div>
+        </section>
+    </main>
+
+    <footer id="contact">
+        <div class="container footer-content">
+            <div><h3>KAIAMA LGEA</h3><p>Kaiama Local Government Area, Kwara State, Nigeria.</p></div>
+            <p>&copy; <span id="year"></span> Kaiama Local Government Education Authority.</p>
+            <p>All rights reserved.</p>
+        </div>
+    </footer>
+    <script src="../js/main.js"></script>
+</body>
+</html>
