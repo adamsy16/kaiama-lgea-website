@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Education officers dashboard design preview for Kaiama Local Government Education Authority.">
+    <title>Education Officers Dashboard | Kaiama LGEA</title>
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../css/officer-dashboard.css">
+</head>
+<body>
+    <header class="header">
+        <div class="container navbar">
+            <a href="../index.html" class="brand"><span class="brand-logo">K</span><span><strong>KAIAMA LGEA</strong><small>Education Authority</small></span></a>
+            <button class="menu-toggle" id="menuToggle" aria-label="Toggle navigation" aria-expanded="false">☰</button>
+            <nav class="nav-links" id="navLinks">
+                <a href="../index.html">Home</a>
+                <a href="about.html">About Us</a>
+                <a href="schools.html">Schools Directory</a>
+                <a href="students.html">Student Records</a>
+                <a href="staff.html">Teachers &amp; Staff</a>
+                <a href="../index.html#contact">Contact</a>
+            </nav>
+        </div>
+    </header>
+
+    <main class="dashboard-page">
+        <section class="dashboard-banner">
+            <div class="container">
+                <div class="banner-top"><span class="dashboard-kicker">KAIAMA LGEA · ADMINISTRATION WORKSPACE</span><span class="preview-pill">DESIGN PREVIEW — NOT A LIVE PORTAL</span></div>
+                <h1>Education Officers Dashboard</h1>
+                <p>A central workspace concept for monitoring school administration, education personnel, student reporting and field activities.</p>
+                <div class="banner-meta"><span>Dashboard overview</span><span>Data status: Not connected</span></div>
+            </div>
+        </section>
+
+        <section class="section dashboard-content">
+            <div class="container">
+                <div class="dashboard-heading"><div><span class="section-label">AT A GLANCE</span><h2>Education Overview</h2><p>Live figures will appear here after secure system integration and verification.</p></div><span class="data-chip">No live data</span></div>
+
+                <div class="metric-grid">
+                    <article class="metric-card"><span class="metric-symbol">▦</span><span class="metric-label">Registered Schools</span><strong>—</strong><small>Verified directory records</small></article>
+                    <article class="metric-card"><span class="metric-symbol">♙</span><span class="metric-label">Teaching Staff</span><strong>—</strong><small>Approved personnel records</small></article>
+                    <article class="metric-card"><span class="metric-symbol">▤</span><span class="metric-label">Student Enrolment</span><strong>—</strong><small>Approved school returns</small></article>
+                    <article class="metric-card"><span class="metric-symbol">✓</span><span class="metric-label">Returns Awaiting Review</span><strong>—</strong><small>Pending officer action</small></article>
+                </div>
+
+                <div class="dashboard-main-grid">
+                    <section class="workspace-panel">
+                        <div class="panel-heading"><div><span class="section-label">MANAGEMENT AREAS</span><h2>Dashboard Modules</h2></div><span class="panel-count">06 modules</span></div>
+                        <div class="module-grid">
+                            <a class="module-card" href="schools.html"><span class="module-icon">🏫</span><span><strong>School Management</strong><small>School directory, profiles and status</small></span><span class="module-arrow">→</span></a>
+                            <a class="module-card" href="staff.html"><span class="module-icon">♙</span><span><strong>Staff Management</strong><small>Personnel categories and assignments</small></span><span class="module-arrow">→</span></a>
+                            <a class="module-card" href="students.html"><span class="module-icon">▤</span><span><strong>Student Records</strong><small>Enrolment and student reporting</small></span><span class="module-arrow">→</span></a>
+                            <a class="module-card" href="enrolment.html"><span class="module-icon">▥</span><span><strong>Enrolment Returns</strong><small>School submissions and totals</small></span><span class="module-arrow">→</span></a>
+                            <a class="module-card" href="population.html"><span class="module-icon">▧</span><span><strong>Population Reports</strong><small>Aggregated education statistics</small></span><span class="module-arrow">→</span></a>
+                            <a class="module-card" href="reporting-history.html"><span class="module-icon">◷</span><span><strong>Reporting History</strong><small>Submission, review and correction trail</small></span><span class="module-arrow">→</span></a>
+                        </div>
+                    </section>
+
+                    <aside class="dashboard-side">
+                        <section class="side-panel">
+                            <span class="section-label">OFFICER WORKFLOW</span>
+                            <h2>Pending Activities</h2>
+                            <div class="empty-activity"><span>—</span><strong>No live tasks</strong><p>Assigned reviews and follow-up actions will appear here when workflow tools are connected.</p></div>
+                        </section>
+                        <section class="side-panel security-panel">
+                            <span class="security-icon">✓</span><h2>Secure Access Required</h2>
+                            <p>The operational dashboard must require verified officer sign-in. Permissions will determine which schools, staff records and reports each officer can access.</p>
+                        </section>
+                    </aside>
+                </div>
+
+                <section class="activity-panel">
+                    <div class="panel-heading"><div><span class="section-label">SYSTEM MONITORING</span><h2>Recent Administrative Activity</h2></div><span class="data-chip">No activity records</span></div>
+                    <div class="activity-empty">No activity is displayed in this preview. The live system should record authorised actions with date, time, user role and an audit reference.</div>
+                </section>
+
+                <div class="implementation-note">
+                    <div><span class="section-label">DEVELOPMENT STATUS</span><h2>Dashboard layout prepared</h2><p>This page is a visual prototype only. It has no login, database connection, live statistics, submission controls or private records. Before operational use, we must implement secure authentication, role-based permissions, server-side access checks, database policies and audit logging.</p></div>
+                    <a class="btn btn-primary" href="../index.html">Return to KAIAMA LGEA</a>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer id="contact"><div class="container footer-content"><div><h3>KAIAMA LGEA</h3><p>Kaiama Local Government Area, Kwara State, Nigeria.</p></div><p>&copy; <span id="year"></span> Kaiama Local Government Education Authority.</p><p>All rights reserved.</p></div></footer>
+    <script src="../js/main.js"></script>
+</body>
+</html>
