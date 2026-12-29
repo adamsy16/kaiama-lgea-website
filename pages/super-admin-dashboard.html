@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Secure KAI-LEMS staff workspace.">
+  <title>Staff Dashboard | KAI-LEMS</title>
+  <style>
+    :root{--navy:#102b50;--blue:#174b83;--green:#18864b;--ink:#243449;--muted:#64748b;--line:#e2e8f0;--bg:#f3f6fa}
+    *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:Arial,Helvetica,sans-serif}
+    .topbar{background:var(--navy);color:#fff;padding:15px 22px}.topbar-inner{max-width:1180px;margin:auto;display:flex;align-items:center;justify-content:space-between;gap:16px}
+    .brand{display:flex;align-items:center;gap:11px;color:#fff;text-decoration:none}.logo{width:42px;height:42px;border-radius:10px;background:#fff;color:var(--navy);display:grid;place-items:center;font-size:22px;font-weight:800}.brand strong,.brand small{display:block}.brand small{font-size:12px;color:#cbd5e1;margin-top:3px}
+    .logout{border:1px solid #9fb1c6;background:transparent;color:#fff;padding:10px 14px;border-radius:7px;font-weight:700;cursor:pointer}
+    main{max-width:1180px;margin:30px auto;padding:0 20px 48px}.welcome{background:linear-gradient(115deg,#102b50,#1b568b);color:#fff;border-radius:14px;padding:30px}.eyebrow{font-size:12px;letter-spacing:1.2px;font-weight:700;color:#b9d9c7}.welcome h1{margin:10px 0;font-size:clamp(25px,4vw,34px)}.welcome p{margin:0;color:#e2eaf2;line-height:1.6}
+    .identity{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}.identity span{font-size:13px;background:#ffffff1a;border:1px solid #ffffff35;border-radius:20px;padding:7px 11px}
+    .section-head{display:flex;align-items:end;justify-content:space-between;gap:14px;margin:30px 0 15px}.section-head h2{margin:0;color:var(--navy);font-size:22px}.section-head p{margin:6px 0 0;color:var(--muted);font-size:14px}
+    .status{font-size:12px;font-weight:700;color:#166534;background:#dcfce7;border-radius:20px;padding:7px 10px;white-space:nowrap}
+    .grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:15px}.tile{display:block;background:#fff;border:1px solid var(--line);border-radius:11px;padding:19px;text-decoration:none;color:inherit;box-shadow:0 3px 12px #102b5008;transition:transform .15s,border-color .15s}.tile:hover{transform:translateY(-2px);border-color:#9bb6d0}.tile-icon{font-size:23px}.tile h3{margin:12px 0 6px;color:var(--navy);font-size:17px}.tile p{margin:0;color:var(--muted);font-size:13px;line-height:1.5}.tile .open{display:inline-block;margin-top:13px;color:var(--green);font-size:13px;font-weight:700}
+    .notice{margin-top:24px;background:#fff;border:1px solid #d9e4ee;border-left:4px solid #d69b2d;border-radius:9px;padding:17px 19px}.notice h3{margin:0 0 7px;color:var(--navy);font-size:16px}.notice p{margin:0;color:#526174;font-size:13px;line-height:1.6}
+    .locked{background:#f8fafc;border:1px dashed #b8c5d3;border-radius:11px;padding:20px;margin-top:16px}.locked h3{margin:0 0 6px;color:var(--navy)}.locked p{margin:0;color:var(--muted);font-size:13px;line-height:1.6}
+    .message{max-width:650px;margin:14vh auto;background:#fff;padding:30px;border-radius:12px;box-shadow:0 12px 36px #102b5018;text-align:center}.message h1{color:var(--navy)}.message p{line-height:1.6;color:var(--muted)}.message a{color:var(--blue);font-weight:700}
+    [hidden]{display:none!important}
+    @media(max-width:850px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:560px){.topbar{padding:12px 15px}.topbar-inner{align-items:flex-start}.brand small{font-size:11px}.logout{padding:9px 10px;font-size:12px}main{margin:18px auto;padding:0 14px 35px}.welcome{padding:23px 19px}.grid{grid-template-columns:1fr}.section-head{align-items:flex-start;flex-direction:column}}
+  </style>
+</head>
+<body>
+  <div id="loading" class="message"><h1>Checking secure sign-in…</h1><p>Please wait while KAI-LEMS verifies your account and assigned role.</p></div>
+  <div id="denied" class="message" hidden><h1>Staff access not available</h1><p id="deniedText">Your session or staff permissions could not be verified.</p><a href="../login.html">Return to staff sign in</a></div>
+  <div id="app" hidden>
+    <header class="topbar"><div class="topbar-inner">
+      <a class="brand" href="../index.html"><span class="logo">K</span><span><strong>KAIAMA LGEA</strong><small>Secure Staff Workspace</small></span></a>
+      <button id="logoutButton" class="logout" type="button">Sign Out</button>
+    </div></header>
+    <main>
+      <section class="welcome">
+        <span class="eyebrow">KAI-LEMS · STAFF ADMINISTRATION</span>
+        <h1 id="welcomeTitle">Staff Dashboard</h1>
+        <p id="welcomeText">Your account has been authenticated and your assigned role has been checked.</p>
+        <div class="identity"><span id="accountEmail"></span><span id="accountRole"></span><span>Account status: Active</span></div>
+      </section>
+
+      <div class="section-head"><div><h2>Education Management Modules</h2><p>Open a module to view its current management framework.</p></div><span class="status">Identity verified</span></div>
+      <section class="grid" aria-label="Education management modules">
+        <a class="tile" href="schools.html"><span class="tile-icon">🏫</span><h3>School Management</h3><p>School directory, school categories and planned school records.</p><span class="open">Open module →</span></a>
+        <a class="tile" href="staff.html"><span class="tile-icon">👥</span><h3>Teachers &amp; Staff</h3><p>Staff categories, deployment and planned personnel records.</p><span class="open">Open module →</span></a>
+        <a class="tile" href="students.html"><span class="tile-icon">🎓</span><h3>Student Records</h3><p>Student population, enrolment and reporting framework.</p><span class="open">Open module →</span></a>
+        <a class="tile" href="enrolment.html"><span class="tile-icon">📋</span><h3>Enrolment Returns</h3><p>School enrolment submissions and boys/girls totals.</p><span class="open">Open module →</span></a>
+        <a class="tile" href="student-movements.html"><span class="tile-icon">↔</span><h3>Admissions &amp; Transfers</h3><p>Proposed workflow for admissions, transfers and withdrawals.</p><span class="open">Open module →</span></a>
+        <a class="tile" href="attendance.html"><span class="tile-icon">✓</span><h3>Attendance Monitoring</h3><p>Teacher and student attendance reporting framework.</p><span class="open">Open module →</span></a>
+        <a class="tile" href="inspection.html"><span class="tile-icon">🔎</span><h3>School Inspection</h3><p>Inspection visits, findings and follow-up actions framework.</p><span class="open">Open module →</span></a>
+        <a class="tile" href="announcements.html"><span class="tile-icon">📢</span><h3>Announcements &amp; Circulars</h3><p>Public notices, circulars and publication archive.</p><span class="open">Open module →</span></a>
+        <a class="tile" href="reports-analytics.html"><span class="tile-icon">📊</span><h3>Reports &amp; Analytics</h3><p>Aggregated education statistics and reporting framework.</p><span class="open">Open module →</span></a>
+        <a class="tile" href="reporting-history.html"><span class="tile-icon">🕘</span><h3>Reporting History</h3><p>Submission, review and correction history framework.</p><span class="open">Open module →</span></a>
+        <a class="tile" href="population.html"><span class="tile-icon">📈</span><h3>Population Reports</h3><p>Aggregated population breakdown by school, level and gender.</p><span class="open">Open module →</span></a>
+      </section>
+
+      <section class="locked">
+        <h3>Super Admin Controls — next implementation stage</h3>
+        <p>User invitations, staff role assignment, school-level access, approvals, audit logs and secure record operations are not enabled in this dashboard yet. They will be connected only after their database policies and server-side permission checks are implemented and tested.</p>
+      </section>
+      <section class="notice">
+        <h3>Important security notice</h3>
+        <p>This dashboard verifies your Supabase session and your own protected profile. The linked module pages are currently informational frameworks, not live record systems. Do not enter real student or staff personal information into them. Opening a tile does not grant access to private records.</p>
+      </section>
+    </main>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script>
+  (function(){
+    const client = window.supabase.createClient(
+      "https://qjimylgggzriddpflrlv.supabase.co",
+      "sb_publishable_tmJV1CklTlh3eTAlZxta8w_8QhJyGAr",
+      {auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:true}}
+    );
+    const roleNames={
+      super_admin:"Super Admin",
+      lgea_administrator:"LGEA Administrator",
+      education_officer:"Education Officer",
+      data_reporting_officer:"Data/Reporting Officer",
+      school_head:"School Head/Principal",
+      auditor:"Auditor"
+    };
+    function deny(reason){
+      document.getElementById("loading").hidden=true;
+      document.getElementById("deniedText").textContent=reason;
+      document.getElementById("denied").hidden=false;
+    }
+    async function start(){
+      try{
+        const {data:{session},error:sessionError}=await client.auth.getSession();
+        if(sessionError) return deny("Could not verify your sign-in session. Please sign in again.");
+        if(!session) return deny("You are not signed in. Please sign in to continue.");
+        const {data:profile,error:profileError}=await client.from("user_profiles")
+          .select("role,is_active").eq("user_id",session.user.id).maybeSingle();
+        if(profileError) return deny("Your account signed in, but the protected role profile could not be checked. Access remains blocked.");
+        if(!profile || !roleNames[profile.role]) return deny("No recognised KAI-LEMS role is assigned to this account. Contact the system administrator.");
+        if(profile.is_active!==true) return deny("Your KAI-LEMS account is inactive. Contact the system administrator.");
+        document.getElementById("accountEmail").textContent=session.user.email||"Signed-in account";
+        document.getElementById("accountRole").textContent="Role: "+roleNames[profile.role];
+        document.getElementById("welcomeTitle").textContent=profile.role==="super_admin"?"Super Admin Dashboard":"Staff Dashboard";
+        document.getElementById("welcomeText").textContent="Welcome. Your sign-in and active "+roleNames[profile.role]+" role have been verified.";
+        document.getElementById("loading").hidden=true;
+        document.getElementById("app").hidden=false;
+      }catch(e){
+        deny("A connection error prevented account verification. Please refresh or sign in again.");
+      }
+    }
+    document.getElementById("logoutButton").addEventListener("click",async function(){
+      this.disabled=true;
+      const {error}=await client.auth.signOut({scope:"local"});
+      if(error){this.disabled=false;alert("Sign-out failed. Please try again.");return;}
+      window.location.href="../login.html";
+    });
+    client.auth.onAuthStateChange(function(event,session){
+      if(event==="SIGNED_OUT" || !session) window.location.href="../login.html";
+    });
+    start();
+  })();
+  </script>
+</body>
+</html>
