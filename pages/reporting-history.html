@@ -1,87 +1,51 @@
 <!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Planned student reporting history and school return review framework for Kaiama LGEA.">
-    <title>Student Reporting History | Kaiama LGEA</title>
-    <link rel="stylesheet" href="../css/style.css">
-    <link rel="stylesheet" href="../css/reporting-history.css">
-</head>
-<body>
-    <header class="header">
-        <div class="container navbar">
-            <a href="../index.html" class="brand">
-                <img class="brand-emblem" src="https://kwarastate.gov.ng/wp-content/uploads/2020/04/cropped-Kwara-Vector-logo-1.png" alt="Kwara State Government emblem">
-                <span><strong>KAIAMA LGEA</strong></span>
-            </a>
-        </div>
-    </header>
-
-    <main>
-        <section class="history-hero">
-            <div class="container">
-                <span class="history-eyebrow">STUDENT RECORDS &amp; ACCOUNTABILITY</span>
-                <h1>Student Reporting History</h1>
-                <p>A planned record of school returns, reporting periods, review decisions and authorised corrections.</p>
-            </div>
-        </section>
-
-        <section class="section history-section">
-            <div class="container">
-                <span class="section-label">REPORTING OVERSIGHT</span>
-                <h2>Track School Returns from Submission to Approval</h2>
-                <p class="history-intro">The reporting history will help authorised education officers follow each school's submissions and identify returns that need review. The examples below describe the proposed record structure only; they are not actual school submissions.</p>
-
-                <div class="history-summary">
-                    <article><span class="summary-number">—</span><h3>Returns received</h3><p>Awaiting verified system data</p></article>
-                    <article><span class="summary-number">—</span><h3>Under review</h3><p>Awaiting verified system data</p></article>
-                    <article><span class="summary-number">—</span><h3>Approved returns</h3><p>Awaiting verified system data</p></article>
-                    <article><span class="summary-number">—</span><h3>Returned for correction</h3><p>Awaiting verified system data</p></article>
-                </div>
-
-                <div class="history-panel">
-                    <div class="history-panel-heading">
-                        <div><span class="section-label">PROPOSED REGISTER</span><h2>School Return Activity</h2></div>
-                        <span class="history-tag">Design preview · No live records</span>
-                    </div>
-                    <div class="table-wrap">
-                        <table>
-                            <thead><tr><th>School</th><th>Reporting period</th><th>Submission date</th><th>Review status</th><th>Approval status</th></tr></thead>
-                            <tbody><tr><td colspan="5" class="empty-state">No reporting records are available. Verified submissions will appear here after the secure system is implemented.</td></tr></tbody>
-                        </table>
-                    </div>
-                    <p class="table-note">The live register should display only authorised school reporting information and verified workflow statuses.</p>
-                </div>
-
-                <div class="history-details">
-                    <article><span class="detail-number">01</span><div><h3>Submission record</h3><p>School identifier, reporting period, submission date, submitting officer reference and return version.</p></div></article>
-                    <article><span class="detail-number">02</span><div><h3>Review and approval</h3><p>Assigned reviewer, review date, decision, approval date and authorised officer reference.</p></div></article>
-                    <article><span class="detail-number">03</span><div><h3>Correction history</h3><p>Reason for a correction, previous and revised values, date changed and authorised person responsible.</p></div></article>
-                </div>
-
-                <div class="history-protection">
-                    <strong aria-hidden="true">✓</strong>
-                    <div><h3>Accountability and data protection</h3><p>Every status change and correction should be traceable through an audit log. Access to identifiable student information must be restricted by role and enforced on the server. Public visitors must not be able to view private school submissions or individual learner records.</p></div>
-                </div>
-
-                <div class="history-status">
-                    <h2>Implementation status</h2>
-                    <p>This is a planning and design page only. It is not connected to a database, does not accept submissions and contains no real school or student records. Live reporting history requires secure sign-in, server-side permissions, database validation, approval controls and protected audit logs.</p>
-                    <a class="btn btn-primary" href="students.html">Back to Student Records</a>
-                    <a class="btn btn-primary" href="enrolment.html">Enrolment Returns</a>
-                </div>
-            </div>
-        </section>
-    </main>
-
-    <footer id="contact">
-        <div class="container footer-content">
-            <div><h3>KAIAMA LGEA</h3><p>Kaiama Local Government Area, Kwara State, Nigeria.</p></div>
-            <p>&copy; <span id="year"></span> Kaiama Local Government Education Authority.</p>
-            <p>All rights reserved.</p>
-        </div>
-    </footer>
-    <script src="../js/main.js"></script>
-</body>
-</html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="Secure enrolment return reporting history for Kaiama Local Government Education Authority."><title>Student Reporting History | KAI-LEMS</title>
+<style>
+:root{--navy:#102b50;--blue:#174b83;--green:#18864b;--ink:#243449;--muted:#64748b;--line:#e2e8f0;--bg:#f3f6fa}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:Arial,Helvetica,sans-serif}header{background:var(--navy);color:#fff;padding:13px 20px}.bar{max-width:1160px;margin:auto;display:flex;align-items:center;justify-content:space-between;gap:14px}.brand{display:flex;align-items:center;gap:10px;color:#fff;text-decoration:none;font-weight:700}.brand img{width:38px;height:38px;object-fit:contain;background:#fff;border-radius:50%;padding:2px}.back{color:#fff;text-decoration:none;border:1px solid #ffffff66;padding:9px 12px;border-radius:7px;font-size:13px}main{max-width:1160px;margin:25px auto;padding:0 18px 48px}.hero{background:linear-gradient(115deg,#102b50,#1b568b);color:#fff;padding:27px;border-radius:13px}.eyebrow{font-size:11px;letter-spacing:1.2px;color:#b9d9c7;font-weight:700}.hero h1{margin:9px 0;font-size:clamp(24px,4vw,32px)}.hero p{margin:0;color:#e2eaf2;line-height:1.6;max-width:780px}.identity{margin-top:14px;color:#dce8f4;font-size:12px}.metrics{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:18px 0}.metric,.panel{background:#fff;border:1px solid var(--line);border-radius:10px}.metric{padding:16px}.metric span{display:block;color:var(--muted);font-size:12px}.metric strong{display:block;color:var(--navy);font-size:27px;margin-top:6px}.panel{padding:18px}.panel-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:14px}.panel h2{margin:0;color:var(--navy);font-size:19px}.tools{display:flex;gap:9px;flex-wrap:wrap;margin-bottom:14px}input,select{padding:10px 11px;border:1px solid #cbd5e1;border-radius:7px;background:#fff;color:var(--ink);font:inherit;font-size:13px;min-width:180px}.tools input{flex:1;min-width:220px}button{border:0;border-radius:7px;padding:10px 13px;background:var(--blue);color:#fff;font-weight:700;cursor:pointer}button:disabled{opacity:.6;cursor:wait}.table-wrap{overflow-x:auto}table{width:100%;border-collapse:collapse;min-width:850px}th,td{text-align:left;padding:12px 10px;border-bottom:1px solid var(--line);font-size:12px;vertical-align:top}th{background:#f8fafc;color:#526174;white-space:nowrap}.status{display:inline-block;padding:5px 8px;border-radius:20px;font-size:11px;font-weight:700;background:#e2e8f0;color:#334155}.status-approved{background:#dcfce7;color:#166534}.status-submitted{background:#dbeafe;color:#1e40af}.status-returned{background:#fef3c7;color:#92400e}.status-draft{background:#e2e8f0;color:#475569}.note{display:block;color:var(--muted);margin-top:5px;max-width:240px;white-space:normal}.empty{padding:28px;text-align:center;color:var(--muted)}.message{padding:12px 14px;border-radius:8px;margin:14px 0;background:#eff6ff;color:#1e40af;font-size:13px;line-height:1.5}.message.error{background:#fff1f2;color:#9f1239}.message[hidden]{display:none}.small{color:var(--muted);font-size:12px;line-height:1.5;margin:0 0 12px}@media(max-width:760px){.metrics{grid-template-columns:repeat(2,minmax(0,1fr))}.panel{padding:13px}.panel-head{align-items:flex-start;flex-direction:column}}@media print{body{background:#fff}.back,.tools button{display:none!important}main{margin:0;max-width:none;padding:0}.hero{background:#fff;color:#000;border:1px solid #bbb}.hero p,.identity,.eyebrow{color:#333}.panel,.metric{break-inside:avoid}.metrics{gap:6px}}
+</style></head><body>
+<header><div class="bar"><a class="brand" href="../index.html"><img src="https://kwarastate.gov.ng/wp-content/uploads/2020/04/cropped-Kwara-Vector-logo-1.png" alt="Kwara State Government emblem"><span>KAIAMA LGEA</span></a><a class="back" href="super-admin-dashboard.html">← Dashboard</a></div></header>
+<main><section class="hero"><span class="eyebrow">REPORTING OVERSIGHT</span><h1>Student Reporting History</h1><p>Review school enrolment returns, reporting periods, submission dates, approval decisions and correction notes. Only authorised KAI-LEMS users can access this register.</p><div class="identity" id="identity">Checking secure access…</div></section>
+<div id="message" class="message" role="status" aria-live="polite" hidden></div>
+<section class="metrics" aria-label="Reporting summary"><div class="metric"><span>Total returns</span><strong id="totalCount">—</strong></div><div class="metric"><span>Submitted for review</span><strong id="submittedCount">—</strong></div><div class="metric"><span>Approved returns</span><strong id="approvedCount">—</strong></div><div class="metric"><span>Returned for correction</span><strong id="returnedCount">—</strong></div></section>
+<section class="panel"><div class="panel-head"><div><h2>School enrolment return register</h2><p class="small">This register uses saved enrolment returns and class totals already held in KAI-LEMS. It does not create or alter school submissions.</p></div><button id="printButton" type="button">Print report</button></div>
+<div class="tools"><input id="searchInput" type="search" placeholder="Search school, year or term" aria-label="Search reporting history"><select id="statusFilter" aria-label="Filter by status"><option value="">All statuses</option><option value="draft">Draft</option><option value="submitted">Submitted</option><option value="returned">Returned</option><option value="approved">Approved</option></select><button id="refreshButton" type="button">Refresh</button></div>
+<div class="table-wrap"><table><thead><tr><th>School</th><th>Academic year</th><th>Term</th><th>Boys</th><th>Girls</th><th>Total learners</th><th>Submitted</th><th>Reviewed</th><th>Status / review note</th></tr></thead><tbody id="historyRows"><tr><td colspan="9" class="empty">Loading reporting history…</td></tr></tbody></table></div></section></main>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>
+(function(){
+ const db=window.supabase.createClient("https://qjimylgggzriddpflrlv.supabase.co","sb_publishable_tmJV1CklTlh3eTAlZxta8w_8QhJyGAr",{auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:true}});
+ const $=id=>document.getElementById(id),allowed=["super_admin","lgea_administrator","education_officer","data_reporting_officer","auditor"];
+ const terms={term_1:"First term",term_2:"Second term",term_3:"Third term"},statuses={draft:"Draft",submitted:"Submitted",returned:"Returned",approved:"Approved"};
+ let rows=[],schoolNames={};
+ function esc(v){return String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
+ function date(v){if(!v)return "—";const d=new Date(v);return Number.isNaN(d.getTime())?"—":d.toLocaleDateString();}
+ function show(t,error){$("message").textContent=t;$("message").className="message"+(error?" error":"");$("message").hidden=false;}
+ function render(){
+  const q=$("searchInput").value.trim().toLowerCase(),status=$("statusFilter").value;
+  const shown=rows.filter(r=>{const school=schoolNames[r.school_id]||"School record";return (!status||r.status===status)&&(school+" "+r.academic_year+" "+(terms[r.term]||r.term)).toLowerCase().includes(q);});
+  $("totalCount").textContent=rows.length;$("submittedCount").textContent=rows.filter(r=>r.status==="submitted").length;$("approvedCount").textContent=rows.filter(r=>r.status==="approved").length;$("returnedCount").textContent=rows.filter(r=>r.status==="returned").length;
+  $("historyRows").innerHTML=shown.length?shown.map(r=>{const school=schoolNames[r.school_id]||"School record",lines=r.enrolment_return_lines||[],boys=lines.reduce((n,x)=>n+Number(x.boys_count||0),0),girls=lines.reduce((n,x)=>n+Number(x.girls_count||0),0);return '<tr><td><strong>'+esc(school)+'</strong></td><td>'+esc(r.academic_year)+'</td><td>'+esc(terms[r.term]||r.term)+'</td><td>'+boys+'</td><td>'+girls+'</td><td><strong>'+(boys+girls)+'</strong></td><td>'+date(r.submitted_at)+'</td><td>'+date(r.reviewed_at)+'</td><td><span class="status status-'+esc(r.status)+'">'+esc(statuses[r.status]||r.status)+'</span>'+(r.review_note?'<span class="note">'+esc(r.review_note)+'</span>':'')+'</td></tr>';}).join(""):'<tr><td colspan="9" class="empty">No enrolment returns match this filter. New school submissions will appear here after they are saved.</td></tr>';
+ }
+ async function load(){
+  $("refreshButton").disabled=true;$("historyRows").innerHTML='<tr><td colspan="9" class="empty">Loading reporting history…</td></tr>';
+  try{
+   const [s,h,l]=await Promise.all([db.from("schools").select("id,school_name"),db.from("enrolment_returns").select("id,school_id,academic_year,term,status,submitted_at,reviewed_at,review_note,created_at").order("created_at",{ascending:false}),db.from("enrolment_return_lines").select("return_id,boys_count,girls_count")]);
+   const failed=s.error||h.error||l.error;if(failed)throw failed;
+   schoolNames=Object.fromEntries((s.data||[]).map(x=>[x.id,x.school_name]));const byReturn={};(l.data||[]).forEach(x=>{(byReturn[x.return_id]??=[]).push(x);});
+   rows=(h.data||[]).map(x=>({...x,enrolment_return_lines:byReturn[x.id]||[]}));$("message").hidden=true;render();
+  }catch(e){$("historyRows").innerHTML='<tr><td colspan="9" class="empty">Reporting history could not be loaded.</td></tr>';show("Could not load the reporting register. Check your connection and account permissions, then refresh. "+(e.message||""),true);}
+  finally{$("refreshButton").disabled=false;}
+ }
+ async function init(){
+  try{
+   const {data:{session},error}=await db.auth.getSession();
+   if(error||!session){$("identity").textContent="Sign-in required";show("Please sign in with your authorised KAI-LEMS account to view reporting history.",true);$("historyRows").innerHTML='<tr><td colspan="9" class="empty"><a href="../login.html">Staff sign in</a></td></tr>';return;}
+   const {data:p,error:pe}=await db.from("user_profiles").select("role,is_active").eq("user_id",session.user.id).maybeSingle();
+   if(pe||!p||p.is_active!==true||!allowed.includes(p.role)){$("identity").textContent="Access restricted";show("Your active account does not have permission to view this reporting register.",true);$("historyRows").innerHTML='<tr><td colspan="9" class="empty">Access denied.</td></tr>';return;}
+   $("identity").textContent=(session.user.email||"Signed-in user")+" · "+p.role.replace(/_/g," ");await load();
+  }catch(e){$("identity").textContent="Unable to verify account";show("Secure account verification failed. Please sign in again.",true);}
+ }
+ $("refreshButton").addEventListener("click",load);$("searchInput").addEventListener("input",render);$("statusFilter").addEventListener("change",render);$("printButton").addEventListener("click",()=>window.print());
+ db.auth.onAuthStateChange((event,session)=>{if(event==="SIGNED_OUT"||!session)window.location.href="../login.html";});init();
+})();
+</script></body></html>
