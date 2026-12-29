@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Teacher and student attendance reporting framework for Kaiama Local Government Education Authority.">
+    <title>Attendance &amp; Reporting | Kaiama LGEA</title>
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../css/attendance.css">
+</head>
+<body>
+    <header class="header">
+        <div class="container navbar">
+            <a href="../index.html" class="brand"><span class="brand-logo">K</span><span><strong>KAIAMA LGEA</strong><small>Education Authority</small></span></a>
+            <button class="menu-toggle" id="menuToggle" aria-label="Toggle navigation" aria-expanded="false">☰</button>
+            <nav class="nav-links" id="navLinks">
+                <a href="../index.html">Home</a>
+                <a href="about.html">About Us</a>
+                <a href="schools.html">Schools Directory</a>
+                <a href="students.html">Student Records</a>
+                <a href="staff.html">Teachers &amp; Staff</a>
+                <a href="officer-dashboard.html">Officers Dashboard</a>
+                <a href="../index.html#contact">Contact</a>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <section class="attendance-hero">
+            <div class="container">
+                <span class="attendance-eyebrow">SCHOOL MONITORING &amp; ACCOUNTABILITY</span>
+                <h1>Attendance and Reporting</h1>
+                <p>A planned framework for recording attendance, identifying patterns of absence and reviewing attendance summaries across schools in Kaiama LGEA.</p>
+                <span class="preview-label">DESIGN PREVIEW — NOT A LIVE ATTENDANCE SYSTEM</span>
+            </div>
+        </section>
+
+        <section class="section attendance-content">
+            <div class="container">
+                <div class="section-intro">
+                    <span class="section-label">ATTENDANCE OVERVIEW</span>
+                    <h2>What the system will monitor</h2>
+                    <p>Attendance information should be submitted by schools, checked for completeness and reviewed by authorised officers before it is used for planning or official reporting.</p>
+                </div>
+
+                <div class="attendance-types">
+                    <article class="attendance-card">
+                        <span class="attendance-icon">♙</span>
+                        <h3>Teacher attendance</h3>
+                        <p>Daily staff attendance summaries, lateness, approved absence and school-level reporting.</p>
+                        <span class="planned-tag">Planned module</span>
+                    </article>
+                    <article class="attendance-card">
+                        <span class="attendance-icon">▤</span>
+                        <h3>Student attendance</h3>
+                        <p>Daily learner attendance totals, absence patterns and class-level summaries.</p>
+                        <span class="planned-tag">Planned module</span>
+                    </article>
+                    <article class="attendance-card">
+                        <span class="attendance-icon">▦</span>
+                        <h3>School attendance returns</h3>
+                        <p>School submissions, reporting periods, completeness checks and officer review.</p>
+                        <span class="planned-tag">Planned module</span>
+                    </article>
+                    <article class="attendance-card">
+                        <span class="attendance-icon">▥</span>
+                        <h3>Attendance reports</h3>
+                        <p>Daily, monthly and termly summaries for authorised monitoring and planning.</p>
+                        <span class="planned-tag">Planned module</span>
+                    </article>
+                </div>
+
+                <div class="attendance-layout">
+                    <section class="attendance-panel">
+                        <span class="section-label">PROPOSED REPORT FORMAT</span>
+                        <h2>School attendance summary</h2>
+                        <p class="panel-description">Illustrative structure only. No actual school attendance figures are displayed.</p>
+                        <div class="table-wrap">
+                            <table>
+                                <thead><tr><th>Reporting item</th><th>Teachers</th><th>Students</th></tr></thead>
+                                <tbody>
+                                    <tr><td>Expected attendance</td><td>—</td><td>—</td></tr>
+                                    <tr><td>Present</td><td>—</td><td>—</td></tr>
+                                    <tr><td>Absent</td><td>—</td><td>—</td></tr>
+                                    <tr><td>Late</td><td>—</td><td>—</td></tr>
+                                    <tr><td>Attendance rate</td><td>—</td><td>—</td></tr>
+                                </tbody>
+                            </table>
+                        </div>
+                        <p class="table-note">The live system should calculate rates from validated attendance records and clearly show the reporting dates.</p>
+                    </section>
+
+                    <aside class="attendance-panel review-panel">
+                        <span class="section-label">REPORTING WORKFLOW</span>
+                        <h2>Submission and review</h2>
+                        <ol class="workflow-list">
+                            <li><strong>School records attendance</strong><span>Daily records are maintained by designated school personnel.</span></li>
+                            <li><strong>School submits a return</strong><span>Summaries are submitted for the defined reporting period.</span></li>
+                            <li><strong>Officer reviews the return</strong><span>Completeness and unusual figures are checked.</span></li>
+                            <li><strong>Approved report is archived</strong><span>Approval and any correction are recorded for accountability.</span></li>
+                        </ol>
+                    </aside>
+                </div>
+
+                <section class="reporting-controls">
+                    <span class="section-label">REPORTING AND DATA QUALITY</span>
+                    <h2>Controls required before approval</h2>
+                    <div class="control-grid">
+                        <div><strong>Consistent reporting periods</strong><p>Each return must identify its school, date range and academic term.</p></div>
+                        <div><strong>Completeness checks</strong><p>Expected totals and submitted figures should be checked before approval.</p></div>
+                        <div><strong>Absence monitoring</strong><p>Repeated or unusual absence patterns should be flagged for authorised follow-up.</p></div>
+                        <div><strong>Correction history</strong><p>Changes should record who made them, when and why.</p></div>
+                    </div>
+                </section>
+
+                <div class="attendance-notice">
+                    <span class="notice-icon">✓</span>
+                    <div><h2>Privacy and responsible access</h2><p>Individual attendance records can reveal sensitive information about learners and staff. Access must be restricted by role, protected by server-side permissions and recorded in an audit trail. Public reports should contain only approved aggregate statistics, not names or individual absence details.</p></div>
+                </div>
+
+                <div class="implementation-note">
+                    <div><span class="section-label">IMPLEMENTATION STATUS</span><h2>Framework prepared</h2><p>This page is a design preview. It does not record attendance, accept submissions or store staff or student data. Live attendance capture, reporting, approvals and follow-up will be implemented after secure authentication and database permissions are ready.</p></div>
+                    <a class="btn btn-primary" href="officer-dashboard.html">Return to Officers Dashboard</a>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer id="contact"><div class="container footer-content"><div><h3>KAIAMA LGEA</h3><p>Kaiama Local Government Area, Kwara State, Nigeria.</p></div><p>&copy; <span id="year"></span> Kaiama Local Government Education Authority.</p><p>All rights reserved.</p></div></footer>
+    <script src="../js/main.js"></script>
+</body>
+</html>
