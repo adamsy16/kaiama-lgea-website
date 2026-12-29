@@ -1,0 +1,33 @@
+.enrolment-hero{padding:88px 0;color:#fff;background:linear-gradient(110deg,rgba(10,35,67,.97),rgba(15,65,105,.88))}
+.enrolment-eyebrow{color:#a9e6c3;font-size:12px;font-weight:700;letter-spacing:2px}
+.enrolment-hero h1{max-width:800px;margin:16px 0;font-size:clamp(34px,5vw,52px);line-height:1.15}
+.enrolment-hero p{max-width:760px;color:#e1eaf4;font-size:17px}
+.enrolment-intro{max-width:850px}
+.return-summary{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;margin:34px 0 52px}
+.return-summary article{padding:23px 20px;border:1px solid #e2e8f0;border-radius:11px;background:#fff;box-shadow:0 8px 25px rgba(16,43,80,.05)}
+.return-summary article>span{color:#18864b;font-size:13px;font-weight:800;letter-spacing:1px}
+.return-summary h3{margin:10px 0 7px;color:#102b50;font-size:18px}
+.return-summary p,.table-note{font-size:14px}
+.enrolment-table-panel,.workflow-panel{margin-top:28px;padding:30px;border:1px solid #e2e8f0;border-radius:12px;background:#f8fafc}
+.table-heading{display:flex;justify-content:space-between;align-items:center;gap:18px;flex-wrap:wrap}
+.table-heading h2,.workflow-panel h2{font-size:25px}
+.preview-label{padding:6px 10px;border-radius:5px;background:#edf2f7;color:#475569;font-size:12px;font-weight:700}
+.table-note{margin:10px 0 20px}
+.table-scroll{overflow-x:auto}
+.enrolment-table{width:100%;border-collapse:collapse;background:#fff;min-width:480px}
+.enrolment-table th,.enrolment-table td{padding:14px 16px;border:1px solid #e2e8f0;text-align:left;font-size:14px}
+.enrolment-table thead{background:#102b50;color:#fff}
+.enrolment-table .total-row{background:#edf7f1;color:#102b50}
+.workflow-panel ol{list-style:none;counter-reset:steps;margin-top:22px}
+.workflow-panel li{counter-increment:steps;position:relative;padding:0 0 22px 48px;border-left:2px solid #d7e4ef;margin-left:13px}
+.workflow-panel li:last-child{padding-bottom:0;border-left-color:transparent}
+.workflow-panel li:before{content:counter(steps);position:absolute;left:-15px;top:0;width:28px;height:28px;display:grid;place-items:center;border-radius:50%;background:#174b83;color:#fff;font-size:13px;font-weight:700}
+.workflow-panel li strong,.workflow-panel li span{display:block}
+.workflow-panel li strong{color:#102b50}
+.workflow-panel li span{margin-top:3px;font-size:14px}
+.data-warning{margin-top:26px;padding:22px;border-left:4px solid #b7791f;background:#fff8e8}
+.data-warning h3{color:#744210;margin-bottom:6px}
+.data-warning p{font-size:14px}
+.back-link{margin-top:24px}
+@media(max-width:900px){.return-summary{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:600px){.enrolment-hero{padding:65px 0}.return-summary{grid-template-columns:1fr}.enrolment-table-panel,.workflow-panel{padding:21px}.table-heading h2,.workflow-panel h2{font-size:22px}}
