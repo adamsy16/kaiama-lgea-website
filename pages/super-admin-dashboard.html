@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="description" content="Secure KAI-LEMS staff workspace.">
-  <title>Staff Dashboard | KAI-LEMS</title>
+  <title>Super Admin Dashboard | KAI-LEMS</title>
   <style>
     :root{--navy:#102b50;--blue:#174b83;--green:#18864b;--ink:#243449;--muted:#64748b;--line:#e2e8f0;--bg:#f3f6fa}
     *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:Arial,Helvetica,sans-serif}
@@ -34,60 +34,27 @@
     </div></header>
     <main>
       <section class="welcome">
-        <span class="eyebrow">KAI-LEMS · STAFF ADMINISTRATION</span>
-        <h1 id="welcomeTitle">Staff Dashboard</h1>
-        <p id="welcomeText">Your account has been authenticated and your assigned role has been checked.</p>
+        <span class="eyebrow">KAI-LEMS · SYSTEM ADMINISTRATION</span>
+        <h1 id="welcomeTitle">Super Admin Dashboard</h1>
+        <p id="welcomeText">Manage authorised access, school-head assignments and administrative records.</p>
         <div class="identity"><span id="accountEmail"></span><span id="accountRole"></span><span>Account status: Active</span></div>
       </section>
 
-      <div class="section-head"><div><h2>Management workspace</h2><p>Tools are grouped by responsibility to make everyday tasks easier to find.</p></div><span class="status">Identity verified</span></div>
-
-      <section class="module-section" aria-labelledby="recordsHeading">
-        <div class="module-heading"><span class="module-mark">▦</span><div><h2 id="recordsHeading">Core records</h2><p>Maintain the main education, school and personnel registers.</p></div></div>
-        <div class="grid">
-          <a class="tile" href="schools.html"><span class="tile-icon">🏫</span><h3>School Management</h3><p>Register, search, update and publish verified school records.</p><span class="open">Open module →</span></a>
-          <a class="tile" href="staff.html"><span class="tile-icon">👥</span><h3>Teachers &amp; Staff</h3><p>Maintain personnel records, designations and current postings.</p><span class="open">Open module →</span></a>
-          <a class="tile" href="students.html"><span class="tile-icon">🎓</span><h3>Student Records</h3><p>Register, search and update protected student records.</p><span class="open">Open module →</span></a>
-        </div>
-      </section>
-
-      <section class="module-section" aria-labelledby="monitoringHeading">
-        <div class="module-heading"><span class="module-mark">✓</span><div><h2 id="monitoringHeading">Monitoring &amp; field operations</h2><p>Track school returns, attendance and inspection activities.</p></div></div>
-        <div class="grid">
-          <a class="tile" href="enrolment.html"><span class="tile-icon">📋</span><h3>Enrolment Returns</h3><p>Submit and review school enrolment returns and totals.</p><span class="open">Open module →</span></a>
-          <a class="tile" href="attendance.html"><span class="tile-icon">✓</span><h3>Attendance Monitoring</h3><p>Manage daily teacher and student attendance returns.</p><span class="open">Open module →</span></a>
-          <a class="tile" href="inspection.html"><span class="tile-icon">🔎</span><h3>School Inspection</h3><p>Record school visits, findings and corrective-action follow-up.</p><span class="open">Open module →</span></a>
-          <a class="tile" href="student-movements.html"><span class="tile-icon">↔</span><h3>Admissions &amp; Transfers</h3><p>Access the admissions and student movement workflow.</p><span class="open">Open module →</span></a>
-        </div>
-      </section>
-
-      <section class="module-section" aria-labelledby="insightHeading">
-        <div class="module-heading"><span class="module-mark">▤</span><div><h2 id="insightHeading">Reports &amp; communication</h2><p>Review education information and share official updates.</p></div></div>
-        <div class="grid">
-          <a class="tile" href="reports-analytics.html"><span class="tile-icon">📊</span><h3>Reports &amp; Analytics</h3><p>Review aggregated education statistics and reporting insights.</p><span class="open">Open module →</span></a>
-          <a class="tile" href="population.html"><span class="tile-icon">📈</span><h3>Population Reports</h3><p>View population breakdowns by school, level and gender.</p><span class="open">Open module →</span></a>
-          <a class="tile" href="announcements.html"><span class="tile-icon">📢</span><h3>Announcements &amp; Circulars</h3><p>Manage official notices, circulars and publication records.</p><span class="open">Open module →</span></a>
-          <a class="tile" href="reporting-history.html"><span class="tile-icon">🕘</span><h3>Reporting History</h3><p>Review reporting submissions, corrections and activity history.</p><span class="open">Open module →</span></a>
-        </div>
-      </section>
+      <div class="section-head"><div><h2>Administration workspace</h2><p>System administration tools for authorised administrators.</p></div><span class="status">Identity verified</span></div>
 
       <section class="module-section" aria-labelledby="adminHeading">
-        <div class="module-heading"><span class="module-mark">⚙</span><div><h2 id="adminHeading">Security &amp; administration</h2><p>Manage personnel files and authorised platform access.</p></div></div>
+        <div class="module-heading"><span class="module-mark">⚙</span><div><h2 id="adminHeading">System administration</h2><p>Manage user access, personnel documents and school reporting oversight.</p></div></div>
         <div class="grid">
           <a class="tile" href="staff-documents.html"><span class="tile-icon">📁</span><h3>Personnel Documents</h3><p>Upload, review and manage private staff certificates and employment documents.</p><span class="open">Open module →</span></a>
           <a class="tile" id="userAdminTile" href="user-administration.html" hidden><span class="tile-icon">🔐</span><h3>User Administration</h3><p>Invite staff, assign roles, control account status and review administration activity.</p><span class="open">Open module →</span></a>
           <a class="tile" href="school-head-assignments.html"><span class="tile-icon">🏫</span><h3>School Head Assignments</h3><p>Link active School Head accounts to their assigned registered schools.</p><span class="open">Manage school assignments →</span></a>
-          <a class="tile" href="school-submissions-review.html"><span class="tile-icon">📋</span><h3>School Submissions Review</h3><p>Review learning materials requests and school development reports.</p><span class="open">Review school submissions →</span></a>
+          <a class="tile" href="school-submissions-review.html"><span class="tile-icon">📋</span><h3>School Submissions Review</h3><p>Review learning-material requests and school development reports.</p><span class="open">Review school submissions →</span></a>
         </div>
       </section>
 
-      <section class="locked">
-        <h3>Remaining administration controls</h3>
-        <p>School Head assignments and school-scoped database access are now enabled. User invitation improvements, central audit-log screens and administrator review screens for school development and learning-material requests remain for a later implementation stage.</p>
-      </section>
       <section class="notice">
-        <h3>Important security notice</h3>
-        <p>This dashboard verifies your Supabase session and your own protected profile. School Registry and Teachers & Staff are connected to protected database records. Student records are protected by role-based database policies. Enrolment Returns is connected to protected database records with submission and approval controls. Daily Attendance is connected to protected aggregate records with draft, submission and review controls. Inspection and Monitoring is connected to protected school visit records, management review and corrective-action follow-up. The School Head Portal uses active school assignments and database row-level security so each head teacher is restricted to their assigned school. Learning-material requests and school development reports are stored for authorised LGEA review; their central review screens remain to be built.</p>
+        <h3>Administrator access</h3>
+        <p>Education operations, school records, personnel registers, enrolment, attendance, inspections and education reports are managed through the Education Officers Dashboard. This workspace is reserved for system administration tasks. Access to every module remains controlled by authenticated accounts and database permissions.</p>
       </section>
     </main>
   </div>
