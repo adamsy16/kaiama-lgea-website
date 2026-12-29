@@ -70,7 +70,7 @@
           </form>
           <aside class="staff-side-panel"><span class="section-label">RECORD SUMMARY</span><strong id="staffTotal">—</strong><small>Staff records visible to your role</small><div class="staff-stat-row"><span>Active staff</span><b id="staffActive">—</b></div><div class="staff-stat-row"><span>Teaching staff</span><b id="staffTeaching">—</b></div><div class="staff-stat-row"><span>Non-teaching</span><b id="staffNonTeaching">—</b></div><div class="staff-stat-row"><span>Education officers</span><b id="staffOfficers">—</b></div><p class="staff-privacy-note">Personnel information is restricted to authorised KAI-LEMS accounts. No staff personal contact or identity documents are collected in this module.</p></aside>
         </div>
-        <div class="staff-records-panel">
+        <div id="staffRecordsPanel" class="staff-records-panel">
           <div class="staff-records-heading"><div><h3>Personnel records</h3><p>Search by name, staff number, designation or school.</p></div><label class="staff-search"><span class="visually-hidden">Search staff records</span><input id="staffSearch" type="search" placeholder="Search staff records…"></label></div>
           <div class="staff-table-wrap"><table><thead><tr><th>Staff member</th><th>Category</th><th>Designation</th><th>Current posting</th><th>Status</th><th>Action</th></tr></thead><tbody id="staffRows"><tr><td colspan="6">Loading staff records…</td></tr></tbody></table></div>
         </div>
@@ -113,7 +113,7 @@
     }
     async function loadStaff(){
       $("staffRows").innerHTML='<tr><td colspan="6">Loading staff records…</td></tr>';
-      const {data,error}=await client.from("staff_records").select("id,staff_number,full_name,staff_category,designation,employment_status,qualification,appointment_date,current_school_id,office_unit,schools:current_school_id(school_name)").order("full_name");
+      const {data,error}=await client.from("staff_records").select("id,staff_number,full_name,staff_category,designation,employment_status,qualification,appointment_date,current_school_id,office_unit,schools:schools!staff_records_current_school_id_fkey(school_name)").order("full_name");
       if(error){$("staffRows").innerHTML='<tr><td colspan="6">Staff records could not be loaded.</td></tr>';showMessage("Could not load staff records: "+error.message,true);return;}
       records=(data||[]).map(r=>({...r,school_name:r.schools?.school_name||null}));
       renderRows();
