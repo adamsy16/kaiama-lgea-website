@@ -46,6 +46,7 @@
             <button id="loginButton" type="submit">Sign In Securely</button>
         </form>
 
+        <a class="secondary" id="forgotLink" href="#">Forgot your password?</a>
         <div id="message" class="message hidden" role="status" aria-live="polite"></div>
         <button id="logoutButton" class="hidden" type="button">Sign Out</button>
         <a class="secondary" href="../index.html">Return to public homepage</a>
@@ -67,11 +68,32 @@
         const loginButton = document.getElementById("loginButton");
         const logoutButton = document.getElementById("logoutButton");
         const message = document.getElementById("message");
+        const forgotLink = document.getElementById("forgotLink");
 
         function showMessage(text, kind) {
             message.textContent = text;
             message.className = "message" + (kind ? " " + kind : "");
         }
+
+        forgotLink.addEventListener("click", async function (event) {
+            event.preventDefault();
+            const email = emailInput.value.trim();
+            if (!email) {
+                showMessage("Enter your account email address above first, then select Forgot your password again.", "error");
+                return;
+            }
+            forgotLink.style.pointerEvents = "none";
+            forgotLink.textContent = "Sending recovery email…";
+            const redirectTo = "https://adamsy16.github.io/kaiama-lgea-website/pages/reset-password.html";
+            const { error } = await supabaseClient.auth.resetPasswordForEmail(email, { redirectTo });
+            forgotLink.style.pointerEvents = "";
+            forgotLink.textContent = "Forgot your password?";
+            if (error) {
+                showMessage("Could not send the recovery email: " + error.message, "error");
+                return;
+            }
+            showMessage("If this email belongs to a KAI-LEMS account, a password recovery link has been sent. Check your inbox and spam folder.", "success");
+        });
 
         async function displaySession() {
             const { data, error } = await supabaseClient.auth.getSession();
