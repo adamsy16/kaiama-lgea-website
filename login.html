@@ -51,7 +51,6 @@
         <button id="logoutButton" class="hidden" type="button">Sign Out</button>
         <a id="teacherPortalLink" class="home-link hidden" href="pages/teacher-portal.html">Open Teacher Portal</a>
         <a id="officerDashboardLink" class="home-link hidden" href="pages/officer-dashboard.html">Open Education Officers Dashboard</a>
-        <a id="staffDashboardLink" class="home-link hidden" href="pages/super-admin-dashboard.html">Open Staff Dashboard</a>
         <a class="secondary" href="index.html">Return to public homepage</a>
         <p class="security">Your account role is checked against a protected database profile. Private records remain unavailable until the relevant role permissions and workflows are implemented.</p>
     </main>
@@ -74,7 +73,6 @@
         const forgotLink = document.getElementById("forgotLink");
         const teacherPortalLink = document.getElementById("teacherPortalLink");
         const officerDashboardLink = document.getElementById("officerDashboardLink");
-        const staffDashboardLink = document.getElementById("staffDashboardLink");
 
         function showMessage(text, kind) {
             message.textContent = text;
@@ -135,9 +133,9 @@
                 return;
             }
 
-            if (["lgea_administrator", "education_officer", "data_reporting_officer", "auditor"].includes(profile.role)) {
+            if (["super_admin", "lgea_administrator", "education_officer", "data_reporting_officer", "auditor"].includes(profile.role)) {
                 officerDashboardLink.classList.remove("hidden");
-                showMessage("Your authorised education officer role is active. Open the Education Officers Dashboard to continue.", "success");
+                showMessage("Your authorised KAI-LEMS role is active. Open the Education Officers Dashboard to continue.", "success");
                 return;
             }
 
@@ -154,8 +152,7 @@
                 return;
             }
 
-            staffDashboardLink.classList.remove("hidden");
-            showMessage("Your KAI-LEMS account is active. Open your staff dashboard to continue.", "success");
+            showMessage("Your account is not linked to an authorised education or teaching role. Please contact the system administrator.", "error");
         }
 
         form.addEventListener("submit", async function (event) {
