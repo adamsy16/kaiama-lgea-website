@@ -56,6 +56,7 @@
             <div class="form-heading"><div><h3 id="staffFormTitle">Register staff member</h3><p>Use verified appointment and posting information.</p></div><span class="required-note">* Required</span></div>
             <input type="hidden" id="staffId">
             <div class="staff-form-grid">
+              <label>Staff login email (for personal document uploads)<input id="loginEmail" type="email" maxlength="254" placeholder="staff@example.com"></label>
               <label>Staff number *<input id="staffNumber" required maxlength="40" pattern="[A-Za-z0-9][A-Za-z0-9/_-]{2,39}" placeholder="e.g. KAI-STAFF-001"></label>
               <label>Full name *<input id="fullName" required maxlength="160" placeholder="Name as shown on official records"></label>
               <label>Staff category *<select id="staffCategory" required><option value="">Select category</option><option value="teaching">Teaching staff</option><option value="non_teaching">Non-teaching staff</option><option value="education_officer">Education officer</option></select></label>
@@ -66,10 +67,12 @@
               <label>Current school<input id="currentSchool" type="text" maxlength="180" placeholder="Type the school name"></label>
               <label class="staff-wide">LGEA office / unit (if not assigned to a school)<input id="officeUnit" maxlength="160" placeholder="e.g. Education Secretary's Office"></label>
             </div>
+            <p class="staff-privacy-note">Enter the email address the staff member uses to sign in. This links their account to their private personnel document folder.</p>
             <div class="staff-form-actions"><button class="staff-save" id="saveStaff" type="submit">Save staff record</button><button class="staff-cancel" id="cancelStaffEdit" type="button" hidden>Cancel edit</button></div>
           </form>
-          <aside class="staff-side-panel"><span class="section-label">RECORD SUMMARY</span><strong id="staffTotal">—</strong><small>Staff records visible to your role</small><div class="staff-stat-row"><span>Active staff</span><b id="staffActive">—</b></div><div class="staff-stat-row"><span>Teaching staff</span><b id="staffTeaching">—</b></div><div class="staff-stat-row"><span>Non-teaching</span><b id="staffNonTeaching">—</b></div><div class="staff-stat-row"><span>Education officers</span><b id="staffOfficers">—</b></div><p class="staff-privacy-note">Personnel information is restricted to authorised KAI-LEMS accounts. No staff personal contact or identity documents are collected in this module.</p></aside>
+          <aside class="staff-side-panel"><span class="section-label">RECORD SUMMARY</span><strong id="staffTotal">—</strong><small>Staff records visible to your role</small><div class="staff-stat-row"><span>Active staff</span><b id="staffActive">—</b></div><div class="staff-stat-row"><span>Teaching staff</span><b id="staffTeaching">—</b></div><div class="staff-stat-row"><span>Non-teaching</span><b id="staffNonTeaching">—</b></div><div class="staff-stat-row"><span>Education officers</span><b id="staffOfficers">—</b></div><p class="staff-privacy-note">Personnel information and uploaded identity documents are restricted to the staff member and authorised officers.</p></aside>
         </div>
+        <div class="staff-records-panel"><h3>Personnel documents</h3><p>Staff can upload certificates and official employment documents through their secure staff account.</p><a class="staff-signin" href="staff-documents.html">Open personnel document centre →</a></div>
         <div id="staffRecordsPanel" class="staff-records-panel">
           <div class="staff-records-heading"><div><h3>Personnel records</h3><p>Search by name, staff number, designation or school.</p></div><label class="staff-search"><span class="visually-hidden">Search staff records</span><input id="staffSearch" type="search" placeholder="Search staff records…"></label></div>
           <div class="staff-table-wrap"><table><thead><tr><th>Staff member</th><th>Category</th><th>Designation</th><th>Current posting</th><th>Status</th><th>Action</th></tr></thead><tbody id="staffRows"><tr><td colspan="6">Loading staff records…</td></tr></tbody></table></div>
@@ -107,7 +110,7 @@
     }
     async function loadStaff(){
       $("staffRows").innerHTML='<tr><td colspan="6">Loading staff records…</td></tr>';
-      const {data,error}=await client.from("staff_records").select("id,staff_number,full_name,staff_category,designation,employment_status,qualification,appointment_date,current_school_name,office_unit").order("full_name");
+      const {data,error}=await client.from("staff_records").select("id,staff_number,full_name,staff_category,designation,employment_status,qualification,appointment_date,current_school_name,office_unit,login_email").order("full_name");
       if(error){$("staffRows").innerHTML='<tr><td colspan="6">Staff records could not be loaded.</td></tr>';showMessage("Could not load staff records: "+error.message,true);return;}
       records=data||[];
       renderRows();
@@ -117,13 +120,13 @@
     }
     function editStaff(id){
       const r=records.find(x=>x.id===id);if(!r)return;
-      $("staffId").value=r.id;$("staffNumber").value=r.staff_number;$("fullName").value=r.full_name;$("staffCategory").value=r.staff_category;$("designation").value=r.designation;$("employmentStatus").value=r.employment_status;$("qualification").value=r.qualification||"";$("appointmentDate").value=r.appointment_date||"";$("currentSchool").value=r.current_school_name||"";$("officeUnit").value=r.office_unit||"";
+      $("staffId").value=r.id;$("loginEmail").value=r.login_email||"";$("staffNumber").value=r.staff_number;$("fullName").value=r.full_name;$("staffCategory").value=r.staff_category;$("designation").value=r.designation;$("employmentStatus").value=r.employment_status;$("qualification").value=r.qualification||"";$("appointmentDate").value=r.appointment_date||"";$("currentSchool").value=r.current_school_name||"";$("officeUnit").value=r.office_unit||"";
       $("staffFormTitle").textContent="Edit staff record";$("saveStaff").textContent="Update staff record";$("cancelStaffEdit").hidden=false;$("staffForm").scrollIntoView({behavior:"smooth",block:"start"});
     }
     $("staffForm").addEventListener("submit",async e=>{
       e.preventDefault();if(!canWrite)return;
       const id=$("staffId").value,schoolName=$("currentSchool").value.trim();
-      const payload={staff_number:$("staffNumber").value.trim(),full_name:$("fullName").value.trim(),staff_category:$("staffCategory").value,designation:$("designation").value.trim(),employment_status:$("employmentStatus").value,qualification:$("qualification").value.trim()||null,appointment_date:$("appointmentDate").value||null,current_school_id:null,current_school_name:schoolName||null,office_unit:schoolName?null:($("officeUnit").value.trim()||null)};
+      const payload={login_email:$("loginEmail").value.trim().toLowerCase()||null,staff_number:$("staffNumber").value.trim(),full_name:$("fullName").value.trim(),staff_category:$("staffCategory").value,designation:$("designation").value.trim(),employment_status:$("employmentStatus").value,qualification:$("qualification").value.trim()||null,appointment_date:$("appointmentDate").value||null,current_school_id:null,current_school_name:schoolName||null,office_unit:schoolName?null:($("officeUnit").value.trim()||null)};
       $("saveStaff").disabled=true;$("saveStaff").textContent="Saving…";
       const result=id?await client.from("staff_records").update(payload).eq("id",id).select("id").single():await client.from("staff_records").insert(payload).select("id").single();
       $("saveStaff").disabled=false;$("saveStaff").textContent=id?"Update staff record":"Save staff record";
