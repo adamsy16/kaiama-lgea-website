@@ -48,7 +48,7 @@
 
         <a class="secondary" id="forgotLink" href="#">Forgot your password?</a>
         <div id="message" class="message hidden" role="status" aria-live="polite"></div>
-        <button id="logoutButton" class="hidden" type="button">Sign Out</button>
+        <button id="logoutButton" class="hidden" type="button">Sign Out</button>\n        <a id="teacherPortalLink" class="home-link hidden" href="pages/teacher-portal.html">Open Teacher Portal</a>
         <a class="secondary" href="../index.html">Return to public homepage</a>
         <p class="security">Your account role is checked against a protected database profile. Private records remain unavailable until the relevant role permissions and workflows are implemented.</p>
     </main>
@@ -68,7 +68,7 @@
         const loginButton = document.getElementById("loginButton");
         const logoutButton = document.getElementById("logoutButton");
         const message = document.getElementById("message");
-        const forgotLink = document.getElementById("forgotLink");
+        const forgotLink = document.getElementById("forgotLink");\n        const teacherPortalLink = document.getElementById("teacherPortalLink");
 
         function showMessage(text, kind) {
             message.textContent = text;
@@ -133,11 +133,18 @@
                 auditor: "Auditor"
             };
             const roleName = roleNames[profile.role] || "Assigned role";
-            showMessage(
-                "You are signed in as " + data.session.user.email +
-                ". Your " + roleName + " role has been verified. The operational dashboard and private records will remain restricted until their individual permissions and secure workflows are completed.",
-                "success"
-            );
+            showMessage("You are signed in as " + data.session.user.email + ". Your " + roleName + " account is active.", "success");
+            const { data: linkedStaff, error: staffError } = await supabaseClient
+                .from("staff_records")
+                .select("id")
+                .eq("login_email", data.session.user.email)
+                .eq("staff_category", "teaching")
+                .limit(2);
+            if (!staffError && linkedStaff && linkedStaff.length === 1) {
+                teacherPortalLink.classList.remove("hidden");
+            } else {
+                teacherPortalLink.classList.add("hidden");
+            }
         }
 
         form.addEventListener("submit", async function (event) {
