@@ -63,7 +63,7 @@
               <label>Employment status *<select id="employmentStatus" required><option value="active">Active</option><option value="on_leave">On leave</option><option value="suspended">Suspended</option><option value="retired">Retired</option><option value="resigned">Resigned</option><option value="terminated">Terminated</option></select></label>
               <label>Qualification<input id="qualification" maxlength="240" placeholder="Highest relevant qualification"></label>
               <label>Appointment date<input id="appointmentDate" type="date"></label>
-              <label>Current school<select id="currentSchool"><option value="">No school selected</option></select></label>
+              <label>Current school<input id="currentSchool" type="text" maxlength="180" placeholder="Type the school name"></label>
               <label class="staff-wide">LGEA office / unit (if not assigned to a school)<input id="officeUnit" maxlength="160" placeholder="e.g. Education Secretary's Office"></label>
             </div>
             <div class="staff-form-actions"><button class="staff-save" id="saveStaff" type="submit">Save staff record</button><button class="staff-cancel" id="cancelStaffEdit" type="button" hidden>Cancel edit</button></div>
@@ -94,10 +94,10 @@
     let records=[],schools=[],canWrite=false;
     function esc(value){return String(value??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
     function showMessage(value,isError){$("staffMessage").textContent=value;$("staffMessage").className="staff-message "+(isError?"error":"success");$("staffMessage").hidden=false;}
-    function posting(r){return r.school_name||r.office_unit||"Not assigned";}
+    function posting(r){return r.current_school_name||r.office_unit||"Not assigned";}
     function renderRows(){
       const q=$("staffSearch").value.trim().toLowerCase();
-      const list=records.filter(r=>[r.full_name,r.staff_number,r.designation,r.school_name,r.office_unit].filter(Boolean).join(" ").toLowerCase().includes(q));
+      const list=records.filter(r=>[r.full_name,r.staff_number,r.designation,r.current_school_name,r.office_unit].filter(Boolean).join(" ").toLowerCase().includes(q));
       $("staffTotal").textContent=records.length;
       $("staffActive").textContent=records.filter(r=>r.employment_status==="active").length;
       $("staffTeaching").textContent=records.filter(r=>r.staff_category==="teaching").length;
@@ -105,17 +105,11 @@
       $("staffOfficers").textContent=records.filter(r=>r.staff_category==="education_officer").length;
       $("staffRows").innerHTML=list.length?list.map(r=>'<tr><td><strong>'+esc(r.full_name)+'</strong><small>'+esc(r.staff_number)+'</small></td><td>'+esc(categoryNames[r.staff_category]||r.staff_category)+'</td><td>'+esc(r.designation)+'</td><td>'+esc(posting(r))+'</td><td><span class="staff-status-pill status-'+esc(r.employment_status)+'">'+esc(statusNames[r.employment_status]||r.employment_status)+'</span></td><td>'+(canWrite?'<button class="staff-edit" data-edit="'+esc(r.id)+'" type="button">Edit</button>':"View only")+'</td></tr>').join(""):'<tr><td colspan="6">No staff records found.</td></tr>';
     }
-    async function loadSchools(){
-      const {data,error}=await client.from("schools").select("id,school_name").order("school_name");
-      if(error){showMessage("School list could not be loaded. You can still save staff without a school assignment. "+error.message,true);return;}
-      schools=data||[];
-      $("currentSchool").innerHTML='<option value="">No school selected</option>'+schools.map(s=>'<option value="'+esc(s.id)+'">'+esc(s.school_name)+'</option>').join("");
-    }
     async function loadStaff(){
       $("staffRows").innerHTML='<tr><td colspan="6">Loading staff records…</td></tr>';
-      const {data,error}=await client.from("staff_records").select("id,staff_number,full_name,staff_category,designation,employment_status,qualification,appointment_date,current_school_id,office_unit,schools:schools!staff_records_current_school_id_fkey(school_name)").order("full_name");
+      const {data,error}=await client.from("staff_records").select("id,staff_number,full_name,staff_category,designation,employment_status,qualification,appointment_date,current_school_name,office_unit").order("full_name");
       if(error){$("staffRows").innerHTML='<tr><td colspan="6">Staff records could not be loaded.</td></tr>';showMessage("Could not load staff records: "+error.message,true);return;}
-      records=(data||[]).map(r=>({...r,school_name:r.schools?.school_name||null}));
+      records=data||[];
       renderRows();
     }
     function resetStaffForm(){
@@ -123,13 +117,13 @@
     }
     function editStaff(id){
       const r=records.find(x=>x.id===id);if(!r)return;
-      $("staffId").value=r.id;$("staffNumber").value=r.staff_number;$("fullName").value=r.full_name;$("staffCategory").value=r.staff_category;$("designation").value=r.designation;$("employmentStatus").value=r.employment_status;$("qualification").value=r.qualification||"";$("appointmentDate").value=r.appointment_date||"";$("currentSchool").value=r.current_school_id||"";$("officeUnit").value=r.office_unit||"";
+      $("staffId").value=r.id;$("staffNumber").value=r.staff_number;$("fullName").value=r.full_name;$("staffCategory").value=r.staff_category;$("designation").value=r.designation;$("employmentStatus").value=r.employment_status;$("qualification").value=r.qualification||"";$("appointmentDate").value=r.appointment_date||"";$("currentSchool").value=r.current_school_name||"";$("officeUnit").value=r.office_unit||"";
       $("staffFormTitle").textContent="Edit staff record";$("saveStaff").textContent="Update staff record";$("cancelStaffEdit").hidden=false;$("staffForm").scrollIntoView({behavior:"smooth",block:"start"});
     }
     $("staffForm").addEventListener("submit",async e=>{
       e.preventDefault();if(!canWrite)return;
-      const id=$("staffId").value,schoolId=$("currentSchool").value||null;
-      const payload={staff_number:$("staffNumber").value.trim(),full_name:$("fullName").value.trim(),staff_category:$("staffCategory").value,designation:$("designation").value.trim(),employment_status:$("employmentStatus").value,qualification:$("qualification").value.trim()||null,appointment_date:$("appointmentDate").value||null,current_school_id:schoolId,office_unit:schoolId?null:($("officeUnit").value.trim()||null)};
+      const id=$("staffId").value,schoolName=$("currentSchool").value.trim();
+      const payload={staff_number:$("staffNumber").value.trim(),full_name:$("fullName").value.trim(),staff_category:$("staffCategory").value,designation:$("designation").value.trim(),employment_status:$("employmentStatus").value,qualification:$("qualification").value.trim()||null,appointment_date:$("appointmentDate").value||null,current_school_id:null,current_school_name:schoolName||null,office_unit:schoolName?null:($("officeUnit").value.trim()||null)};
       $("saveStaff").disabled=true;$("saveStaff").textContent="Saving…";
       const result=id?await client.from("staff_records").update(payload).eq("id",id).select("id").single():await client.from("staff_records").insert(payload).select("id").single();
       $("saveStaff").disabled=false;$("saveStaff").textContent=id?"Update staff record":"Save staff record";
@@ -149,7 +143,7 @@
       if(!allowed.includes(profile.role)){$("staffAccessDenied").hidden=false;$("staffRecordsPanel")?.setAttribute("hidden","");return;}
       canWrite=writable.includes(profile.role);
       if(canWrite){$("staffForm").hidden=false;}else{showMessage("Your role has read-only access to staff records. Contact a Super Admin or LGEA Administrator for changes.",false);}
-      await loadSchools();await loadStaff();
+      await loadStaff();
     }
     init();
   })();
