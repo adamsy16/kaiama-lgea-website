@@ -325,3 +325,13 @@ footer h3 {
         align-items: flex-start;
     }
 }
+
+.service-link {
+    display: inline-block;
+    margin-top: 14px;
+    color: var(--green);
+    font-size: 13px;
+    font-weight: 700;
+    text-decoration: none;
+}
+.service-link:hover { text-decoration: underline; }
