@@ -1,0 +1,30 @@
+.movement-hero{padding:88px 0;color:#fff;background:linear-gradient(110deg,rgba(10,35,67,.97),rgba(15,65,105,.88))}
+.movement-eyebrow{color:#a9e6c3;font-size:12px;font-weight:700;letter-spacing:2px}
+.movement-hero h1{max-width:850px;margin:16px 0;font-size:clamp(34px,5vw,52px);line-height:1.15}
+.movement-hero p{max-width:760px;color:#e1eaf4;font-size:17px}
+.movement-intro{max-width:850px}
+.movement-cards{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin:34px 0 50px}
+.movement-cards article{padding:25px 22px;border:1px solid #e2e8f0;border-radius:12px;background:#fff;box-shadow:0 8px 25px rgba(16,43,80,.05)}
+.movement-icon{display:grid;place-items:center;width:42px;height:42px;border-radius:10px;background:#edf7f1;color:#176c40;font-size:25px;font-weight:700}
+.movement-cards h3{margin:13px 0 7px;color:#102b50;font-size:19px}
+.movement-cards p,.field-grid p{font-size:14px}
+.movement-tag{display:inline-block;margin-top:16px;color:#176c40;font-size:12px;font-weight:700}
+.movement-panel{margin-top:28px;padding:30px;border:1px solid #e2e8f0;border-radius:12px;background:#f8fafc}
+.movement-panel h2{font-size:25px}
+.field-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:0 24px;margin-top:18px}
+.field-grid>div{padding:17px 0;border-bottom:1px solid #e2e8f0}
+.field-grid strong{color:#102b50;font-size:15px}
+.field-grid p{margin-top:4px}
+.process-panel ol{list-style:none;counter-reset:flow;margin-top:22px}
+.process-panel li{counter-increment:flow;position:relative;margin-left:13px;padding:0 0 22px 48px;border-left:2px solid #d7e4ef}
+.process-panel li:last-child{padding-bottom:0;border-left-color:transparent}
+.process-panel li:before{content:counter(flow);position:absolute;left:-15px;top:0;width:28px;height:28px;display:grid;place-items:center;border-radius:50%;background:#174b83;color:#fff;font-size:13px;font-weight:700}
+.process-panel li strong,.process-panel li span{display:block}
+.process-panel li strong{color:#102b50}
+.process-panel li span{margin-top:3px;font-size:14px}
+.movement-warning{margin-top:26px;padding:22px;border-left:4px solid #b7791f;background:#fff8e8}
+.movement-warning h3{margin-bottom:6px;color:#744210}
+.movement-warning p{font-size:14px}
+.movement-back{margin-top:24px}
+@media(max-width:850px){.movement-cards{grid-template-columns:1fr}.field-grid{grid-template-columns:1fr}}
+@media(max-width:600px){.movement-hero{padding:65px 0}.movement-panel{padding:21px}.movement-panel h2{font-size:22px}}
