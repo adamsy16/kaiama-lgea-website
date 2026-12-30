@@ -8,13 +8,13 @@
 </style>
 </head>
 <body>
-<header class="top"><div class="topin"><a class="brand" href="../index.html">KAIAMA LGEA<small>Education Management System</small></a><nav class="nav"><a href="officer-dashboard.html">Officer Dashboard</a><a href="finance-supplies.html">Department</a></nav></div></header>
+<header class="top"><div class="topin"><a class="brand" href="../index.html">KAIAMA LGEA<small>Education Management System</small></a><nav class="nav"><a href="officer-dashboard.html">Officer Dashboard</a><a href="finance-supplies.html">Department</a><a href="schools.html">School Registry</a></nav></div></header>
 <main>
 <section class="hero"><small>KAI-LEMS · AUTHORISED WORKSPACE</small><h1 id="pageTitle">Department Records</h1><p id="pageIntro">Secure department records and review workspace.</p></section>
 <section id="signin" class="panel"><h2>Sign in required</h2><p class="hint">This workspace contains restricted authority and school records. Sign in with your authorised KAI-LEMS account.</p><a href="../login.html">Go to staff sign in →</a></section>
 <section id="denied" class="panel" hidden><h2>Access not enabled</h2><p class="hint" id="deniedText">Your account does not have permission to open this workspace.</p></section>
 <section id="workspace" hidden>
-<div class="panel"><h2>Record entry</h2><p class="hint" id="formHint">Complete the fields and save the record.</p>
+<div class="panel"><h2>Record entry</h2><p class="hint" id="formHint">Complete the fields and save the record.</p><p class="hint" id="schoolRegistryHelp" hidden>No schools have been registered yet. An authorised Super Admin or LGEA Administrator must register schools first. <a href="schools.html">Open School Management →</a></p>
 <form id="recordForm"><div class="grid" id="formFields"></div><div><button id="saveBtn" type="submit">Save record</button><button class="secondary" id="resetBtn" type="reset">Clear form</button></div></form><div id="message" class="message" role="status" aria-live="polite" hidden></div></div>
 <div class="panel"><h2>Records register</h2><p class="hint" id="registerHint">Records available to your account.</p><div class="tablewrap"><table><thead id="tableHead"></thead><tbody id="tableRows"><tr><td>Loading records…</td></tr></tbody></table></div></div>
 </section>
@@ -39,6 +39,8 @@ function notify(t,type){$("message").textContent=t;$("message").className="messa
 function field(id,label,type="text",required=true,wide=false,options=null){let html='<label'+(wide?' class="wide"':'')+'>'+label;if(type==="select"){html+='<select id="'+id+'" '+(required?'required':'')+'><option value="">Select…</option>'+options.map(o=>'<option value="'+esc(o.value)+'">'+esc(o.label)+'</option>').join("")+'</select>';}else if(type==="textarea"){html+='<textarea id="'+id+'" '+(required?'required':'')+'></textarea>';}else{html+='<input id="'+id+'" type="'+type+'" '+(required?'required':'')+(type==="number"?' min="0" step="1"':'')+'>';}return html+'</label>';}
 function renderForm(){
  const f=$("formFields");
+ const registryHelp=$("schoolRegistryHelp");
+ if(registryHelp)registryHelp.hidden=schools.length>0;
  if(config.kind==="finance"){
   f.innerHTML=field("recordType","Record type","select",true,false,[{value:"budget_allocation",label:"Budget allocation"},{value:"expenditure",label:"Expenditure"}])+field("fiscalYear","Financial year")+field("title","Record title")+field("amount","Amount (₦)","number")+field("fundingSource","Funding source", "text",false)+field("reference","Reference number","text",false)+field("school","Related school","select",false,false,[{value:"",label:"Not linked to one school"},...schools.map(s=>({value:s.id,label:s.school_name}))])+field("description","Purpose / details","textarea",true,true);
   $("formHint").textContent=canWrite?"Enter the financial record and submit it for review. This workspace records allocations and expenditure; it does not transfer or pay money.":"Your role can review finance records but cannot create them.";
@@ -47,6 +49,7 @@ function renderForm(){
   const category=moduleKey==="education_programme"?"Programme type":moduleKey==="learning_support"?"Support area":"Activity type";
   f.innerHTML=field("school","School","select",true,false,schools.map(s=>({value:s.id,label:s.school_name})))+field("title",title)+field("category",category)+field("academicYear","Academic year")+field("period","Reporting period","select",true,false,[{value:"term_1",label:"Term 1"},{value:"term_2",label:"Term 2"},{value:"term_3",label:"Term 3"},{value:"annual",label:"Annual"}])+field("startDate","Start date","date",false)+field("endDate","End date","date",false)+field("boys","Boys / male participants","number")+field("girls","Girls / female participants","number")+field("description","Description","textarea",true,true)+field("actionTaken","Support provided / action taken","textarea",false,true);
   $("formHint").textContent=canWrite?"Record school-level activity. Use totals only; do not enter pupil names or sensitive individual information.":"Your role has read-only access to this register.";
+  const schoolSelect=$("school");if(schoolSelect&&!schools.length){schoolSelect.innerHTML="<option value=\"\">No registered schools available</option>";schoolSelect.disabled=true;}
  }
  $("recordForm").hidden=!canWrite;
 }
