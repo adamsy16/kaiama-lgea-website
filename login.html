@@ -128,6 +128,24 @@
                 return;
             }
 
+            if (profile.role === "staff_member") {
+                const { data: linkedStaff, error: staffError } = await supabaseClient
+                    .from("staff_records")
+                    .select("id")
+                    .ilike("login_email", data.session.user.email)
+                    .limit(2);
+                if (staffError) {
+                    showMessage("Your account is active, but your staff record could not be checked. Please contact the system administrator.", "error");
+                    return;
+                }
+                if (linkedStaff && linkedStaff.length === 1) {
+                    window.location.href = "pages/staff-documents.html";
+                    return;
+                }
+                showMessage("Your staff account is active, but its email is not linked to exactly one staff record. Ask the LGEA Administrator to check the Login Email on your personnel record.", "error");
+                return;
+            }
+
             if (profile.role === "school_head") {
                 window.location.href = "pages/school-head-portal.html";
                 return;
