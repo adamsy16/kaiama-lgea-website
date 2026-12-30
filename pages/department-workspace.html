@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#102b50">
+<title>Department Workspace | KAI-LEMS</title>
+<style>
+:root{--navy:#102b50;--blue:#174b83;--green:#18864b;--ink:#243449;--muted:#64748b;--line:#e2e8f0;--bg:#f3f6fa}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:Arial,Helvetica,sans-serif}.top{background:var(--navy);color:#fff}.topin,main{max-width:1120px;margin:auto}.topin{padding:15px 18px;display:flex;align-items:center;justify-content:space-between;gap:12px}.brand{color:#fff;text-decoration:none;font-weight:700}.brand small{display:block;color:#cbd5e1;font-weight:400;margin-top:4px}.nav{display:flex;gap:8px;flex-wrap:wrap}.nav a{color:#fff;text-decoration:none;border:1px solid #ffffff70;border-radius:7px;padding:9px 11px;font-size:13px}main{padding:25px 18px 50px}.hero{background:linear-gradient(115deg,#102b50,#1b568b);color:#fff;border-radius:13px;padding:25px}.hero small{color:#b9d9c7;font-weight:700;letter-spacing:1px}.hero h1{margin:9px 0;font-size:clamp(24px,4vw,32px)}.hero p{margin:0;line-height:1.6;color:#e1eaf3;max-width:760px}.panel{background:#fff;border:1px solid var(--line);border-radius:11px;padding:18px;margin-top:17px}.panel h2{margin:0 0 7px;color:var(--navy);font-size:19px}.hint{font-size:13px;line-height:1.6;color:var(--muted);margin:0 0 15px}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}.wide{grid-column:1/-1}label{display:block;font-size:13px;font-weight:700;color:#334155}input,select,textarea{width:100%;margin-top:7px;padding:11px;border:1px solid #cbd5e1;border-radius:7px;background:#fff;color:var(--ink);font:14px Arial;min-height:42px}textarea{min-height:95px;resize:vertical}button{background:var(--green);color:#fff;border:0;border-radius:7px;padding:10px 14px;font-weight:700;cursor:pointer;margin:8px 6px 0 0}button.secondary{background:#64748b}button.danger{background:#9f1239}button:disabled{opacity:.6;cursor:wait}.message{padding:12px 14px;border-radius:8px;margin-top:14px;background:#eff6ff;color:#1e40af;font-size:13px;line-height:1.5}.message.error{background:#fff1f2;color:#9f1239}.message.ok{background:#ecfdf3;color:#166534}.tablewrap{overflow-x:auto}table{width:100%;border-collapse:collapse;min-width:760px}th,td{text-align:left;padding:11px 9px;border-bottom:1px solid var(--line);font-size:13px;vertical-align:top}th{background:#f8fafc;color:#53657a}.pill{display:inline-block;padding:4px 8px;border-radius:30px;background:#eef2f7;color:#334155;font-size:11px;font-weight:700;text-transform:capitalize}.muted{color:var(--muted)}.access{font-size:12px;color:#cbd5e1}.empty{padding:20px;text-align:center;color:var(--muted)}[hidden]{display:none!important}@media(max-width:620px){.topin{padding:12px 14px;align-items:flex-start;flex-wrap:wrap}.nav{width:100%}.nav a{flex:1;text-align:center}main{padding:15px 12px 35px}.hero{padding:21px 17px}.panel{padding:14px}.grid{grid-template-columns:1fr}.wide{grid-column:auto}}
+</style>
+</head>
+<body>
+<header class="top"><div class="topin"><a class="brand" href="../index.html">KAIAMA LGEA<small>Education Management System</small></a><nav class="nav"><a href="officer-dashboard.html">Officer Dashboard</a><a href="finance-supplies.html">Department</a></nav></div></header>
+<main>
+<section class="hero"><small>KAI-LEMS · AUTHORISED WORKSPACE</small><h1 id="pageTitle">Department Records</h1><p id="pageIntro">Secure department records and review workspace.</p></section>
+<section id="signin" class="panel"><h2>Sign in required</h2><p class="hint">This workspace contains restricted authority and school records. Sign in with your authorised KAI-LEMS account.</p><a href="../login.html">Go to staff sign in →</a></section>
+<section id="denied" class="panel" hidden><h2>Access not enabled</h2><p class="hint" id="deniedText">Your account does not have permission to open this workspace.</p></section>
+<section id="workspace" hidden>
+<div class="panel"><h2>Record entry</h2><p class="hint" id="formHint">Complete the fields and save the record.</p>
+<form id="recordForm"><div class="grid" id="formFields"></div><div><button id="saveBtn" type="submit">Save record</button><button class="secondary" id="resetBtn" type="reset">Clear form</button></div></form><div id="message" class="message" role="status" aria-live="polite" hidden></div></div>
+<div class="panel"><h2>Records register</h2><p class="hint" id="registerHint">Records available to your account.</p><div class="tablewrap"><table><thead id="tableHead"></thead><tbody id="tableRows"><tr><td>Loading records…</td></tr></tbody></table></div></div>
+</section>
+</main>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>
+(function(){
+const db=window.supabase.createClient("https://qjimylgggzriddpflrlv.supabase.co","sb_publishable_tmJV1CklTlh3eTAlZxta8w_8QhJyGAr",{auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:true}});
+const $=id=>document.getElementById(id);
+const params=new URLSearchParams(location.search);
+const moduleKey=params.get("module")||"";
+const configs={
+ finance:{title:"Finance Administration & Budget Records",intro:"Record budget allocations and expenditure entries, then submit them for authorised review.",table:"finance_records",kind:"finance",read:["super_admin","lgea_administrator","education_officer","data_reporting_officer","auditor"],write:["super_admin","lgea_administrator"],review:["super_admin","lgea_administrator"]},
+ education_programme:{title:"Education Programmes",intro:"Register education programmes, their target groups, delivery periods and participation totals.",table:"department_activity_records",kind:"activity",read:["super_admin","lgea_administrator","education_officer","data_reporting_officer","auditor","school_head"],write:["super_admin","lgea_administrator","education_officer","school_head"],review:["super_admin","lgea_administrator","education_officer"]},
+ learning_support:{title:"Learning Support",intro:"Record school-level learning support activities and aggregate learner participation without collecting pupil names.",table:"department_activity_records",kind:"activity",read:["super_admin","lgea_administrator","education_officer","data_reporting_officer","auditor","school_head"],write:["super_admin","lgea_administrator","education_officer","school_head"],review:["super_admin","lgea_administrator","education_officer"]},
+ pupil_participation:{title:"Pupil Participation",intro:"Record pupil participation in school activities using aggregated counts for boys and girls.",table:"department_activity_records",kind:"activity",read:["super_admin","lgea_administrator","education_officer","data_reporting_officer","auditor","school_head"],write:["super_admin","lgea_administrator","education_officer","school_head"],review:["super_admin","lgea_administrator","education_officer"]}
+};
+const config=configs[moduleKey];
+let user=null,role=null,schools=[],records=[],canWrite=false,canReview=false;
+function esc(v){return String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
+function notify(t,type){$("message").textContent=t;$("message").className="message"+(type?" "+type:"");$("message").hidden=false;}
+function field(id,label,type="text",required=true,wide=false,options=null){let html='<label'+(wide?' class="wide"':'')+'>'+label;if(type==="select"){html+='<select id="'+id+'" '+(required?'required':'')+'><option value="">Select…</option>'+options.map(o=>'<option value="'+esc(o.value)+'">'+esc(o.label)+'</option>').join("")+'</select>';}else if(type==="textarea"){html+='<textarea id="'+id+'" '+(required?'required':'')+'></textarea>';}else{html+='<input id="'+id+'" type="'+type+'" '+(required?'required':'')+(type==="number"?' min="0" step="1"':'')+'>';}return html+'</label>';}
+function renderForm(){
+ const f=$("formFields");
+ if(config.kind==="finance"){
+  f.innerHTML=field("recordType","Record type","select",true,false,[{value:"budget_allocation",label:"Budget allocation"},{value:"expenditure",label:"Expenditure"}])+field("fiscalYear","Financial year")+field("title","Record title")+field("amount","Amount (₦)","number")+field("fundingSource","Funding source", "text",false)+field("reference","Reference number","text",false)+field("school","Related school","select",false,false,[{value:"",label:"Not linked to one school"},...schools.map(s=>({value:s.id,label:s.school_name}))])+field("description","Purpose / details","textarea",true,true);
+  $("formHint").textContent=canWrite?"Enter the financial record and submit it for review. This workspace records allocations and expenditure; it does not transfer or pay money.":"Your role can review finance records but cannot create them.";
+ }else{
+  const title=moduleKey==="education_programme"?"Programme name":moduleKey==="learning_support"?"Support activity":"Participation activity";
+  const category=moduleKey==="education_programme"?"Programme type":moduleKey==="learning_support"?"Support area":"Activity type";
+  f.innerHTML=field("school","School","select",true,false,schools.map(s=>({value:s.id,label:s.school_name})))+field("title",title)+field("category",category)+field("academicYear","Academic year")+field("period","Reporting period","select",true,false,[{value:"term_1",label:"Term 1"},{value:"term_2",label:"Term 2"},{value:"term_3",label:"Term 3"},{value:"annual",label:"Annual"}])+field("startDate","Start date","date",false)+field("endDate","End date","date",false)+field("boys","Boys / male participants","number")+field("girls","Girls / female participants","number")+field("description","Description","textarea",true,true)+field("actionTaken","Support provided / action taken","textarea",false,true);
+  $("formHint").textContent=canWrite?"Record school-level activity. Use totals only; do not enter pupil names or sensitive individual information.":"Your role has read-only access to this register.";
+ }
+ $("recordForm").hidden=!canWrite;
+}
+function schoolName(id){return schools.find(s=>s.id===id)?.school_name||"—";}
+function renderRows(){
+ const head=$("tableHead"),body=$("tableRows");
+ if(config.kind==="finance"){
+  head.innerHTML="<tr><th>Type</th><th>Financial year</th><th>Record</th><th>Amount</th><th>School</th><th>Status</th><th>Action</th></tr>";
+  body.innerHTML=records.length?records.map(r=>'<tr><td>'+esc(r.record_type.replace("_"," "))+'</td><td>'+esc(r.fiscal_year)+'</td><td><strong>'+esc(r.title)+'</strong><br><span class="muted">'+esc(r.description)+'</span></td><td>₦'+Number(r.amount_ngn).toLocaleString("en-NG",{minimumFractionDigits:2})+'</td><td>'+esc(schoolName(r.school_id))+'</td><td><span class="pill">'+esc(r.status)+'</span></td><td>'+((canReview&&r.status==="submitted")?'<button data-review="approved" data-id="'+r.id+'">Approve</button><button class="danger" data-review="rejected" data-id="'+r.id+'">Reject</button>':"—")+'</td></tr>').join(""):'<tr><td colspan="7" class="empty">No finance records are available.</td></tr>';
+ }else{
+  head.innerHTML="<tr><th>School</th><th>Record</th><th>Year / period</th><th>Participants</th><th>Status</th><th>Action</th></tr>";
+  body.innerHTML=records.length?records.map(r=>'<tr><td>'+esc(schoolName(r.school_id))+'</td><td><strong>'+esc(r.title)+'</strong><br><span class="muted">'+esc(r.category)+' · '+esc(r.description)+'</span></td><td>'+esc(r.academic_year)+'<br>'+esc(r.reporting_period.replace("_"," "))+'</td><td>Boys: '+r.participants_boys+'<br>Girls: '+r.participants_girls+'<br>Total: '+(r.participants_boys+r.participants_girls)+'</td><td><span class="pill">'+esc(r.status)+'</span></td><td>'+((canReview&&r.status==="submitted")?'<button data-review="approved" data-id="'+r.id+'">Approve</button><button class="danger" data-review="returned" data-id="'+r.id+'">Return</button>':"—")+'</td></tr>').join(""):'<tr><td colspan="6" class="empty">No records are available.</td></tr>';
+ }
+}
+async function loadSchools(){
+ let q=db.from("schools").select("id,school_name,school_code").order("school_name");
+ if(role==="school_head"){
+  const {data:a,error}=await db.from("school_head_assignments").select("school_id").eq("user_id",user.id).eq("is_active",true);
+  if(error)throw error;const ids=(a||[]).map(x=>x.school_id);if(!ids.length){schools=[];return;}q=q.in("id",ids);
+ }
+ const {data,error}=await q;if(error)throw error;schools=data||[];
+}
+async function loadRecords(){
+ $("tableRows").innerHTML='<tr><td>Loading records…</td></tr>';
+ let q=db.from(config.table).select("*").order("created_at",{ascending:false}).limit(500);
+ if(config.kind==="activity")q=q.eq("module_type",moduleKey);
+ const {data,error}=await q;if(error)throw error;records=data||[];renderRows();
+}
+async function saveRecord(e){
+ e.preventDefault();if(!canWrite)return;
+ const b=$("saveBtn");b.disabled=true;
+ let payload;
+ if(config.kind==="finance"){
+  payload={record_type:$("recordType").value,fiscal_year:$("fiscalYear").value.trim(),title:$("title").value.trim(),amount_ngn:Number($("amount").value),funding_source:$("fundingSource").value.trim()||null,reference_number:$("reference").value.trim()||null,school_id:$("school").value||null,description:$("description").value.trim(),status:"submitted"};
+ }else{
+  payload={module_type:moduleKey,school_id:$("school").value,title:$("title").value.trim(),category:$("category").value.trim(),academic_year:$("academicYear").value.trim(),reporting_period:$("period").value,start_date:$("startDate").value||null,end_date:$("endDate").value||null,description:$("description").value.trim(),participants_boys:Number($("boys").value),participants_girls:Number($("girls").value),action_taken:$("actionTaken").value.trim()||null,status:"submitted"};
+ }
+ const {error}=await db.from(config.table).insert(payload);
+ b.disabled=false;
+ if(error){notify("Could not save the record: "+error.message,"error");return;}
+ $("recordForm").reset();notify("Record submitted successfully for authorised review.","ok");await loadRecords();
+}
+async function reviewRecord(id,status){
+ const promptText=status==="approved"?"Optional approval note:":"Enter the reason for returning or rejecting this record:";
+ const note=window.prompt(promptText);if(note===null)return;
+ if(status!=="approved"&&!note.trim()){notify("A review note is required for this action.","error");return;}
+ const {error}=await db.from(config.table).update({status,review_note:note.trim()||null,reviewed_by:user.id,reviewed_at:new Date().toISOString(),updated_at:new Date().toISOString()}).eq("id",id).eq("status","submitted");
+ if(error){notify("Review action failed: "+error.message,"error");return;}
+ notify("Record review saved.","ok");await loadRecords();
+}
+async function init(){
+ if(!config){$("signin").hidden=true;$("denied").hidden=false;$("deniedText").textContent="This module link is not recognised. Return to your department page.";return;}
+ $("pageTitle").textContent=config.title;$("pageIntro").textContent=config.intro;
+ const {data:{session},error:se}=await db.auth.getSession();if(se||!session)return;
+ user=session.user;
+ const {data:p,error:pe}=await db.from("user_profiles").select("role,is_active").eq("user_id",user.id).maybeSingle();
+ if(pe||!p||!p.is_active||!config.read.includes(p.role)){$("signin").hidden=true;$("denied").hidden=false;return;}
+ role=p.role;canWrite=config.write.includes(role);canReview=config.review.includes(role);
+ if(config.kind==="finance"&&role==="school_head"){$("signin").hidden=true;$("denied").hidden=false;return;}
+ $("signin").hidden=true;$("workspace").hidden=false;
+ try{await loadSchools();renderForm();await loadRecords();}catch(e){notify("Workspace could not load: "+e.message,"error");}
+}
+$("recordForm").addEventListener("submit",saveRecord);
+$("resetBtn").addEventListener("click",()=>{$("message").hidden=true;});
+$("tableRows").addEventListener("click",e=>{const b=e.target.closest("[data-review]");if(b)reviewRecord(b.dataset.id,b.dataset.review);});
+init();
+})();
+</script>
+</body>
+</html>
