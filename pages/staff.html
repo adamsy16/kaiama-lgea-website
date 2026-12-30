@@ -137,7 +137,10 @@
     $("staffForm").addEventListener("submit",async e=>{
       e.preventDefault();if(!canWrite)return;
       const id=$("staffId").value,schoolName=$("currentSchool").value.trim();
-      const payload={login_email:$("loginEmail").value.trim().toLowerCase()||null,staff_number:$("staffNumber").value.trim(),full_name:$("fullName").value.trim(),staff_category:$("staffCategory").value,designation:$("designation").value.trim(),employment_status:$("employmentStatus").value,qualification:$("qualification").value.trim()||null,appointment_date:$("appointmentDate").value||null,current_school_id:null,current_school_name:schoolName||null,office_unit:schoolName?null:($("officeUnit").value.trim()||null)};
+      const {data:{user},error:userError}=await client.auth.getUser();
+      if(userError||!user){showMessage("Your sign-in session could not be verified. Please sign in again.",true);return;}
+      const payload={login_email:$("loginEmail").value.trim().toLowerCase()||null,staff_number:$("staffNumber").value.trim(),full_name:$("fullName").value.trim(),staff_category:$("staffCategory").value,designation:$("designation").value.trim(),employment_status:$("employmentStatus").value,qualification:$("qualification").value.trim()||null,appointment_date:$("appointmentDate").value||null,current_school_id:null,current_school_name:schoolName||null,office_unit:schoolName?null:($("officeUnit").value.trim()||null),updated_by:user.id};
+      if(!id)payload.created_by=user.id;
       $("saveStaff").disabled=true;$("saveStaff").textContent="Saving…";
       const result=id?await client.from("staff_records").update(payload).eq("id",id).select("id").single():await client.from("staff_records").insert(payload).select("id").single();
       if(result.error){$("saveStaff").disabled=false;$("saveStaff").textContent=id?"Update staff record":"Save staff record";showMessage("Could not save staff record: "+result.error.message,true);return;}
