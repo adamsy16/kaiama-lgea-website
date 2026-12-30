@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#102b50"><title>Staff Welfare | KAI-LEMS</title>
+<style>
+:root{--navy:#102b50;--blue:#174b83;--green:#18864b;--ink:#243449;--muted:#64748b;--line:#e2e8f0;--bg:#f3f6fa}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:Arial,Helvetica,sans-serif}.top{background:var(--navy);color:#fff}.topin,main{max-width:1100px;margin:auto}.topin{padding:15px 18px;display:flex;align-items:center;justify-content:space-between;gap:12px}.brand{color:#fff;text-decoration:none;font-weight:700}.brand small{display:block;color:#cbd5e1;font-weight:400;margin-top:4px}.navlinks{display:flex;gap:8px;flex-wrap:wrap}.navlinks a{color:#fff;text-decoration:none;border:1px solid #ffffff70;border-radius:7px;padding:9px 11px;font-size:13px}main{padding:26px 18px 50px}.hero{background:linear-gradient(115deg,#102b50,#1b568b);color:white;border-radius:13px;padding:25px}.hero small{color:#b9d9c7;font-weight:700;letter-spacing:1px}.hero h1{margin:9px 0;font-size:clamp(24px,4vw,32px)}.hero p{margin:0;line-height:1.6;color:#e1eaf3;max-width:760px}.panel{background:#fff;border:1px solid var(--line);border-radius:11px;padding:19px;margin-top:17px}.panel h2{margin:0 0 7px;color:var(--navy);font-size:19px}.hint{font-size:13px;line-height:1.6;color:var(--muted);margin:0 0 15px}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}.wide{grid-column:1/-1}label{display:block;font-size:13px;font-weight:700;color:#334155}input,select,textarea{width:100%;margin-top:7px;padding:11px;border:1px solid #cbd5e1;border-radius:7px;background:#fff;color:var(--ink);font:14px Arial;min-height:42px}textarea{min-height:100px;resize:vertical}button{background:var(--green);color:white;border:0;border-radius:7px;padding:11px 15px;font-weight:700;cursor:pointer;margin-top:15px}button:disabled{opacity:.6;cursor:wait}.secondary{background:#64748b}.reject{background:#9f1239}.msg{padding:12px 14px;border-radius:8px;margin-top:14px;background:#eff6ff;color:#1e40af;font-size:13px;line-height:1.5}.msg.error{background:#fff1f2;color:#9f1239}.msg.ok{background:#ecfdf3;color:#166534}.tablewrap{overflow-x:auto}table{width:100%;border-collapse:collapse;min-width:720px}th,td{text-align:left;padding:11px 9px;border-bottom:1px solid var(--line);font-size:13px;vertical-align:top}th{background:#f8fafc;color:#53657a}.pill{display:inline-block;padding:5px 8px;border-radius:20px;background:#fef3c7;color:#92400e;font-size:11px;font-weight:700}.pill.approved{background:#dcfce7;color:#166534}.pill.rejected{background:#fee2e2;color:#991b1b}.actions{display:flex;gap:6px;flex-wrap:wrap}.actions button{margin:0;padding:7px 9px;font-size:12px}.empty{text-align:center;padding:22px;color:var(--muted)}[hidden]{display:none!important}footer{text-align:center;padding:18px;color:var(--muted);font-size:12px}@media(max-width:650px){.topin{align-items:flex-start;flex-direction:column}.navlinks{width:100%}.navlinks a{flex:1;text-align:center}main{padding:17px 12px 35px}.hero{padding:20px}.panel{padding:15px}.grid{grid-template-columns:1fr}.wide{grid-column:auto}}
+</style></head><body>
+<header class="top"><div class="topin"><a class="brand" href="../index.html">KAIAMA LGEA<small>Education Management System</small></a><nav class="navlinks"><a href="staff-documents.html">My Staff Portal</a><a href="officer-dashboard.html">Officer Dashboard</a></nav></div></header>
+<main><section class="hero"><small>KAI-LEMS · PERSONNEL MANAGEMENT</small><h1>Staff Welfare and Leave Management</h1><p>Submit leave requests securely, track decisions and allow authorised administrators to review requests.</p></section>
+<div id="status" class="msg" hidden role="status" aria-live="polite"></div>
+<section class="panel" id="requestPanel" hidden><h2>Submit a leave request</h2><p class="hint" id="staffInfo">Your request is linked to your own personnel record.</p>
+<form id="leaveForm"><div class="grid"><label>Leave type<select id="leaveType" required><option value="">Select leave type</option><option value="annual">Annual leave</option><option value="sick">Sick leave</option><option value="maternity">Maternity leave</option><option value="paternity">Paternity leave</option><option value="compassionate">Compassionate leave</option><option value="study">Study leave</option><option value="other">Other</option></select></label><label>Start date<input id="startDate" type="date" required></label><label>End date<input id="endDate" type="date" required></label><label class="wide">Reason for leave<textarea id="reason" minlength="10" maxlength="3000" required placeholder="Explain the reason for your request (10–3000 characters)."></textarea></label></div><button id="submitLeave" type="submit">Submit leave request</button></form></section>
+<section class="panel" id="adminPanel" hidden><h2>Leave requests for review</h2><p class="hint">Review requests submitted by linked staff. Approve or return a request with a note.</p></section>
+<section class="panel"><h2 id="listTitle">My leave requests</h2><p class="hint">Your submitted requests and their latest review status appear here.</p><div class="tablewrap"><table><thead><tr id="tableHead"><th>Leave type</th><th>Dates</th><th>Reason</th><th>Status</th><th>Administrator note</th></tr></thead><tbody id="requestRows"><tr><td colspan="5" class="empty">Loading…</td></tr></tbody></table></div></section>
+</main><footer>© <span id="year"></span> Kaiama Local Government Education Authority</footer>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script>
+(function(){
+const db=window.supabase.createClient("https://qjimylgggzriddpflrlv.supabase.co","sb_publishable_tmJV1CklTlh3eTAlZxta8w_8QhJyGAr",{auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:true}});
+const $=id=>document.getElementById(id),roles=["super_admin","lgea_administrator"],labels={annual:"Annual",sick:"Sick",maternity:"Maternity",paternity:"Paternity",compassionate:"Compassionate",study:"Study",other:"Other"};
+let user=null,staffId=null,reviewer=false;
+$("year").textContent=new Date().getFullYear();
+function msg(t,k){$("status").textContent=t;$("status").className="msg "+(k||"");$("status").hidden=false}
+function esc(s){return String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+function date(v){return v?new Date(v+"T00:00:00").toLocaleDateString():"—"}
+async function loadRequests(){
+ let query=db.from("staff_leave_requests").select("id,staff_id,leave_type,start_date,end_date,reason,status,admin_note,created_at").order("created_at",{ascending:false});
+ if(!reviewer)query=query.eq("staff_id",staffId);
+ const {data,error}=await query;
+ if(error){msg("Could not load leave requests: "+error.message,"error");return}
+ let staffNames={};
+ if(reviewer&&data.length){const ids=[...new Set(data.map(x=>x.staff_id))];const {data:people,error:pe}=await db.from("staff_records").select("id,full_name,staff_number").in("id",ids);if(pe){msg("Requests loaded, but staff names could not be retrieved: "+pe.message,"error");return}for(const p of people||[])staffNames[p.id]=p}
+ if(reviewer){$("tableHead").innerHTML="<th>Staff member</th><th>Leave type</th><th>Dates</th><th>Reason</th><th>Status</th><th>Note / action</th>";$("listTitle").textContent="All staff leave requests"}
+ $("requestRows").innerHTML=data.length?data.map(r=>{const p=staffNames[r.staff_id]||{};return '<tr>'+(reviewer?'<td><strong>'+esc(p.full_name||"Staff")+'</strong><small>'+esc(p.staff_number||"")+'</small></td>':'')+'<td>'+esc(labels[r.leave_type]||r.leave_type)+'</td><td>'+date(r.start_date)+' – '+date(r.end_date)+'</td><td>'+esc(r.reason)+'</td><td><span class="pill '+esc(r.status)+'">'+esc(r.status)+'</span></td><td>'+(reviewer&&r.status==="pending"?'<div class="actions"><button data-approve="'+esc(r.id)+'">Approve</button><button class="reject" data-reject="'+esc(r.id)+'">Return</button></div>':'')+esc(r.admin_note||"—")+'</td></tr>'}).join(""):'<tr><td colspan="'+(reviewer?6:5)+'" class="empty">No leave requests have been submitted yet.</td></tr>';
+}
+async function init(){
+ const {data:{session},error:se}=await db.auth.getSession();if(se||!session){msg("Please sign in with your authorised KAI-LEMS account.","error");$("requestRows").innerHTML='<tr><td colspan="5"><a href="../login.html">Sign in</a></td></tr>';return}
+ user=session.user;const {data:profile,error}=await db.from("user_profiles").select("role,is_active").eq("user_id",user.id).maybeSingle();
+ if(error||!profile||profile.is_active!==true){msg("Your active KAI-LEMS role could not be verified. Access is blocked.","error");return}
+ reviewer=roles.includes(profile.role);
+ if(reviewer){$("adminPanel").hidden=false;$("requestPanel").hidden=true}
+ else if(profile.role==="staff_member"){
+  const {data:linked,error:le}=await db.from("staff_records").select("id,full_name,staff_number").ilike("login_email",user.email).limit(2);
+  if(le||!linked||linked.length!==1){msg("Your account must be linked to exactly one staff record. Ask the LGEA Administrator to check your Login Email.","error");return}
+  staffId=linked[0].id;$("staffInfo").textContent=linked[0].full_name+" · "+linked[0].staff_number;$("requestPanel").hidden=false;
+ }else{msg("This page is available to authorised staff members and leave-review administrators only.","error");return}
+ await loadRequests();
+}
+$("leaveForm").addEventListener("submit",async e=>{e.preventDefault();if(!staffId||reviewer)return;const start=$("startDate").value,end=$("endDate").value,reason=$("reason").value.trim();if(end<start){msg("The end date cannot be earlier than the start date.","error");return}if(reason.length<10){msg("Please provide a reason of at least 10 characters.","error");return}
+ $("submitLeave").disabled=true;$("submitLeave").textContent="Submitting…";
+ const {error}=await db.from("staff_leave_requests").insert({staff_id:staffId,leave_type:$("leaveType").value,start_date:start,end_date:end,reason,created_by:user.id});
+ $("submitLeave").disabled=false;$("submitLeave").textContent="Submit leave request";
+ if(error){msg("Could not submit your request: "+error.message,"error");return}
+ $("leaveForm").reset();msg("Your leave request has been submitted for administrator review.","ok");await loadRequests();
+});
+$("requestRows").addEventListener("click",async e=>{const b=e.target.closest("button");if(!b||!reviewer)return;const id=b.dataset.approve||b.dataset.reject;if(!id)return;const approved=!!b.dataset.approve;let note=null;if(!approved){note=prompt("Enter the reason for returning this request:");if(note===null)return;if(!note.trim()){msg("Please enter a note before returning the request.","error");return}}
+ const {error}=await db.from("staff_leave_requests").update({status:approved?"approved":"rejected",admin_note:note,reviewed_by:user.id,reviewed_at:new Date().toISOString(),updated_at:new Date().toISOString()}).eq("id",id).eq("status","pending");
+ if(error){msg("Could not update the request: "+error.message,"error");return}msg(approved?"Leave request approved.":"Leave request returned with a note.","ok");await loadRequests();
+});
+init();
+})();
+</script></body></html>
