@@ -31,5 +31,7 @@ document.querySelectorAll("header").forEach(header=>{
     emblem.src="https://kwarastate.gov.ng/wp-content/uploads/2020/04/cropped-Kwara-Vector-logo-1.png";
     emblem.alt="Kwara State Government emblem";
     brand.insertBefore(emblem,brand.firstChild);
+    const oldMark=brand.querySelector(".brand-mark");
+    if(oldMark)oldMark.remove();
   }
 });
